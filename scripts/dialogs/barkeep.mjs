@@ -1,8 +1,4 @@
-import {MerchantHelper} from "./merchant.mjs";
-
-function upcaseFirstLetter(name) {
-  return name[0].toUpperCase() + name.slice(1);
-}
+import MerchantHelper, {makeOrderChoice} from "./merchant.mjs";
 
 function onDrinkAlcohol() {
   game.asyncAdvanceTime(5, () => {
