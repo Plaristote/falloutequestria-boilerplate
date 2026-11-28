@@ -8,6 +8,10 @@ function gaveUpSentinel(model) {
 }
 
 export default class Rathian extends CompanionCharacter {
+  get freeTrade() {
+    return false;
+  }
+
   get trackingQuest() {
     return game.quests.getQuest("stable-103/rathian");
   }
