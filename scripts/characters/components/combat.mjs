@@ -19,6 +19,18 @@ export class CombatComponent extends SkillTargetComponent {
       this.trashTalker = new TrashTalkComponent(this);
   }
 
+  // The kind of equipment management this character has (weapon swaps, scavenging criteria).
+  // Scripts of characters who do not handle items override this (see rat.mjs).
+  get equipmentClass() {
+    return EquipmentEquinoid;
+  }
+
+  get equipment() {
+    if (!this._equipment)
+      this._equipment = new this.equipmentClass(this.model);
+    return this._equipment;
+  }
+
   onPartyJoined(party) {
     if (!this.companionFighterComponent && party == game.playerParty) {
       this.companionFighterComponent = new CompanionFighterComponent(this);
@@ -138,7 +150,7 @@ export class CombatComponent extends SkillTargetComponent {
   }
 
   fightCombatTarget() {
-    const equipment = new EquipmentEquinoid(this.model);
+    const equipment = this.equipment;
     const turnActions = new FightTurnActions(this);
     let result;
 

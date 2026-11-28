@@ -20,11 +20,91 @@ function weaponNeedsReload(weapon) {
   return weapon && weapon.ammo == 0 && weapon.maxAmmo > 0;
 }
 
+// Below this skill value, a weapon does not "suit" its user
+const MIN_PROFICIENCY = 30;
+// When replacing a weapon that does not suit its user, the new one must rate this much better
+const MIN_IMPROVEMENT = 1.25;
+
+function isRatableWeapon(item) {
+  return item.category === "weapon" && typeof item.script?.getDamageRange == "function";
+}
+
 export default class {
   constructor(model) {
     this.model = model;
     this.evaluateWeapon = evaluateWeapon;
     this.evaluateSidearm = evaluateSidearm;
+  }
+
+  // --- Scavenging (see scavenger.mjs): what this kind of character looks for, and when ---
+
+  get scavenges() { return true; }
+
+  // Can this character equip the weapon? The item's own rule (a rifle needs a saddle, or a unicorn)
+  // looks at the item's owner, which is nobody (or a corpse) for what we find on the ground: we
+  // run it as if this character were the owner.
+  canEquip(item) {
+    const script = item.script;
+
+    if (typeof script.canEquipInSlotType != "function")
+      return true;
+    return script.canEquipInSlotType.call(Object.create(script, {user: {value: this.model}}), "any");
+  }
+
+  // Can it be fired by this character? Melee weapons need no ammunition, others need loaded
+  // ammunition or a spare of the right type in the character's inventory.
+  hasAmmo(item) {
+    const ammoType = item.script.ammoType;
+
+    return item.maxAmmo === 0 || item.ammo > 0 || (!!ammoType && this.model.inventory.count(ammoType) > 0);
+  }
+
+  isUsable(item) {
+    return isRatableWeapon(item) && this.canEquip(item) && this.hasAmmo(item);
+  }
+
+  proficiencyWith(item) {
+    return this.model.statistics[item.script.skill] || 0;
+  }
+
+  // The weapons currently carried (equipped or not) that the character can actually use
+  get usableWeapons() {
+    const inventory = this.model.inventory;
+    const equipped = ["use-1", "use-2"].map(slot => inventory.getEquippedItem(slot)).filter(item => item);
+
+    return [...equipped, ...inventory.items].filter(item => this.isUsable(item));
+  }
+
+  // Rating of the best usable weapon carried, and whether it suits the character (0 / false if none)
+  get carriedWeaponStatus() {
+    let best = null;
+
+    for (const item of this.usableWeapons) {
+      const rating = evaluateWeapon(this.model, item);
+
+      if (!best || rating > best.rating)
+        best = {item, rating};
+    }
+    if (!best)
+      return {rating: 0, suitable: false};
+    return {rating: best.rating, suitable: this.proficiencyWith(best.item) >= MIN_PROFICIENCY};
+  }
+
+  // Called once per scavenging attempt: does the character lack suitable equipment?
+  // (no weapon it can equip and feed with ammo, or only one it has no proficiency with)
+  needsLoot() {
+    this._carried = this.carriedWeaponStatus;
+    return !this._carried.suitable;
+  }
+
+  // How much the character wants this item (0: not interested). Only meaningful after needsLoot().
+  rateLoot(item) {
+    if (!this.isUsable(item) || item.script.questItem)
+      return 0;
+    const rating = evaluateWeapon(this.model, item);
+    const carried = this._carried ? this._carried.rating : 0;
+
+    return carried > 0 ? (rating > carried * MIN_IMPROVEMENT ? rating : 0) : rating;
   }
 
   getBestUnequippedWeapon(evaluator) {
