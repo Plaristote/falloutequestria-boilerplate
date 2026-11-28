@@ -1,7 +1,13 @@
+import EquipmentCritters from "./components/combat/equipment-critters.mjs";
 import {CharacterBehaviour} from "./character.mjs";
 import {injectRoamTask} from "./tasks/roam.mjs";
 
 export class Rat extends CharacterBehaviour {
+  // Critters fight with their natural weapons and never handle equipment
+  get equipmentClass() {
+    return EquipmentCritters;
+  }
+
   constructor(model) {
     super(model);
     injectRoamTask(this);

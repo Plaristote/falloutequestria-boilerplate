@@ -11,6 +11,11 @@ class GhoulTargetSelector extends TargetSelector {
 }
 
 export default class FeralGhoul extends CharacterBehaviour {
+  // Not yet: feral ghouls fight bare-clawed. Remove this to let them pick up weapons.
+  get scavengesWeapons() {
+    return false;
+  }
+
   constructor(model) {
     super(model);
     injectRoamTask(this);

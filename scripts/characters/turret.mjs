@@ -2,6 +2,11 @@ import {CharacterBehaviour} from "./character.mjs";
 import {skillCheck} from "../cmap/helpers/checks.mjs";
 
 export default class Turret extends CharacterBehaviour {
+  // A turret is bolted to the floor
+  get scavengesWeapons() {
+    return false;
+  }
+
   constructor(model) {
     super(model);
     this.canPush = false;

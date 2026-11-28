@@ -1,12 +1,4 @@
-import {evaluateWeapon} from "./equipment-equinoid.mjs";
-
 const DEFAULT_RADIUS  = 8;
-const MIN_PROFICIENCY = 60;   // below this skill value, a weapon does not "suit" its user
-const MIN_IMPROVEMENT = 1.15; // when swapping an unsuitable weapon: the new one must rate 25% better
-
-function isRatableWeapon(item) {
-  return item.category === "weapon" && typeof item.script?.getDamageRange == "function";
-}
 
 export default class Scavenger {
   constructor(combat) {
@@ -16,82 +8,38 @@ export default class Scavenger {
   }
 
   get script() { return this.model.script || {}; }
+  get equipment() { return this.combat.equipment; }
 
   get enabled() {
-    if (this.script.scavengesWeapons !== undefined)
-      return !!this.script.scavengesWeapons;
-    return game.playerParty.containsCharacter(this.model);
+    return this.equipment.scavenges && this.script.scavengesWeapons !== false;
   }
 
   get withContainers() { return !!this.script.scavengesContainers; }
   get radius() { return this.script.scavengeRadius ?? DEFAULT_RADIUS; }
 
-  proficiencyWith(item) {
-    return this.model.statistics[item.script.skill] || 0;
-  }
+  isClaimedByOther(item) {
+    const claim = claims.get(item);
 
-  canEquip(item) {
-    const script = item.script;
-
-    if (typeof script.canEquipInSlotType != "function")
+    if (claim && claim !== this.model && claim.isAlive() && !claim.actionQueue.isEmpty())
       return true;
-    return script.canEquipInSlotType.call(Object.create(script, {user: {value: this.model}}), "any");
-  }
-
-  hasAmmo(item) {
-    const ammoType = item.script.ammoType;
-
-    return !ammoType || item.maxAmmo === 0 || item.ammo > 0 || this.model.inventory.count(ammoType) > 0;
-  }
-
-  isUsable(item) {
-    return isRatableWeapon(item) && this.canEquip(item) && this.hasAmmo(item);
-  }
-
-  get usableWeapons() {
-    const inventory = this.model.inventory;
-    const equipped = ["use-1", "use-2"].map(slot => inventory.getEquippedItem(slot)).filter(item => item);
-
-    return [...equipped, ...inventory.items].filter(item => this.isUsable(item));
-  }
-
-  // Returns the rating of the best usable weapon carried, and whether it suits the character
-  get carriedWeaponStatus() {
-    let best = null;
-
-    for (const item of this.usableWeapons) {
-      const rating = evaluateWeapon(this.model, item);
-
-      if (!best || rating > best.rating)
-        best = {item, rating};
-    }
-    if (!best)
-      return {rating: 0, suitable: false};
-    return {rating: best.rating, suitable: this.proficiencyWith(best.item) >= MIN_PROFICIENCY};
-  }
-
-  isWorthTaking(item, carried) {
-    if (!this.isUsable(item) || item.script.questItem)
-      return false;
-    const rating = evaluateWeapon(this.model, item);
-
-    return carried.rating > 0 ? rating > carried.rating * MIN_IMPROVEMENT : rating > 0;
+    claims.delete(item);
+    return false;
   }
 
   // Best { entry, item, rating } among what the engine found, or null
-  findBestFind(carried) {
+  findBestFind() {
     const ap = this.model.actionPoints;
     let best = null;
 
     for (const entry of this.model.findLootInRange(this.radius, this.withContainers)) {
       if (entry.pathCost + 1 > ap)
         continue ; // too far to get there and back to fighting this turn
-      const items = entry.item ? [entry.item] : entry.inventory.items;
+      const items = entry.item ? [entry.item] : (entry.inventory ? entry.inventory.items : []);
 
       for (const item of items) {
-        const rating = isRatableWeapon(item) ? evaluateWeapon(this.model, item) : 0;
+        const rating = this.isClaimedByOther(item) ? 0 : this.equipment.rateLoot(item);
 
-        if (rating > (best ? best.rating : 0) && this.isWorthTaking(item, carried))
+        if (rating > (best ? best.rating : 0))
           best = {entry, item, rating};
       }
     }
@@ -106,11 +54,9 @@ export default class Scavenger {
     if (!this.enabled || this.lastRun === run || this.model.actionPoints < 2)
       return false;
     this.lastRun = run; // at most one attempt per turn, including when the turn is resumed
-    const carried = this.carriedWeaponStatus;
-
-    if (carried.suitable)
+    if (!this.equipment.needsLoot())
       return false;
-    const find = this.findBestFind(carried);
+    const find = this.findBestFind();
 
     if (!find)
       return false;
@@ -124,10 +70,12 @@ export default class Scavenger {
     const from = entry.inventory;
 
     console.log(this.combat.logPrefix, "scavenging", item.itemType, "from", entry.kind, entry.object);
+    claims.set(item, model);
     actions.reset();
     if (entry.pathCost > 0)
       actions.pushReach(entry.object);
     actions.pushScript(() => {
+      claims.delete(item);
       if (model.useActionPoints(1))
         model.takeLoot(item, from);
       return true;
