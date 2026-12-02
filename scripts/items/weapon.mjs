@@ -1,7 +1,8 @@
 import {ItemBehaviour} from "./item.mjs";
 import {getValueFromRange, randomCheck, randomCheckByOutcomes} from "../behaviour/random.mjs";
 import {areInContact} from "../behaviour/pathfinding.mjs";
-import {rollCriticalSuccess, rollCriticalFailure, criticalSuccessMessage, criticalFailureMessage} from "./critical-effects.mjs";
+import {rollCriticalSuccess, rollCriticalFailure} from "./critical-effects.mjs";
+import {dealDamage, reportableItem} from "../behaviour/damage.mjs";
 
 function weaponDescription(model) {
   let html = "<table>";
@@ -125,58 +126,58 @@ export class WeaponBehaviour extends ItemBehaviour {
       steps: this.getUseAnimation(target),
       callback: () => {
         const result = rollCriticalFailure(target, this.model);
-        if (result != null) {
-          target.attackedBy(this.user);
-          game.appendToConsole(criticalFailureMessage(result, this.user, target));
+
+        if (result == null)
+          return this.onMissed(target, "critical-failure");
+        if (result.type == "damage-self") {
+          dealDamage(this.user, result.damage, null,
+            this.getAttackReport(this.user, "critical-failure", { category: "damage" }));
         } else {
-          this.onMissed(target);
+          game.log(this.getAttackReport(target, "critical-failure", { effect: result }));
         }
+        // After the report, which must come before the combat this may start
+        target.attackedBy(this.user);
         return true;
       }
     };
   }
 
-  onMissed(target) {
+  // game.log options describing an attack with this weapon
+  getAttackReport(target, outcome, options = {}) {
+    return Object.assign({
+      category: "attack",
+      outcome:  outcome,
+      actor:    this.user,
+      target:   target,
+      item:     reportableItem(this.model)
+    }, options);
+  }
+
+  onMissed(target, outcome = "miss") {
+    game.log(this.getAttackReport(target, outcome));
     target.attackedBy(this.user);
-    game.appendToConsole(
-      i18n.t("messages.weapons.miss", {
-        user: this.user.displayName,
-        target: target.displayName
-      })
-    );
     this.playMissSound(target);
     return true;
   }
 
   onDodged(target) {
+    game.log(this.getAttackReport(target, "dodge"));
     target.attackedBy(this.user);
-    game.appendToConsole(
-      i18n.t("messages.weapons.dodge", {
-        user: this.user.displayName,
-        target: target.displayName
-      })
-    );
     this.playDodgeSound(target);
     return true;
   }
 
   useOn(target, criticalSuccess) {
-    const messageKey = `messages.weapons.${criticalSuccess ? "critical-success" : "use"}`;
     let damage = getValueFromRange(...this.getDamageRange(), this.user);
+    let effect = null;
 
     if (this.getDamageType && typeof target.script?.mitigateDamage == "function")
       damage = target.script.mitigateDamage(damage, this.getDamageType(), this.user);
     if (criticalSuccess)
-      damage = this.onCriticalHit(target, damage);
-    game.appendToConsole(
-      i18n.t(messageKey, {
-        user: this.user.statistics.name,
-        item: this.model.displayName,
-        target: target.statistics.name,
-        damage: damage
-      })
-    );
-    target.takeDamage(damage, this.user); // damage already mitigated
+      ({damage, effect} = this.onCriticalHit(target, damage));
+    // damage already mitigated
+    dealDamage(target, damage, this.user,
+      this.getAttackReport(target, criticalSuccess ? "critical-hit" : "hit", { effect }));
     this.playHitSound(target, damage);
     this._lastDamage = damage;
     return true;
@@ -184,15 +185,16 @@ export class WeaponBehaviour extends ItemBehaviour {
 
   onCriticalHit(target, damage) {
     const result = rollCriticalSuccess(target, this.model);
+    let effect = null;
 
     damage = Math.max(damage + 1, damage * 2);
     if (result != null) {
       if (result.type == "critical-damage")
         damage += result.damage;
       else
-        game.appendToConsole(criticalSuccessMessage(result, this.user, target));
+        effect = result;
     }
-    return damage;
+    return { damage, effect };
   }
 
   playMissSound(target) {

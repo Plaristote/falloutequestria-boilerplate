@@ -1,4 +1,5 @@
 import {randomCheck} from "../behaviour/random.mjs";
+import {reportFall} from "../behaviour/damage.mjs";
 
 // Reuses the same resistance-check/push-away pattern as
 // behaviour/explosion.mjs's Explosion#applyDamageOnCharacter, for melee
@@ -27,5 +28,6 @@ export function attemptPushAway(character, damage, position, options = {}) {
 function pushAway(character, damage, position, slideMultiplier) {
   const slideDistance = Math.max(1, damage / 10) * slideMultiplier;
 
+  reportFall(character);
   character.fallAwayFrom(position.x, position.y, slideDistance);
 }

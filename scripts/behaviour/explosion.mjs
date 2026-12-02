@@ -1,4 +1,5 @@
 import {randomCheck} from "./random.mjs";
+import {dealDamage, reportFall} from "./damage.mjs";
 
 function makeExplosionAnimationAt(x, y) {
   const ground = level.tilemap.getLayer("ground");
@@ -93,11 +94,7 @@ export class Explosion extends BlastWave {
       damage *= 2;
     if (typeof character.script?.mitigateDamage == "function")
       damage = character.script.mitigateDamage(damage, this.damageType, this.damageDealer);
-    game.appendToConsole(i18n.t("messages.damaged", {
-      target: character.statistics.name,
-      damage: damage
-    }));
-    character.takeDamage(damage, this.damageDealer);
+    dealDamage(character, damage, this.damageDealer, { actor: this.damageDealer });
     console.log("Running resistance check for", character.statistics.name, "with threshold", resistance);
     randomCheck(resistance, {
       failure: this.onFailedResistCheck.bind(this, character, damage),
@@ -109,6 +106,7 @@ export class Explosion extends BlastWave {
     const slideDistance = Math.max(1, damage / 10);
 
     console.log("- resistance check failed");
+    reportFall(character);
     character.fallAwayFrom(this.position.x, this.position.y, slideDistance);
   }
 

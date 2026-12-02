@@ -1,5 +1,6 @@
 import {skillCheck} from "../cmap/helpers/checks.mjs";
 import {getValueFromRange} from "../behaviour/random.mjs";
+import {knockOutSilently} from "../behaviour/damage.mjs";
 
 function disarm(target, weapon = null) {
   const weapon1 = target.inventory.getEquippedItem("use-1");
@@ -18,6 +19,7 @@ function disarm(target, weapon = null) {
     droppedWeapons.push(weapon2);
   for (let i = 0 ; i < maxDrop && i < droppedWeapons.length ; ++i) {
     weapon = droppedWeapons[i];
+    target.script?.scavenger?.rememberDrop(weapon);
     target.inventory.unequipItem(weapon);
     target.inventory.dropItem(weapon);
   }
@@ -37,7 +39,7 @@ function fallProne(target, opponent) {
     criticalFailure: function() {
       result = 2;
       target.fall(0, target.orientation);
-      target.addBuff("ko");
+      knockOutSilently(target);
     }
   });
   if (result == 2)
@@ -47,7 +49,7 @@ function fallProne(target, opponent) {
 
 function damageSelf(target, weapon) {
   const damage = getValueFromRange(...weapon.script.getDamageRange(), target);
-  target.takeDamage(damage, null);
+  // The weapon applies the damage once it has been reported
   return { type: "damage-self", damage };
 }
 
@@ -106,20 +108,4 @@ export function rollCriticalSuccess(target, weapon) {
 export function rollCriticalFailure(target, weapon) {
   const callback = failures[rollType()];
   return typeof callback == "function" ? callback(weapon, target) : null;
-}
-
-export function criticalSuccessMessage(result, user, target) {
-  const type = typeof result == "string" ? result : result.type;
-  const options = typeof result == "string" ? {} : result;
-  options.target = target.displayName;
-  options.user = user.displayName;
-  return i18n.t(`messages.weapons.criticalSuccess.${type}`, options);
-}
-
-export function criticalFailureMessage(result, user, target) {
-  const type = typeof result == "string" ? result : result.type;
-  const options = typeof result == "string" ? {} : result;
-  options.target = target.displayName;
-  options.user = user.displayName;
-  return i18n.t(`messages.weapons.criticalFailure.${type}`, options);
 }

@@ -127,6 +127,12 @@ export class CharacterBehaviour extends SceneActorComponent {
       return ;
   }
 
+  // The character that dealt the killing blow, if any (also passed as an argument to onDied by the engine,
+  // but overrides rarely forward it)
+  get lastKiller() {
+    return this.model.getLastKiller();
+  }
+
   onDied() {
     const decayDurationInSeconds = this.bodyDecayDuration == null ? 15768000 : this.bodyDecayDuration;
     this.playReactionSound("dead");

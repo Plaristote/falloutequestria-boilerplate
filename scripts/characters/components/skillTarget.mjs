@@ -1,6 +1,7 @@
 import {DialogComponent} from "./dialog.mjs";
 import {getValueFromRange} from "../../behaviour/random.mjs";
 import {skillCheck, stealCheck} from "../../cmap/helpers/checks.mjs";
+import {dealDamage} from "../../behaviour/damage.mjs";
 
 const medicineInterval    = 21600000;
 const medicineMaxUseCount = 2;
@@ -51,21 +52,32 @@ export class SkillTargetComponent extends DialogComponent {
 
         if (target.isAlive() && healed > 0) {
           stats.hitPoints += healed;
-          game.appendToConsole(i18n.t("medicine-skill.used-on", vars));
+          game.log({
+            category: "heal",
+            actor:    user,
+            target:   target,
+            amount:   healed,
+            key:      "medicine-skill.used-on",
+            params:   vars
+          });
           if (game.playerParty.containsCharacter(user)) {
             game.playerParty.addExperience(25);
             game.appendToConsole(i18n.t("messages.xp-gain", {xp: 25}));
           }
-        } else if (healed < 0 && -healed >= stats.hitPoints) {
-          game.appendToConsole(
-            i18n.t(-healed >= stats.hitPoints
-              ? "medicine-skill.target-killed"
-              : "medicine-skill.critical-fail"
-            , vars)
-          );
-          target.takeDamage(-healed, user);
         } else if (!target.isAlive()) {
           game.appendToConsole(i18n.t("medicine-skill.target-died", vars));
+        } else if (healed < 0) {
+          const lethal = -healed >= stats.hitPoints;
+
+          // A clumsy treatment doesn't turn the patient hostile, killing them does count
+          dealDamage(target, -healed, lethal ? user : null, {
+            outcome: "critical-failure",
+            actor:   user,
+            key:     lethal
+              ? "medicine-skill.target-killed"
+              : "medicine-skill.critical-fail",
+            params:  vars
+          });
         } else {
           game.appendToConsole(i18n.t("medicine-skill.failure", vars));
         }

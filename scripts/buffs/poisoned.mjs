@@ -36,9 +36,16 @@ class Poisoned extends StackableBuff {
     const damage = this.poisonLevel + getValueFromRange(damageRange[0], damageRange[1]);
 
     this.charges -= times;
-    this.model.target.takeMitigableDamage(damage * times, "poison", null);
+    const lost = this.model.target.takeMitigableDamage(damage * times, "poison", null);
+
     if (this.model.target === game.player) {
-      game.appendToConsole(i18n.t("messages.poison-damage", {damage: damage * times}));
+      game.log({
+        category: "damage",
+        target:   this.model.target,
+        amount:   lost,
+        key:      "messages.poison-damage",
+        params:   { damage: lost }
+      });
       game.sounds.play("notification");
     }
     if (this.charges <= 0)

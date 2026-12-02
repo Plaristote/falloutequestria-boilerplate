@@ -23,12 +23,13 @@ export class Medikit extends Item {
       healed = Math.min(healed, maxHeal);
       healed = Math.floor(healed);
       stats.hitPoints += healed;
-      game.appendToConsole(i18n.t("messages.use", {
-        user: this.user.displayName, item: i18n.t("items." + this.model.itemType)
-      }));
-      game.appendToConsole(i18n.t("messages.healed", {
-        target: target.displayName, hp: healed
-      }));
+      game.log({
+        category: "heal",
+        actor:    this.user,
+        target:   target,
+        item:     this.model,
+        amount:   healed
+      });
       return true;
     }
     else

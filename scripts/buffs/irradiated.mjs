@@ -1,4 +1,5 @@
 import {getValueFromRange} from "../behaviour/random.mjs";
+import {dealDamage} from "../behaviour/damage.mjs";
 
 class Irradiated {
   constructor(model) {
@@ -40,11 +41,11 @@ class Irradiated {
 
     damage = damage * (resistance / 100);
     damage = Math.ceil(damage);
-    this.target.takeDamage(damage, null);
-    this.consoleMessage(i18n.t("messages.damaged", {
-      target: this.target.displayName,
-      damage: damage
-    }));
+    // Only the player's radiation damage is reported
+    if (this.target === level.player)
+      dealDamage(this.target, damage, null);
+    else
+      this.target.takeDamage(damage, null);
   }
 
   wearOff() {
