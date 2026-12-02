@@ -27,7 +27,7 @@ class Drunk extends StackableBuff {
   }
 
   trigger(times) {
-    this.charges -= times;
+    this.charges = Math.max(0, this.charges - (times || 1));
     this.updateModifiers();
     this.afterTrigger();
   }
@@ -39,8 +39,13 @@ class Drunk extends StackableBuff {
       this.model.remove();
   }
 
+  finalize() {
+    this.charges = 0;
+    this.updateModifiers();
+  }
+
   updateModifier(statisticName, positive, limit) {
-    const modifier        = Math.min(this.charges, limit);
+    const modifier        = Math.max(0, Math.min(this.charges, limit));
     const currentModifier = this.model.hasVariable(statisticName) ? this.model.getVariable(statisticName) : 0;
     const diff            = modifier > currentModifier ? (modifier - currentModifier) : -(currentModifier - modifier);
 

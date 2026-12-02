@@ -135,7 +135,7 @@ export default class extends StackableBuff {
   }
 
   trigger(times) {
-    this.charges -= times;
+    this.charges = Math.max(0, this.charges - (times || 1));
     this.updateModifiers();
     this.afterTrigger();
   }
@@ -157,7 +157,7 @@ export default class extends StackableBuff {
 
   updateModifier(statisticName, positive, base, limit) {
     const storageName     = this.storageScope + statisticName;
-    const modifier        = Math.min(base * this.charges, limit);
+    const modifier        = Math.max(0, Math.min(base * this.charges, limit));
     const currentModifier = this.model.hasVariable(storageName) ? this.model.getVariable(storageName) : 0;
     const diff            = modifier > currentModifier ? (modifier - currentModifier) : -(currentModifier - modifier);
 
