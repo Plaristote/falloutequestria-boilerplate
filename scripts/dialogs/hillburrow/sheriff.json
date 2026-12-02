@@ -382,6 +382,15 @@
             ],
             "text": "quest-old-sheriff"
         },
+        "bibin-dead-closure": {
+            "answers": [
+                "old-sheriff-ask-join-adventures",
+                "back-to-entry"
+            ],
+            "hook": "onBibinClosureSpoken",
+            "mood": "sad",
+            "text": "bibin-dead-closure"
+        },
         "quest-old-sheriff-arrestation/after-fight": {
             "answers": [
                 "hobo-after-fight-ask-whats-next",

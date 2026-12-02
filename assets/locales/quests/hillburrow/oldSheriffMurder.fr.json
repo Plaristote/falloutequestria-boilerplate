@@ -16,7 +16,12 @@
       "desc-talkedWithWaterCarrierAlt": "<p>Tu as parlé au propriétaire de l'étoile. Il s'agit de Mighty Hobo, le porteur d'eau de Hillburrow.</p>",
       "find-murderer": "Trouver le meurtrier",
       "solve-murder": "Trouver le mobile du crime",
-      "talk-to-doctor": "Parler au docteur de Hillburrow"
+      "talk-to-doctor": "Parler au docteur de Hillburrow",
+      "desc-avenged": "<p>Mighty Hobo est mort. Le meurtre de Scratchy Lead est vengé, et Itchy Powder peut enfin trouver le repos.</p>",
+      "desc-vengeanceAlone": "<p>Tu as dit la vérité à Itchy Powder sur Mighty Hobo. Elle est partie lui faire payer, seule. Personne ne l'a revue depuis.</p>",
+      "desc-vengeanceFailure": "<p>Itchy Powder est tombée dans le combat contre Mighty Hobo. Le meurtre de Scratchy Lead ne sera jamais vengé, du moins pas par elle.</p>",
+      "desc-vendettaPartnership": "<p>Itchy Powder a décidé de te suivre. Ce ne sera pas seulement Mighty Hobo qui paiera pour la mort de Scratchy Lead : vous allez vous occuper de celui qui a donné les ordres, Bibin. L'affaire est close.</p>",
+      "sheriff-justice-bubble": "La justice a fini par te rattraper, Bibin. Celle-là, c'est pour Scratchy."
     }
   },
   "item-descriptions": {

@@ -3,7 +3,11 @@ import {
   hasOldSheriffMurderQuest,
   startWaterCarrierScene,
   isAfterVengeanceSpeechEnabled,
-  onAfterVengeanceSpeechStarted
+  onAfterVengeanceSpeechStarted,
+  onSheriffLeftForVengeance,
+  onSheriffJoinedParty,
+  isBibinClosurePending,
+  onBibinClosureSpoken
 } from "../../quests/hillburrow/oldSheriffMurder.mjs";
 import {
   saboteurShouldDisappear
@@ -16,6 +20,8 @@ class Dialog {
   }
 
   getEntryPoint() {
+    if (isBibinClosurePending(this.dialog.npc))
+      return "bibin-dead-closure";
     if (isAfterVengeanceSpeechEnabled(this.dialog.npc))
       return "quest-old-sheriff-arrestation/after-fight";
     return null;
@@ -105,11 +111,16 @@ class Dialog {
     }
   }
 
+  onBibinClosureSpoken() {
+    onBibinClosureSpoken(this.dialog.npc);
+  }
+
   onAfterFightSpeech() {
     onAfterVengeanceSpeechStarted();
   }
 
   triggerOffscreenVengeance() {
+    onSheriffLeftForVengeance();
     this.dialog.npc.setVariable("offscreenVengeance", 1);
     this.dialog.npc.tasks.addUniqueTask("offscreenVengeance", 3000, 0);
   }
@@ -183,6 +194,7 @@ class Dialog {
   }
 
   startCompanionship() {
+    onSheriffJoinedParty();
     level.addTextBubble(this.dialog.npc, this.dialog.t("on-start-companionship"), 3500, "green");
     this.dialog.npc.setScript("companions/sheriff.mjs");
     this.dialog.npc.script.startCompanionship();

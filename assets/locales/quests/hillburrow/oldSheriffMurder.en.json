@@ -16,7 +16,12 @@
       "desc-talkedWithWaterCarrierAlt": "<p>You talked to the owner of the star. He's Mighty Hobo, and he's the water carrier of Hillburrow.</p>",
       "find-murderer": "Find the murderer",
       "solve-murder": "Find the motive",
-      "talk-to-doctor": "Ask Hillburrow's doctor"
+      "talk-to-doctor": "Ask Hillburrow's doctor",
+      "desc-avenged": "<p>Mighty Hobo is dead. Scratchy Lead's murder has been avenged, and Itchy Powder can finally rest.</p>",
+      "desc-vengeanceAlone": "<p>You told Itchy Powder the truth about Mighty Hobo. She set out to make him pay, alone. Nopony has seen her since.</p>",
+      "desc-vengeanceFailure": "<p>Itchy Powder fell in the fight against Mighty Hobo. The murder of Scratchy Lead will never be avenged, at least not by her.</p>",
+      "desc-vendettaPartnership": "<p>Itchy Powder decided to join you. Whoever pays for Scratchy Lead's death, it won't be just Mighty Hobo: you are going after the one who gave the orders, Bibin. The case is closed.</p>",
+      "sheriff-justice-bubble": "Justice finally caught up with you, Bibin. This one's for Scratchy."
     }
   },
   "item-descriptions": {
