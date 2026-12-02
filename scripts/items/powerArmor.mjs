@@ -14,11 +14,8 @@ export default class PowerArmor extends ArmorBehaviour  {
     this.mitigationData = mitigation;
   }
   
-  onEquipped(user, on) {
-    if (on)
-      user.statistics.strength += 2;
-    else
-      user.statistics.strength -= 2;
-    super.onEquipped(user, on);
+  modifyStatistics(user, sign) {
+    super.modifyStatistics(user, sign);
+    user.statistics.strength += 2 * sign;
   }
 }

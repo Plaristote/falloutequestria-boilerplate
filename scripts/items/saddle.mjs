@@ -1,4 +1,5 @@
 import {ItemBehaviour} from "./item.mjs";
+import {updateEquipmentBonus} from "./equipmentBonus.mjs";
 
 export default class SaddleBehaviour extends ItemBehaviour {
   constructor(model) {
@@ -12,10 +13,11 @@ export default class SaddleBehaviour extends ItemBehaviour {
   }
 
   onEquipped(user, on) {
-    if (on)
-      user.statistics.carryWeight += this.carryWeightBonus;
-    else
-      user.statistics.carryWeight -= this.carryWeightBonus;
+    updateEquipmentBonus(user, "saddle", on, this.modifyStatistics.bind(this));
+  }
+
+  modifyStatistics(user, sign) {
+    user.statistics.carryWeight += sign * this.carryWeightBonus;
   }
 
   getDescription() {

@@ -13,14 +13,10 @@ export default class extends Saddle {
     return slotType == "saddle";
   }
 
-  onEquipped(user, on) {
-    if (on) {
-      user.statistics.armorClass += armorClassBonus;
-      user.statistics.bigGuns += bigGunsBonus;
-    } else {
-      user.statistics.armorClass -= armorClassBonus;
-      user.statistics.bigGuns += bigGunsBonus;
-    }
+  modifyStatistics(user, sign) {
+    super.modifyStatistics(user, sign);
+    user.statistics.armorClass += armorClassBonus * sign;
+    user.statistics.bigGuns += bigGunsBonus * sign;
   }
 
   getDescription() {
