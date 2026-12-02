@@ -556,6 +556,15 @@
         "value": 0,
         "weight": 0
     },
+    "quest-bibin-herd-letter": {
+        "icon": "ovipostor-note.png",
+        "isGroupable": false,
+        "scriptName": "quests/bibins-herd-letter.mjs",
+        "sprite": "misc",
+        "type": "quests",
+        "value": 0,
+        "weight": 0
+    },
     "quest-hillburrow-murder-evidence": {
         "icon": "sherif-star.png",
         "isGroupable": false,
