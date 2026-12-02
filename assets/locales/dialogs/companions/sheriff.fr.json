@@ -1,0 +1,9 @@
+{
+    "dialogs": {
+        "companions/sheriff": {
+            "bibin-dead-closure": "…C'est fini, n'est-ce pas ? Bibin est mort. Scratchy est vengé, et celui qui l'avait mérité a enfin eu ce qu'il méritait. J'ai passé tant de temps à courir après ça que je n'ai jamais pensé à ce qui vient après.<br/><br/>Qu'est-ce que je suis censée faire maintenant ?",
+            "bibin-closure-stay": "Il reste plein d'enfoirés qui méritent justice, là-dehors. J'aurais bien besoin de ton aide.",
+            "bibin-closure-free": "Quoi que tu décides, tu as fait ce qu'il fallait pour Scratchy."
+        }
+    }
+}

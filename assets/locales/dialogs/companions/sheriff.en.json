@@ -1,0 +1,9 @@
+{
+    "dialogs": {
+        "companions/sheriff": {
+            "bibin-dead-closure": "…It's done, isn't it? Bibin is dead. Scratchy has been avenged, and the pony who had it coming finally got what was coming to him. I spent so long chasing this that I never stopped to think about what comes after.<br/><br/>What am I supposed to do now?",
+            "bibin-closure-stay": "There's still plenty of assholes that need justice out there. I could sure use your help.",
+            "bibin-closure-free": "Whatever you decide, you did right by Scratchy."
+        }
+    }
+}
