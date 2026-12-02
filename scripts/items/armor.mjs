@@ -1,4 +1,5 @@
 import {ItemBehaviour} from "./item.mjs";
+import {updateEquipmentBonus} from "./equipmentBonus.mjs";
 
 export default class ArmorBehaviour extends ItemBehaviour {
   constructor(model) {
@@ -12,11 +13,12 @@ export default class ArmorBehaviour extends ItemBehaviour {
   }
 
   onEquipped(user, on) {
-    if (on)
-      user.statistics.armorClass += this.armorClass;
-    else
-      user.statistics.armorClass -= this.armorClass;
+    updateEquipmentBonus(user, "armor", on, this.modifyStatistics.bind(this));
     super.onEquipped(user, on);
+  }
+
+  modifyStatistics(user, sign) {
+    user.statistics.armorClass += sign * this.armorClass;
   }
 
   mitigateDamage(damage, damageType) {
