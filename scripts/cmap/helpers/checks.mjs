@@ -61,6 +61,16 @@ export function skillCheck(user, skill, options = {}) {
   return success;
 }
 
+export function skillCheckSuccessRate(user, skill, options = {}) {
+  const skillValue = modifiedSkillValue(user, skill) + (options.bonus || 0);
+  const dice       = options.dice ? options.dice : 100;
+  const target     = options.target ? options.target : 100;
+  const critical   = Math.ceil(modifiedSkillValue(user, "criticalChance") / 100 * dice);
+  const threshold  = Math.max(1, Math.min(dice - critical, target - skillValue));
+
+  return Math.max(0, dice - threshold + 1) / dice * 100;
+}
+
 export function multipleSkillCheck(user, skills, options = {}) {
   let wins = 0;
   skills.forEach(function(skill) {
