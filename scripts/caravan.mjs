@@ -25,9 +25,13 @@ function computeDistance(pointA, pointB) {
 }
 
 function positionForPathPoint(point) {
-  return typeof point == "string"
-    ? game.worldmap.getCity(point).position
-    : point;
+  if (typeof point != "string")
+    return point;
+  const city = game.worldmap.getCity(point);
+
+  if (!city)
+    throw new Error(`caravan: unknown worldmap city "${point}"`);
+  return city.position;
 }
 
 function distanceFromPath(path) {
@@ -281,16 +285,26 @@ export default class CaravanProcess {
       game.worldmap.discoveredCities.push(this.goingTo);
     game.script.loadCaravanIntoCity = this.goingTo != "cristal-den";
     game.switchToCity(this.goingTo);
+    this.announceArrival();
+    this.goingTo = null;
+    if (game.quests.getQuest("thornhoof/caravan")?.script?.caravanInProgress)
+      return ;
+    if (this.paysCaravanReward)
+      this.pendingReward += 200; // TODO should vary depending on destination
+    this.deleteCaravanParty();
+  }
+
+  // Experience + congratulation message. Overridden by escorts that aren't caravans (patrols).
+  announceArrival() {
     game.playerParty.addExperience(this.xpReward);
     game.appendToConsole(i18n.t("messages.caravan-completed", {
       xp: this.xpReward,
       goingTo: i18n.t(`locations.${this.goingTo}`)
     }));
-    this.goingTo = null;
-    if (game.quests.getQuest("thornhoof/caravan")?.script?.caravanInProgress)
-      return ;
-    this.pendingReward += 200; // TODO should vary depending on destination
-    this.deleteCaravanParty();
+  }
+
+  get paysCaravanReward() {
+    return true;
   }
 
   onHostileEncounter() {
@@ -301,7 +315,8 @@ export default class CaravanProcess {
       parties: parties,
       callback: () => {
         level.insertPartyIntoZone(this.party, "encounter-zone-2");
-        loadCaravansIntoLevel(this.caravanCount);
+        if (this.caravanCount > 0)
+          loadCaravansIntoLevel(this.caravanCount);
       }
     });
   }
