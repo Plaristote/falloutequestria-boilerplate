@@ -1,20 +1,41 @@
 import {LevelBase} from "./base.mjs";
 import {AlarmLevel, callGuards} from "../characters/components/alarm.mjs";
+import {StableOutsidersComponent} from "./components/stableOutsiders.mjs";
 
 export default class extends LevelBase {
+  constructor() {
+    super();
+    this.outsiders = new StableOutsidersComponent(this);
+  }
+
   onLoaded() {
     super.onLoaded();
-    if (this.rathianQuest.isObjectiveCrossedOff("dealWithRathian"))
+    if (this.rathianQuest?.isObjectiveCrossedOff("dealWithRathian"))
       this.initializeEndGame();
+    else
+      this.outsiders.startWatching();
+  }
+
+  onCombatEnded() {
+    this.outsiders.onCombatEnded();
   }
 
   onExit() {
     if (level.hasVariable("endGameOnExit"))
       game.gameFinished();
+    else if (this.outsiders.isPlayerHostile) {
+      if (!game.hasVariable("gameEnding"))
+        game.setVariable("gameEnding", "stable-hostile");
+      game.gameFinished();
+    }
   }
 
   get rathianQuest() {
     return game.quests.getQuest("stable-103/rathian");
+  }
+
+  get isEndGame() {
+    return level.hasVariable("endGameOnExit") || this.rathianQuest?.isObjectiveCrossedOff("dealWithRathian");
   }
 
   get overmare() {

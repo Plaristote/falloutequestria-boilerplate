@@ -2,10 +2,11 @@ import getRathianFate from "./rathian.mjs";
 import {SentinelOutcome} from "../characters/rathian/flags.mjs";
 
 function rathianDiedBeforeSentinelPlotline() {
-  return !game.quests.hasQuest("stable-103/rathian");
+  return !game.quests.hasQuest("stable-103/rathian") && game.getVariable("gameEnding") != "stable-hostile";
 }
 
 function getStableEndingState() {
+  const celestialDevice = game.quests.getQuest("celestialDevice");
   const rathianQuest = game.quests.getQuest("stable-103/rathian");
   const gameEnding = game.getVariable("gameEnding", null);
   const sentinelOutcome = rathianQuest ? rathianQuest.getVariable("sentinelOutcome", 0) : 0;
@@ -21,6 +22,7 @@ function getStableEndingState() {
 
   return {
     gameEnding,
+    celestialDevice: celestialDevice.completed,
     sentinelOutcome,
     rathianFate,
     rathianClaimedSentinel,
@@ -111,8 +113,24 @@ function getStableFutureSlides(state) {
       return [{
         image,
         subtitle: "Without Sentinel, and without the Overmare who might have decided its fate, Stable 103 fell to whoever could hold onto her office next. The door survived. What waited behind it, from then on, was up to whichever Overmare came after her.",
-        duration: 9000
+        duration: 10000
       }];
+
+    case "stable-hostile": {
+      const base = [{
+        image,
+        subtitle: "You were chosen to save Stable 103. But the wasteland taught you otherwise, and in the end you turned on the community that had raised you. You walked out of its door for the last time, and nopony there ever saw you again.",
+        duration: 9800
+      }];
+      if (!state.celestialDevice) {
+        base.push({
+          image,
+          subtitle: "Without a Celestial Device, Stable 103 was not able to endure. Despite the Overmare's best effort to keep the community together, the door had to open one last time, spilling unprepared stable dwellers into the Crystal wasteland. Few survivors assimilated to the harsh reality of this new world. Most were killed, by bandits, monsters, or the people they thought were their close friends.",
+          duration: 16350
+        });
+      }
+      return base;
+    }
 
     case "stable-opened":
       return [{

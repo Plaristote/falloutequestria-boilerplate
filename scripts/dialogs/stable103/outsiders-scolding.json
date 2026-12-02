@@ -1,0 +1,35 @@
+{
+    "answers": {
+        "apologize": {
+            "state": "apologized",
+            "text": "apologize"
+        },
+        "protest": {
+            "state": "protested",
+            "text": "protest"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "apologized": {
+            "answers": [
+            ],
+            "mood": "neutral",
+            "text": "apologized"
+        },
+        "entry": {
+            "answers": [
+                "apologize",
+                "protest"
+            ],
+            "mood": "angry",
+            "text": "entry"
+        },
+        "protested": {
+            "answers": [
+            ],
+            "mood": "angry",
+            "text": "protested"
+        }
+    }
+}

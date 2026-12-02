@@ -1,0 +1,11 @@
+{
+    "dialogs": {
+        "stable103/outsiders-scolding": {
+            "apologize": "Tu as raison. Je suis désolé. Ca ne se reproduira pas.",
+            "apologized": "Il vaut mieux que ça ne reproduise pas. Allez, circule. Et ne ramène plus d'intrus ici.",
+            "entry": "Mais à quoi tu pensais, {{name}} ? Faire entrer des étrangers dans l'Etable ! Personne de l'extérieur ne dois savoir où se trouve notre Étable. J'arrive pas à croire que personne ne t'ai prévenu. Encore moins que t'ai pas été fichu de le comprendre par toi-même.",
+            "protest": "Ils étaient avec moi, et dignes de confiance. Vous n'aviez pas besoin de les attaquer.",
+            "protested": "Ah, tu crois que c'était pas nécessaire ? Tu crois qu'on tabasse des poneys à mort pour rire, c'est ça ? Putain, je devrais te botter le cul à toi aussi ! C'est <b>toi</b> qui a créé cette situation, c'est de <b>ta</b> faute ! Allez, dégage, et ne ramène pus d'intrus dans notre foyer !"
+        }
+    }
+}

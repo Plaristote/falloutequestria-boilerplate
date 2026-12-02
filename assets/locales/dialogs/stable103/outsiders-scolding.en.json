@@ -1,0 +1,11 @@
+{
+    "dialogs": {
+        "stable103/outsiders-scolding": {
+            "apologize": "You're right. I'm sorry. It won't happen again.",
+            "apologized": "It better not happen again. Now, go on. And keep out of trouble.",
+            "entry": "What in the world were you thinking, {{name}} ? Bringing outsiders into the Stable ! Nopony from outside can learn about the location of our Stable, did you not know that before ? Couldn't you figure it out ?",
+            "protest": "They were with me, and trustworthy. You didn't have to attack them.",
+            "protested": "You think we didn't have to ? You think we killed them for fun ? I ought to whoop your flank as well ! You forced us into this, this is <b>your</b> doing ! Go to Tartarus, and never come back with intruders again !"
+        }
+    }
+}
