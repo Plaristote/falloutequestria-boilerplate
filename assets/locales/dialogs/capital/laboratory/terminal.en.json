@@ -47,7 +47,7 @@
             "control-room/entry": "Logging in…<br>\nTerminal control room.\n<br><br>\n<font color=\"red\">ALERT:</font> Atmospheric Regulation Module (ARM) is out of service. Please replace the faulty part.",
             "control-room/log-1": "I'm alone. The others have left. I don't know what happened up there yet, but all our systems failed at once. The freight elevator opened, and the Shadow Knights poured in. Security panicked and activated the evacuation protocol. I was forgotten.<br>\n<br>\nI I can still see them. Wandering the halls, floating, looking for me. The darkness they swim in makes my blood run cold. I guess they'll send a team to clean this up… I'll have to be patient.",
             "control-room/log-2": "No news for two days. What the hell are they doing?<br><br>The Shadow Knights are gone… all of them, except one. He's just standing there, just outside the glass. He's not moving, he's watching me. He's waiting. I can't get out.<br>\n<br>\nI checked the cameras. He's not doing anything. Just… there. Like he knows I'll eventually open the door.",
-            "control-room/log-3": "He's talking to me. Not with words. Not with a mouth. Sometimes I think I'm reading it, on the terminal, for a moment, then everything returns to normal.<br>\n<br>\nHe tells me I have nothing to fear. That I just have to open the door.<br>\n<br>\nI think I will. He's right. No one will come again. Only he can save me. It's time.",
+            "control-room/log-3": "He's talking to me. Some way. Sometimes I think I'm reading it, on the terminal, for a moment, then everything returns to normal.<br>\n<br>\nHe tells me I have nothing to fear. That I just have to open the door.<br>\n<br>\nI think I will. He's right. No one will come again. Only he can save me. It's time.",
             "control-room/log-index": "Loading logs…<br>\n<br>\n<i>Above numerous uninteresting notes, the last three notes have evocative titles…</i>",
             "corrupt-files-go-further": "Open the file.",
             "corrupt-files-go-further-beyond": "What the hell is this?",
@@ -90,7 +90,8 @@
             "scientist-room/logs": "<i>Most of the entries appear corrupted and have become unreadable. However, two entries appear to be intact:</i>\n<br><br>\nChoose an entry:",
             "scientist-room/logs-fix-success": "<i>You struggle until you finally recover two more log entries.</i>\n<br><br>\nChoose an entry:",
             "scientist-room/logs-fixed": "Choose an entry:",
-            "scientist-room/mails": "Choose a message:"
+            "scientist-room/mails": "Choose a message:",
+            "chemistry-lab-further-arm-report": "Read the report on the Atmospheric Regulation Module failure."
         }
     }
 }

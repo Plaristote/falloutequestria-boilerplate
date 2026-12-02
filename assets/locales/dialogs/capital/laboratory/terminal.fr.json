@@ -47,7 +47,7 @@
             "control-room/entry": "Connexion en cours…<br>\nTerimnal salle de contrôle.\n<br><br>\n<font color=\"red\">ALERTE :</font> Module de Régulation Atmosphérique (M.R.A.) hors-service. Veuillez remplacer la pièce défectueuse.",
             "control-room/log-1": "Je suis seul. Les autres sont partis. Je ne sais pas encore ce qui s'est passé là-haut, mais tous nos systèmes ont déconnés en même temps. Le monte-charge a ouvert ses portes, et les Chevaliers d'Ombre se sont engouffrés dedans. La sécurité a paniqué, a activé le protocole d'évacuation. Moi, on m'a oublié.<br>\n<br>\nJe les vois encore. Errant dans les couloirs, flottant, me cherchant. L'obscurité dans laquelle ils nagent me glace le sang. Je suppose qu'on va envoyer une équipe pour nettoyer tout ça… je vais m'armer de patience.",
             "control-room/log-2": "Pas de nouvelles depuis deux jours. Qu'est-ce qu'ils foutent putain ?<br><br>Les Chevaliers d'Ombre sont partis… tous, sauf un. Il reste là, juste derrière la vitre. Il ne bouge pas, il me regarde. Il attend. Je ne peux pas sortir.<br>\n<br>\nJ'ai vérifié les caméras. Il ne fait rien. Juste… là. Comme s'il savait que je finirai par ouvrir la porte.",
-            "control-room/log-3": "Il me parle. Pas avec des mots. Pas avec une bouche. Parfois, je crois le lire, sur le terminal, l'espace d'un instant, puis tout redevient normal.<br>\n<br>\nIl me dit que je n'ai rien à craindre. Que je dois juste ouvrir la porte.<br>\n<br>\nJe pense que je vais le faire. Il a raison. Personne ne viendra plus. Lui seul peut me sauver. Il est temps.",
+            "control-room/log-3": "Il me parle. D'une certaine manière. Parfois, je crois le lire, sur le terminal, l'espace d'un instant, puis tout redevient normal.<br>\n<br>\nIl me dit que je n'ai rien à craindre. Que je dois juste ouvrir la porte.<br>\n<br>\nJe pense que je vais le faire. Il a raison. Personne ne viendra plus. Lui seul peut me sauver. Il est temps.",
             "control-room/log-index": "Chargement des logs…<br>\n<br>\n<i>Au-dessus de nombreuses notes sans intérêt, les trois dernières notes portent des titres évocateurs…</i>",
             "corrupt-files-go-furhter-beyond": "Mais c'est quoi ce bordel ?",
             "corrupt-files-go-further": "Ouvrir le fichier.",
@@ -90,7 +90,8 @@
             "scientist-room/logs": "<i>La plupart des entrées semblent corrompues et sont devenues illisibles. Deux entrées semblent cependant intactes :</i>\n<br><br>\nChoisissez une entrée :",
             "scientist-room/logs-fix-success": "<i>Tu bataille jusqu'à finalement récupérer deux autres entrées de jounral.</i>\n<br><br>\nChoisissez une entrée :",
             "scientist-room/logs-fixed": "Choisissez une entrée :",
-            "scientist-room/mails": "Choisissez un message :"
+            "scientist-room/mails": "Choisissez un message :",
+            "chemistry-lab-further-arm-report": "Lire le rapport sur la défaillance du module de régulation atmosphérique."
         }
     }
 }

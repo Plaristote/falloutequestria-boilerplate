@@ -72,7 +72,18 @@ class Dialog {
   }
 
   knowsAboutARM() {
-    return game.quests.getQuest("celestialDevice").hasObjective("find-arm-module");
+    return !!game.quests.getQuest("celestialDevice");
+  }
+
+  doesNotKnowAboutARM() {
+    return !this.knowsAboutARM();
+  }
+
+  readARMReport() {
+    const quest = game.quests.getQuest("celestialDevice");
+
+    if (quest && !quest.hasObjective("find-arm-module"))
+      quest.addObjective("find-arm-module", quest.script.tr("find-arm-module"));
   }
 
   learnedAboutLog47() { this.learnedAboutLogs(47); this.registerShadowPonyClue(47); }
