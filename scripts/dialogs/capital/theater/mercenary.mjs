@@ -1,4 +1,4 @@
-class Dialog {
+export default class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
   }
@@ -83,11 +83,9 @@ class Dialog {
 
   startMercenaryCompanionship() {
     level.addTextBubble(this.dialog.npc, this.dialog.t("on-start-companionship"), 3500, "green");
+    this.dialog.npc.script.routineComponent?.disablePersistentRoutine();
+    this.dialog.npc.tasks.removeTask("updateRoutine");
     this.dialog.npc.setScript("companions/mercenary.mjs");
     this.dialog.npc.script.startCompanionship();
   }
-}
-
-export function create(dialog) {
-  return new Dialog(dialog);
 }

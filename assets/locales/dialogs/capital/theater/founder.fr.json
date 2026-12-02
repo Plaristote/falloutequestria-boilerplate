@@ -12,7 +12,7 @@
             "ask-holodisk-crimes": "Cet holodisque… il est lié à ce passé qui te hante, n'est-ce pas ?",
             "back-to-entry": "J'avais autre chose à te demander.",
             "book/dismissive": "Un bon livre. Mais je préfère ceux avec plus d'action.",
-            "book/entry": "Ponstoïevsky… Il a ce don d'écrire sur l'âme avec une sincérité qui glace les os.\n<br><br>\nLes Poulains Karamazov parlent de libre arbitre, de culpabilité… et du poids de nos choix. Des thèmes qui me hantent depuis longtemps.\n<br><br>\nC'est rafraîchissant de rencontrer quelqu'un de nouveau qui sait de quoi je parle.",
+            "book/entry": "<i>Cette fois-ci, il lève les yeux de son livre, visiblement surpris. Il ferme le livre délicatement.</i><br><br>\nTout à fait. Un livre traitant du libre arbitre, de culpabilité… et du poids de nos choix. Des thèmes qui me hantent depuis longtemps. C'est rafraîchissant de rencontrer quelqu'un de nouveau qui sait de quoi je parle.",
             "book/on-action": "Hm. Ca reste à prouver. Ce corps n'est pas prêt de me laisser mourrir de vieillese, en tout cas !<br>\nNe t'inquiète pas pour moi. Le passé me ratrappe de temps en temps, mais je vivrais. C'est important, d'être triste, de temps en temps.",
             "book/on-book-dismissive": "Encore un fan de Daring Do, je présume ? Il faut de tout pour faire un monde, à chacun ses goûts !",
             "book/on-crimes": "Tu ne peux même pas l'imaginer.",
@@ -47,7 +47,15 @@
             "next": "[suite]",
             "on-action-take-care": "Si tu le dis. Mais, prend soin de toi.",
             "thanks-about-secret-tunnel": "Merci.",
-            "topic-move-on": "Parlons plutôt d'autre chose."
+            "topic-move-on": "Parlons plutôt d'autre chose.",
+            "tunnel-holodisk-asked": "Dommage. Alors, si vous redescendez… gardez l'œil ouvert. Il est à moi, et je l'ai perdu dans ces tunnels il y a bien longtemps. Si jamais vous le trouvez, rapportez-le-moi.",
+            "tunnel-holodisk-not-yet": "Non, pas encore. Je ne l'ai pas vu.",
+            "tunnel-menace": "Pas un mot, vieille goule, ou ça va mal finir.",
+            "tunnel-menaced": "<i>Il recule, sa voix se brise en un cri.</i>\n<br><br>\nAu secours ! Un intrus dans le théâtre ! <b>Un intrus !</b> À moi ! À moi, tous !",
+            "tunnel-reassure": "Doucement ! Je ne vous veux aucun mal. Je viens des tunnels, c'est tout.",
+            "tunnel-reassured": "<i>Il abaisse son sabot, souffle et se laisse retomber dans son fauteuil.</i>\n<br><br>\nLes tunnels… bien sûr. Pardon, vous m'avez fait une peur terrible. Mon cœur n'est plus ce qu'il était.\n<br><br>\nMais puisque vous êtes passé par là… dites-moi, avez-vous croisé un holodisque ? Le mien. Je l'ai perdu il y a bien longtemps.",
+            "tunnel-reassured-holodisk-given": "<i>Il abaisse son sabot, souffle et se laisse retomber dans son fauteuil.</i>\n<br><br>\nLes tunnels… bien sûr. Pardon, vous m'avez fait une peur terrible. Mon cœur n'est plus ce qu'il était.\n<br><br>\nMais c'est vous qui m'avez rapporté mon holodisque. Entrez, entrez. La prochaine fois, un petit coup sur la trappe serait apprécié.",
+            "tunnel-surprise": "<i>L'étagère racle le sol. Whispering Ash laisse tomber son livre et bondit de sa chaise, un sabot sur la poitrine.</i>\n<br><br>\nQu'est-ce que… La trappe ! Personne n'est remonté par là depuis des années ! Qui êtes-vous ? Que faites-vous dans ma chambre ?"
         }
     }
 }

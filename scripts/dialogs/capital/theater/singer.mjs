@@ -1,4 +1,4 @@
-class Dialog {
+export default class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
     this.loverQuest = game.quests.getQuest("capital/ghouls-love");
@@ -6,7 +6,7 @@ class Dialog {
 
   getEntryPoint() {
     if (this.dialog.npc.hasVariable("met"))
-      return "entry";
+      return this.loverQuest && this.loverQuest.completed ? "entry-in-love" : "entry";
     this.dialog.npc.setVariable("met", 1);
     return "introduction";
   }
@@ -49,10 +49,7 @@ class Dialog {
 
   loveTriggerConfession() {
     this.loverQuest.setVariable("discreet", 1);
+    this.loverQuest.setVariable("confessor", "singer");
     this.loverQuest.completeObjective("mediate");
   }
-}
-
-export function create(dialog) {
-  return new Dialog(dialog);
 }

@@ -1,6 +1,6 @@
 import {QuestFlags} from "../../../quests/helpers.mjs";
 
-class Dialog {
+export default class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
     this.loverQuest = game.quests.getQuest("capital/ghouls-love");
@@ -11,6 +11,8 @@ class Dialog {
   }
 
   introduction() {
+    if (!this.dialog.previousAnswer && this.loverQuest && this.loverQuest.completed)
+      return { text: this.dialog.t("in-love-greeting") + "<br><br>" + this.dialog.t("introduction"), mood: "smile" };
     switch (this.dialog.previousAnswer) {
     case "singer-compliment":
       return { textKey: "drinks-singer-compliment", mood: "smile" };
@@ -33,6 +35,11 @@ class Dialog {
     }
   }
 
+  onStartLoveRoute() {
+    if (this.loverQuest && this.loverQuest.completed)
+      return "goul-love/thanks";
+  }
+
   startGhoulLove() {
     if (!this.loverQuest)
       this.loverQuest = game.quests.addQuest("capital/ghouls-love", QuestFlags.HiddenQuest);
@@ -44,7 +51,8 @@ class Dialog {
   }
 
   ghoulLoveKnowsAboutFeelings() {
-    return this.loverQuest && this.loverQuest.inProgress && this.loverQuest.isObjectiveCompleted("investigate");
+    return this.loverQuest && this.loverQuest.inProgress && this.loverQuest.isObjectiveCompleted("investigate")
+      && !this.loverQuest.isObjectiveCompleted("mediate");
   }
 
   ghoulLoveSuspicions() {
@@ -62,11 +70,14 @@ class Dialog {
     return null;
   }
 
-  ghoulLoveCompleted() {
+  ghoulLoveEncouraged() {
+    this.loverQuest.setVariable("confessor", "barmaid");
     this.loverQuest.completeObjective("mediate");
   }
-}
 
-export function create(dialog) {
-  return new Dialog(dialog);
+  ghoulLoveCompleted() {
+    this.loverQuest.setVariable("confessor", "barmaid");
+    this.loverQuest.setVariable("slowBurn", 1);
+    this.loverQuest.completeObjective("mediate");
+  }
 }

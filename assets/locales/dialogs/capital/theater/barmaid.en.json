@@ -18,6 +18,10 @@
             "ask-drink-politely": "Good evening. May I ask what you have to serve?",
             "back-to-intro": "I see. Let's talk about something else.",
             "drinks": "We have our own beer, brewed in-house using a still designed by <b>Rotten Gear</b>. A marvel of engineering, though its creator is… less refined.",
+            "drinks-about-bar": "I won't argue with that! So, what can I get you?",
+            "drinks-back-to-intro": "Of course. Can I get you something?",
+            "drinks-polited": "Finally, somepony who still remembers civility. Few in these wastelands understand that good manners are the mortar of civilization.",
+            "drinks-singer-compliment": "Her voice is one of a kind, yes… It has crossed the centuries, carried sorrows and memories nobody else could sing.\n<br><br>\n<b>Rotten Gear</b> says she sounds like a broken old radio, but I think he's just jealous he can't do anything but grumble.\n<br><br>\nAt least you know beauty when you hear it. The next drink is on me.",
             "entry-exit": "No thank you, I'm not drinking.",
             "exit-about-bar": "A good bar is a home.",
             "exit-investigation-result": "Anyway, let's talk about something else.",
@@ -28,6 +32,8 @@
             "ghoul-love-investigation-give-up": "Suit yourself.",
             "ghoul-love-investigation-start": "So I won't say anything… but I'll keep my ears peaked.",
             "ghoul-love-sure-about-suspicions": "Whispering Ash? Are you sure this is more than friendship ?",
+            "ghoul-love/encouraged-confession": "<i>Amber Glow shakes her head with a sad smile.</i>",
+            "ghoul-love/shrug": "<i>Amber Glow sighs, looking uncertain.</i>",
             "goul-love/feelings-confirmed": "Damn… after all these years, and it took a snooping smoothskin to make me find out.\n<br><br>\nOkay… okay. I'll have to… think about all this. But thanks, I guess.\n<br><br>\nAnd most importantly, keep it to yourself now, okay? I have my pride.",
             "goul-love/feelings-confirmed-and-encouraged": "Talk to her, huh? Like it's that simple…\n<br><br>\nMaybe… Maybe I should. After all, it's not like we have eternity ahead of us…\n<br><br>\nYou're the type to get involved in everything, aren't you? You must get along well with Broken Lens! But hey… maybe this time it wasn't such a bad idea.",
             "goul-love/feelings-revealed": "She… does she love me too?\n<br><br>\nBy Celestia, I said I didn't want any indiscretions… and here you come with this!\n<br><br>\nI should be furious that you went snooping… but how could I be?\n<br><br>\nAre you sure about that? Did she tell you in person?",
@@ -44,7 +50,13 @@
             "singer-disrespect": "Her voice is… hoarse. A little disturbing.",
             "singer-disrespected": "You smoothskin people can't understand.\n<br><br>\nWe've seen centuries pass, we've lost more than you can imagine. His voice soothes our scars.\n<br><br>\nIf that bothers you… no one's forcing you to stay.",
             "start-love-route": "You stayed for her, didn't you ?",
-            "take-drink": "I'll give it a try."
+            "take-drink": "I'll give it a try.",
+            "in-love-greeting": "<i>Amber Glow is beaming, and keeps glancing towards the stage.</i><br><br>Hey, you. I haven't forgotten what you did for us. Drinks are still on me, you know.",
+            "scene-barmaid-answer": "You… you mean it? I love you too, you old fool.",
+            "scene-barmaid-confession": "Wailing Tunes… I've been a coward for years. I love you. There. I said it.",
+            "scene-barmaid-embrace": "Well then… the first round is on the house. For both of us.",
+            "goul-love/thanks": "<i>Amber Glow sighs, but she can't quite hide her smile.</i><br><br>Don't push your luck. Poking your nose into other people's hearts isn't a hobby, it's a public menace.<br><br>…But thank you. I would never have dared on my own. Don't expect me to say it twice.",
+            "sleeping-bubble": "The bar is closed, hon. Come back when the sun's up."
         }
     }
 }

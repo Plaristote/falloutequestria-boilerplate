@@ -23,6 +23,11 @@ export class GhoulsLove extends QuestHelper {
         this.model.addObjective("mediate", this.tr("mediate"));
         break ;
       case "mediate":
+        this.model.addObjective("confession", this.tr("confession"));
+        if (level.script?.onLoveMediated)
+          level.script.onLoveMediated();
+        break ;
+      case "confession":
         this.model.completed = true;
         game.dataEngine.addReputation("ash-aven", 20);
     }

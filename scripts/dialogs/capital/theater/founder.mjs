@@ -1,4 +1,4 @@
-class Dialog {
+export default class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
   }
@@ -32,11 +32,27 @@ class Dialog {
   }
 
   openSecretTunnel() {
-    const shelf = level.findObject("founder-room.shelf");
-    shelf.script.moved = true;
-    shelf.script.onMoved();
-    level.setObjectPosition(shelf, 16, 9, 0);
+    level.findObject("founder-room.shelf").script.pushAside();
     this.dialog.npc.setVariable("openTunnel", 1);
+  }
+
+  onTunnelMenaced() {
+    level.script.onFounderCalledForHelp();
+  }
+
+  holodiskQuestOver() {
+    const quest = game.quests.getQuest("capital/founders-holodisk");
+
+    return !!quest && quest.completed;
+  }
+
+  canBeAskedAboutHolodisk() {
+    return !this.holodiskQuestOver();
+  }
+
+  tunnelReassured() {
+    if (this.holodiskQuestOver())
+      return { textKey: "tunnel-reassured-holodisk-given", mood: "smile" };
   }
 
   startHolodiskQuest() {
@@ -72,8 +88,4 @@ class Dialog {
     const logs = JSON.parse(game.getVariable("readOmbrageLogs", "[]"));
     return logs.indexOf(93) >= 0;
   }
-}
-
-export function create(dialog) {
-  return new Dialog(dialog);
 }

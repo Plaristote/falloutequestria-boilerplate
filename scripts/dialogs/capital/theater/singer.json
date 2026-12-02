@@ -98,6 +98,14 @@
             "mood": "smile",
             "text": "entry"
         },
+        "entry-in-love": {
+            "answers": [
+                "intro-ask-questions",
+                "leave"
+            ],
+            "mood": "smile",
+            "text": "entry-in-love"
+        },
         "introduction": {
             "answers": [
                 "disrespecting",
@@ -120,6 +128,7 @@
             "answers": [
             ],
             "hook": "loveTriggerConfession",
+            "mood": "smile",
             "text": "love-quest/convince-success"
         },
         "love-quest/guessed": {

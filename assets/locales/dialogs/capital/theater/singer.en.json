@@ -2,10 +2,13 @@
     "dialogs": {
         "capital/theater/singer": {
             "about": "If you ask for a little of my time,<br>\nI grant it to you most graciously,<br>\nAsk your questions, young pony,<br>\nI'll be happy to answer them!",
+            "about-self": "Before the war broke the scenery down,<br>\nI was a diva, a golden star.<br>\nI sang opera, tragedies of old,<br>\nIn this very theater, under chandeliers of gold.\n<br><br>\nThen the bombs fell, the light fell mute,<br>\nAnd in these dark ruins, I came back to my roots.<br>\nThe boards are dead, but the song remains,<br>\nOne last act for the souls that remain.\n<br><br>\n<i>She sketches a sad smile.</i>\n<br><br>\nThe melodies of the past cannot be erased,<br>\nSo I still sing, for those who care to listen.",
+            "about-town": "Ash-Aven… It's a funny story, you know. This place was nothing but a heap of rubble when I got here. A broken stage, gutted walls… but something here called to me.\n<br><br>\nI met <b>Whispering Ash</b> soon after. Two lost souls, wandering the ruins of the past. He and I quickly understood that we were meant to be friends. We spent whole nights reading aloud, reciting forgotten poems. He convinced me to stay.\n<br><br>\n<i>She sketches an amused smile.</i>\n<br><br>\nThen came <b>Rotten Gear</b>… Ah, that boor. He claims not to like my songs, but he has never left this place either.\n<br><br>\nThere was also <b>Broken Lens</b>, who can never be silenced, and who always pokes his muzzle in everywhere! He makes this place of death livelier! But if you care for your secrets, he is not the one to share them with!\n<br><br>\nAnd finally… <b>Amber Glow</b>. The little flame that brought this theater back to life. She is the one who suggested turning these ruins into a refuge… and who insisted we set up a bar.\n<br><br>\n<i>Her gaze softens slightly.</i>\n<br><br>\nWithout her, this place would be nothing but a graveyard of memories.",
             "ask-about-love": "Let's talk about the mtters of the heart. Are you saving yours for someone?",
             "ask-about-self": "Tell me about yourself.",
             "ask-about-town": "How did you end up in Ashaven ?",
             "compliment-voice": "Your voice is raspy, but beautiful and deep, it resonates with emotions out of this world!",
+            "complimented": "You are a flatterer, and I thank you,<br>\nSincere praise is something I long for.<br>\nMy voice is a specter of a time long gone,<br>\nAn echo of the world that war has lost.",
             "disrespected": "So you find it pleasant to insult my singing?<br>\nI pity your ear, with its pitiful taste.<br>\nIf the beauty of the notes is unbearable to you,<br>\nYour ears, like your heart, are pathetic.",
             "disrespecting": "It's just that your voice made me sick, you really sing like a pot!",
             "entry": "Well, the stranger is back,<br>no doubt to play a trick on me?",
@@ -18,14 +21,22 @@
             "love-guess-barmaid": "What if it was… Amber Glow ?",
             "love-guess-founder": "Could it be… Whispering Ash ?",
             "love-guess-self": "I sure hope it's me !",
+            "love-guessed-founder": "Ash is a brother, a friend sincere,<br>But between the two of us, nothing's clear.<br>Our souls are bound by shadow and time,<br>But love never took that turn, nor that line.<br><br>You'll have to guess elsewhere, dear friend,<br>My heart is hidden, far from this end.",
+            "love-guessed-self": "What a flatterer you are, how charming indeed,<br>But too many centuries stand between us, I fear!<br><br>I enjoy the mischief in your pretty words,<br>But for a romance, seek another muse.",
             "love-press": "So no one finds favor in your eyes ?",
+            "love-quest/complimented": "Charming, you say? Now that surprises me,\nA ghoul in tatters, and a pony so fair,\nNo, truly, the pairing is too absurd to bear!\n\nIf my song moves you, if my voice enchants,\nThen enjoy what shines, and take your chance.\nBut do not think, handsome stranger,\nYour smile will put my heart in danger.\n\n<i>She smiles more softly, a little wistful:</i>\nThe hearts that beat so far from mine\nAre lovely to see, but out of reach in time.",
             "love-quest/convince-failure": "A ghoul's love isn't meant to shine,<br>\nOur hearts, too faded, no longer know how to dream.",
             "love-quest/convince-success": "A ghoul's love isn't meant to shine,<br>\nBut perhaps a song can reveal all.\n<br><br>\nIn lieu of another song, I will make my confession,<br>\nMay her ears catch the echo of my vows.",
             "love-quest/guessed": "Amber? What an absurd and insane idea,<br>\nWe're… friends, nothing more to think about.\n<br><br>\nBut how impertinent, to pry into my heart!<br>\nSuch chatter is just rumor.",
             "love-quest/intro": "A ghoul's heart, is it still a heart?<br>\nOr is it only a vestige, faded and dead?<br>\n<br>\nLove is a specter, it prowls the air,<br>\nBut cursed souls hardly love in the light.",
             "love-quest/pressed": "Discretion is golden, elegance is a virtue,<br>\nIt is not courteous to expose what is unknown.<br>\nBut perhaps, one day, a being took his place,<br>\nIn my ashen heart, in this world of ice…",
             "love-stop-guessing": "I understand. I won't bother you any further! See you later!",
-            "love-try-convince": "You love her ! Just own it, it's nothing to be ashamed of."
+            "love-try-convince": "You love her ! Just own it, it's nothing to be ashamed of.",
+            "entry-in-love": "Ah, the stranger returns,<br>the one who turned my silence into a duet.<br>What brings you back to my stage?",
+            "scene-singer-confession": "Amber Glow, my oldest friend, hear me out: every song I ever sang had your name hidden in it. I love you, and I am tired of staying silent.",
+            "scene-singer-answer": "Somepony has been whispering. May it be for the best. Since the secret is out: my heart answers yours, Amber.",
+            "scene-singer-embrace": "Then let the silence end here. Tonight, the song is for you alone.",
+            "sleeping-bubble": "Silence, stranger… a diva needs her beauty sleep. Come back at dawn."
         }
     }
 }

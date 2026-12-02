@@ -107,6 +107,7 @@
             "text": "singer-disrespect"
         },
         "start-love-route": {
+            "hook": "onStartLoveRoute",
             "state": "goul-love/intro",
             "text": "start-love-route"
         },
@@ -181,7 +182,7 @@
         "goul-love/feelings-confirmed-and-encouraged": {
             "answers": [
             ],
-            "hook": "ghoulLoveCompleted",
+            "hook": "ghoulLoveEncouraged",
             "mood": "smile",
             "text": "goul-love/feelings-confirmed-and-encouraged"
         },
@@ -233,6 +234,13 @@
             "hook": "ghoulLoveSuspicions",
             "mood": "sad",
             "text": "goul-love/suspicions"
+        },
+        "goul-love/thanks": {
+            "answers": [
+                "back-to-intro"
+            ],
+            "mood": "smile",
+            "text": "goul-love/thanks"
         },
         "introduction": {
             "answers": [

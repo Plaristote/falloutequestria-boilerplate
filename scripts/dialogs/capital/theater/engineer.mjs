@@ -129,7 +129,8 @@ export default class extends DialogHelper {
   }
 
   isRepairTrainingAvailable() {
-    return !this.dialog.npc.hasVariable("trained-with");
+    return !this.dialog.npc.hasVariable("trained-with")
+        && this.dialog.npc.statistics.repair > game.player.statistics.repair;
   }
 
   canTrainRepair() {
@@ -138,7 +139,7 @@ export default class extends DialogHelper {
 
   learnRepair() {
     const maxTraining = this.dialog.npc.statistics.repair - game.player.statistics.repair;
-    const trainingValue = Math.min(15, maxTraining);
+    const trainingValue = Math.max(0, Math.min(15, maxTraining));
 
     game.appendToConsole(i18n.t("messages.training", { skill: i18n.t("cmap.repair"), amount: trainingValue }));
     game.player.statistics.repair += trainingValue;

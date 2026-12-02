@@ -115,6 +115,19 @@
         "topic-move-on": {
             "state": "introduction",
             "text": "topic-move-on"
+        },
+        "tunnel-holodisk-not-yet": {
+            "availableHook": "canBeAskedAboutHolodisk",
+            "state": "tunnel-holodisk-asked",
+            "text": "tunnel-holodisk-not-yet"
+        },
+        "tunnel-menace": {
+            "state": "tunnel-menaced",
+            "text": "tunnel-menace"
+        },
+        "tunnel-reassure": {
+            "state": "tunnel-reassured",
+            "text": "tunnel-reassure"
         }
     },
     "entryPoint": "introduction",
@@ -295,6 +308,38 @@
             "hook": "openSecretTunnel",
             "mood": "cocky",
             "text": "laboratory/secret-tunnel#2"
+        },
+        "tunnel-holodisk-asked": {
+            "answers": [
+            ],
+            "hook": "startHolodiskQuest",
+            "mood": "sad",
+            "text": "tunnel-holodisk-asked"
+        },
+        "tunnel-menaced": {
+            "answers": [
+            ],
+            "hook": "onTunnelMenaced",
+            "mood": "angry",
+            "text": "tunnel-menaced"
+        },
+        "tunnel-reassured": {
+            "answers": [
+                "bring-holodisk",
+                "tunnel-holodisk-not-yet",
+                "entry-leave"
+            ],
+            "hook": "tunnelReassured",
+            "mood": "sad",
+            "text": "tunnel-reassured"
+        },
+        "tunnel-surprise": {
+            "answers": [
+                "tunnel-reassure",
+                "tunnel-menace"
+            ],
+            "mood": "angry",
+            "text": "tunnel-surprise"
         }
     }
 }

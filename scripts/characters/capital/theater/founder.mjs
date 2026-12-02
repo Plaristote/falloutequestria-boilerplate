@@ -1,20 +1,20 @@
-import {CharacterBehaviour} from "./../../character.mjs";
+import {TheaterGhoul} from "./ghoul.mjs";
 
-export default class extends CharacterBehaviour {
-  constructor(model) {
-    super(model);
-  }
+export default class extends TheaterGhoul {
+  get dialogName() { return "capital/theater/founder"; }
+  get bedName() { return "founder-room.bed"; }
+  get defaultWorkPosition() { return { x: 15, y: 10, z: 0 }; }
 
   get dialog() {
     if (this.model.hasVariable("notTalking"))
       return null;
-    return "capital/theater/founder";
+    return super.dialog;
   }
 
   get textBubbles() {
     if (this.model.hasVariable("notTalking"))
       return [{ content: i18n.t("dialogs.capital/theater/founder.brooding-bubble"), duration: 3000, color: "darkblue" }];
-    return null;
+    return super.textBubbles;
   }
 
   startBrooding() {

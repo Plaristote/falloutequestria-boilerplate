@@ -1,12 +1,11 @@
-import {CharacterBehaviour} from "./../../character.mjs";
+import {TheaterGhoul} from "./ghoul.mjs";
 
-export class Journalist extends CharacterBehaviour {
-  constructor(model) {
-    super(model);
-    this.dialog = "capital/theater/journalist";
-  }
+export class Journalist extends TheaterGhoul {
+  get dialogName() { return "capital/theater/journalist"; }
+  get bedName() { return "journalist-room.bed"; }
+  get defaultWorkPosition() { return { x: 7, y: 46, z: 0 }; }
 
   get speakOnDetection() {
-    return !this.model.hasVariable("met");
+    return super.speakOnDetection && !this.model.hasVariable("met");
   }
 }

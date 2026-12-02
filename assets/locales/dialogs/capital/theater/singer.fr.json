@@ -31,7 +31,12 @@
             "love-quest/intro": "Un cœur de goule, est-ce un cœur encore ?<br>\nOu n'est-ce qu'un vestige, fané et mort ?<br>\n<br>\nL'amour est un spectre, il rôde dans l'air,<br>\nMais les âmes maudites n'aiment guère en lumière.",
             "love-quest/pressed": "Discrétion est d'or, élégance est vertu,<br>\nIl n'est point courtois d'exposer ce qui n'est su.<br>\nMais peut-être, un être, un jour a pris place,<br>\nDans mon cœur en cendre, dans ce monde de glace…",
             "love-stop-guessing": "Je comprends. Je ne t'embêtes pas plus ! À plus tard !",
-            "love-try-convince": "Tu l'aimes ! Avoue-le, ce n'est pas une honte."
+            "love-try-convince": "Tu l'aimes ! Avoue-le, ce n'est pas une honte.",
+            "entry-in-love": "Ah, l'étranger revient,<br>celui qui a changé mon silence en duo.<br>Qu'est-ce qui vous ramène sur ma scène ?",
+            "scene-singer-confession": "Amber Glow, ma plus vieille amie, écoute-moi : chaque chanson que j'ai chantée cachait ton nom. Je t'aime, et je suis lasse de me taire.",
+            "scene-singer-answer": "Alors on t'a soufflé quelque chose. Ce théâtre porte les rumeurs mieux que les échos. Mais puisque le secret est éventé : mon coeur répond au tien, Amber Glow.",
+            "scene-singer-embrace": "Alors que le silence s'achève ici. Ce soir, la chanson n'est que pour toi.",
+            "sleeping-bubble": "Silence, étranger… même une diva a besoin de son sommeil de beauté. Revenez à l'aube."
         }
     }
 }

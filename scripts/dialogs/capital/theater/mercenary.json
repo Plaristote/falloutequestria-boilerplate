@@ -28,6 +28,7 @@
             "text": "ask-about-feral-ghoul-2"
         },
         "ask-about-feral-ghouls": {
+            "state": "about-self/about-feral-ghouls",
             "text": "ask-about-feral-ghouls"
         },
         "ask-about-ghouls": {

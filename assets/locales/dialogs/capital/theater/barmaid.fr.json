@@ -50,7 +50,13 @@
             "singer-disrespect": "Sa voix est… rauque. Un peu dérangeante.",
             "singer-disrespected": "Vous, les peaudouces, ne pouvez pas comprendre.\n<br><br>\nNous avons vu des siècles passer, nous avons perdu plus que vous ne pouvez l'imaginer. Sa voix apaise nos cicatrices.\n<br><br>\nSi cela vous dérange… personne ne vous oblige à rester.",
             "start-love-route": "Vous êtes resté pour elle, n'est-ce pas ?",
-            "take-drink": "Je vais essayer."
+            "take-drink": "Je vais essayer.",
+            "in-love-greeting": "<i>Amber Glow rayonne, et jette sans cesse des regards vers la scène.</i><br><br>Tiens, toi. Je n'ai pas oublié ce que tu as fait pour nous. La tournée est toujours pour moi, tu sais.",
+            "scene-barmaid-answer": "Tu… tu le penses vraiment ? Pendant toutes ces années, j'étais persuadée que c'était Whispering Ash ! Je t'aime aussi, vieille folle.",
+            "scene-barmaid-confession": "Wailing Tunes… je suis une lâche depuis des années. Je t'aime. Voilà, je l'ai dit.",
+            "scene-barmaid-embrace": "Eh bien… la première tournée est offerte par la maison. Pour vous deux.",
+            "goul-love/thanks": "<i>Amber Glow soupire, mais n'arrive pas tout à fait à cacher son sourire.</i><br><br>Ne pousse pas ta chance. Fourrer son nez dans le coeur des autres, ce n'est pas un passe-temps, c'est un danger public.<br><br>…Mais merci. Je n'aurais jamais osé toute seule. N'attends pas que je le répète.",
+            "sleeping-bubble": "Le bar est fermé, mon grand. Reviens quand le soleil sera levé."
         }
     }
 }

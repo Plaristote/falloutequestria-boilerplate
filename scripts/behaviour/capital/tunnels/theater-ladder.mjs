@@ -8,6 +8,7 @@ export class TheaterLadder {
   }
 
   onUse() {
+    game.setVariable("capitalTheaterFromTunnels", 1);
     game.switchToLevel("capital-theater", "tunnel-entry-zone");
   }
 }

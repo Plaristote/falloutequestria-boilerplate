@@ -12,7 +12,7 @@
             "ask-holodisk-crimes": "This holodisk… it's related to the past that's haunting you, right ?",
             "back-to-entry": "Let's talk about something else.",
             "book/dismissive": "A good book. But I enjoy adventure books better.",
-            "book/entry": "<i>This time, he looks up from his book, visibly surprised. He slowly closes it.</i>\n<br><br>\nPonstoïevsky… he has a gift for writing down souls with a blinding sincerity.\n<br><br>\n\"The Karamazov Colts\" speaks about free will, guilt… the weight of our choices. Matters that have been haunting me for quite a while now…\n<br><br>\nIt's refreshing to meet someone new who knows what I'm talking about.",
+            "book/entry": "<i>This time, he looks up from his book, visibly surprised. He slowly closes it.</i>\n<br><br>\nIndeed. A book about free will, guilt… weight of our choices. Matters that have been haunting me for quite a while now… it's refreshing to meet someone new who knows what I'm talking about.",
             "book/on-action": "Hm. Speak for yourself. That body of mine just won't let me die !<br>\nDon't worry too much about me. Sometimes, the past catches up to me, but I'll be fine. It's good to be sad, every once in a while.",
             "book/on-book-dismissive": "Another Daring Do fan, is that it ? Well, to each their own.",
             "book/on-crimes": "You don't know the tenth of it.",
@@ -47,7 +47,15 @@
             "next": "[next]",
             "on-action-take-care": "If you say so. Take care of yourself though.",
             "thanks-about-secret-tunnel": "Thank you.",
-            "topic-move-on": "Let's talk about somethng else."
+            "topic-move-on": "Let's talk about somethng else.",
+            "tunnel-holodisk-asked": "A pity. Then, if you go back down… please keep your eyes open. It's mine, and I lost it somewhere in those tunnels a long time ago. If you ever find it, bring it back to me.",
+            "tunnel-holodisk-not-yet": "No, not yet. I haven't seen it.",
+            "tunnel-menace": "Keep quiet, old ghoul, or this gets ugly.",
+            "tunnel-menaced": "<i>He backs away, his voice cracking into a shout.</i>\n<br><br>\nHelp! Intruder in the theater! <b>Intruder!</b> To me! To me, all of you!",
+            "tunnel-reassure": "Easy! I mean no harm. I came from the tunnels, that's all.",
+            "tunnel-reassured": "<i>He lowers his hoof, breathes out, and sinks back into his chair.</i>\n<br><br>\nThe tunnels… of course. I'm sorry, you gave me a terrible fright. My heart isn't what it used to be.\n<br><br>\nBut since you've been down there… tell me, did you come across a holodisk? Mine. I lost it a long time ago.",
+            "tunnel-reassured-holodisk-given": "<i>He lowers his hoof, breathes out, and sinks back into his chair.</i>\n<br><br>\nThe tunnels… of course. I'm sorry, you gave me a terrible fright. My heart isn't what it used to be.\n<br><br>\nBut you're the one who brought my holodisk back. Come in, come in. Next time, a knock on the hatch would be appreciated.",
+            "tunnel-surprise": "<i>The shelf grinds across the floor. Whispering Ash drops his book and jumps out of his chair, a hoof pressed to his chest.</i>\n<br><br>\nWhat in… The hatch! Nopony has come up through there in years! Who are you? What are you doing in my room?"
         }
     }
 }
