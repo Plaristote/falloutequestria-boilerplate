@@ -40,7 +40,7 @@ class Jail {
     for (var i = 0 ; i < this.model.groups.length ; ++i) {
       const cell = this.model.groups[i];
 
-      if (cell.getControlZoneOccupants().indexOf(level.player)) {
+      if (cell.getControlZoneOccupants().indexOf(level.player) >= 0) {
         level.player.unsetVariable(this.wantedVarname);
         level.moveCharacterToZone(level.player, this.model.controlZone);
         game.appendToConsole(i18n.t("messages.jail-sentence-over"));
