@@ -13,28 +13,55 @@ export default class extends DialogHelper {
       return "meeting";
     if (this.patrolQuest && !this.patrolQuest.isObjectiveCrossedOff("report"))
       return `work/patrol/report-${this.patrolQuest.isObjectiveCompleted("patrol") ? "success" : "failure"}`;
+    if (this.siegeQuest?.inProgress) {
+      if (this.siegeQuest.isObjectiveCompleted("kill-herd"))
+        return "work/siege/report-success";
+      if (this.siegeQuest.script.herdEscaped)
+        return "work/siege/report-escaped";
+    }
   }
 
-  get metaQuest() { return game.quests.getQuest("cristal-den/copper"); }
   get patrolQuest() { return game.quests.getQuest("cristal-den/copper-patrol"); }
   get outpostQuest() { return game.quests.getQuest("cristal-den/copper-outpost"); }
+  get siegeQuest() { return game.quests.getQuest("cristal-den/copper-siege"); }
   get isGoldenHerdDestroyed() { return game.getVariable("goldenHerdDestroyedAtThornhoof", 0) == 1; }
 
   onAskedForWork() {
     if (!this.dialog.npc.hasVariable("introduced"))
       return "work/ask-name";
-    if (this.metaQuest)
+    if (this.patrolQuest || this.outpostQuest || this.siegeQuest)
       return this.followupWorkState();
   }
 
   followupWorkState() {
-    if (this.metaQuest.isObjectiveCrossedOff("outpost"))
+    if (this.siegeQuest?.inProgress)
+      return "work/siege/in-progress";
+    if (this.outpostQuest) {
+      if (this.outpostQuest.inProgress)
+        return "work/outpost/in-progress";
       return this.followupJobsOver();
-    if (this.metaQuest.isObjectiveCrossedOff("patrol"))
-      return "work/outpost/intro";
+    }
+    if (this.patrolQuest.inProgress)
+      return "work/patrol/in-progress";
+    return "work/outpost/intro";
+  }
+
+  get isBibinLineCompromised() {
+    const delivery = game.quests.getQuest("cristal-den/bibins-sabotage-delivery");
+
+    return !!delivery && !!delivery.failed;
+  }
+
+  canOfferSiegeQuest() {
+    const rescue = game.quests.getQuest("cristal-den/bibins-rescue-herd");
+
+    return !this.siegeQuest && this.isBibinLineCompromised
+        && !(rescue && rescue.isObjectiveCrossedOff("rescue"));
   }
 
   followupJobsOver() {
+    if (this.canOfferSiegeQuest())
+      return "work/siege/offer";
     if (!game.quests.hasQuest("cristal-den/potioks-spy") && !matriarchDead()) {
       game.setVariable("enforcerCaptainSentPlayerToPotioks", 1);
       return "work/send-to-potioks";
@@ -84,6 +111,25 @@ export default class extends DialogHelper {
 
   startOutpostQuest() {
     game.quests.addQuest("cristal-den/copper-outpost");
+  }
+
+  startSiegeQuest() {
+    game.quests.addQuest("cristal-den/copper-siege");
+  }
+
+  get siegeWorkReward() {
+    return 400;
+  }
+
+  onReportSiegeSuccess() {
+    game.player.inventory.addItemOfType("bottlecaps", this.siegeWorkReward);
+    this.siegeQuest.completeObjective("report");
+    this.siegeQuest.completed = true;
+  }
+
+  onReportSiegeEscaped() {
+    this.siegeQuest.failObjective("report");
+    this.siegeQuest.failed = true;
   }
 
   get patrolWorkReward() {

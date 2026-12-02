@@ -9,7 +9,13 @@
       "desc-complete": "Tu as tout cafté à la Matriarche. Elle n'a pas semblée très surprise. Elle prépare maintenant quelque chose de gros.",
       "findEvidence": "Trouve une preuve des crimes de Bibin",
       "confirmTies": "Fais ton rapport à la Matriarche",
-      "outpost-note": "<p><b>AVANT-POSTE #4 - CONFIDENTIEL</b></p><p>0600 - 4 gardes, 4 en patrouille<br>1200 - 8 gardes<br>1800 - 4 gardes, 4 en patrouille<br>0000 - 8 gardes<br>Radio: 91.7</p><p><i>Scribbled hastily, in a different hoofwriting:</i><br>Hit at 1830. Intercept patrol on north road. Kill radio operator first. Move onto the outpost.</p>"
+      "outpost-note": "<p><b>AVANT-POSTE #4 - CONFIDENTIEL</b></p><p>0600 - 4 gardes, 4 en patrouille<br>1200 - 8 gardes<br>1800 - 4 gardes, 4 en patrouille<br>0000 - 8 gardes<br>Radio: 91.7</p><p><i>Scribbled hastily, in a different hoofwriting:</i><br>Hit at 1830. Intercept patrol on north road. Kill radio operator first. Move onto the outpost.</p>",
+      "desc-found-herd-letter": "Tu as trouvé ta preuve sur la cheffe des cavaliers du Troupeau d'Or assiégés dans la ferme : une lettre signée de Bibin lui-même, qui leur dit de tenir bon jusqu'à ce qu'il les sorte de là.",
+      "herd-letter": "<p><b>— À BRÛLER APRÈS LECTURE —</b></p><p>Les gardes ont été alerté de votre activité dans la région. Je vous recommande de trouver une planque discrète et de vous faire oublier. Limitez les communications radio aux urgences. En cas de pépin, je tâcherais d'envoyer du renfort. Gardez le Troupeau tranquille jusqu'à ce que la livraison soit prête.</p><p><i>— Bibin</i></p>"
     }
+  },
+  "items": {
+    "quest-bibin-herd-letter": "Lettre de Bibin",
+    "quest-bibin-outpost-note": "Horaires de garde de l'avant-poste"
   }
 }

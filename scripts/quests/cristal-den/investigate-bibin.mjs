@@ -10,6 +10,7 @@ export class InvestigateBibin extends QuestHelper {
     let xp = 1250;
     if (this.metHerdLeader) xp += 250;
     if (this.hasNoteEvidence) xp += 250;
+    if (this.hasHerdLetter) xp += 250;
     return xp;
   }
 
@@ -20,6 +21,8 @@ export class InvestigateBibin extends QuestHelper {
       text += `<p>${this.model.tr("desc-sneaky-job")}</p>`;
     if (this.metHerdLeader)
       text += `<p>${this.model.tr("desc-met-herd-leader")}</p>`;
+    else if (this.hasHerdLetter)
+      text += `<p>${this.model.tr("desc-found-herd-letter")}</p>`;
     else if (this.hasNoteEvidence)
       text += `<p>${this.model.tr("desc-found-note")}</p>`;
     if (this.model.completed)
@@ -37,8 +40,16 @@ export class InvestigateBibin extends QuestHelper {
     return game.quests.getQuest("cristal-den/bibins-rescue-herd");
   }
 
+  // Only counts when Bibin sent the player (the rescue quest is then visible): the herd leader
+  // tells them so herself. Meeting her any other way proves nothing about Bibin.
   get metHerdLeader() {
-    return this.herdSiegeQuest && this.herdSiegeQuest.script.hasEvent("met-herd-leader");
+    const rescue = this.herdSiegeQuest;
+
+    return !!rescue && !rescue.hidden && rescue.script.hasEvent("met-herd-leader");
+  }
+
+  get hasHerdLetter() {
+    return this.hasEvent("read-herd-letter");
   }
 
   get hasNoteEvidence() {
@@ -51,7 +62,7 @@ export class InvestigateBibin extends QuestHelper {
   }
 
   isObjectiveCompleted(name) {
-    if (name === "findEvidence" && (this.metHerdLeader || this.hasNoteEvidence))
+    if (name === "findEvidence" && (this.metHerdLeader || this.hasNoteEvidence || this.hasHerdLetter))
       return true;
     return null;
   }

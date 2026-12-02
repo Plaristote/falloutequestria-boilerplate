@@ -162,7 +162,7 @@ export default class Dialog extends DialogHelper  {
 
   canOpenBibinReport() {
     return !this.bibinKilledIndependently && game.quests.hasQuest("cristal-den/investigate-bibin") &&
-           (this.canReportHerdConnection() || this.canReportNote() || this.canReportSuitcase());
+           (this.canReportHerdConnection() || this.canReportHerdLetter() || this.canReportNote() || this.canReportSuitcase());
   }
 
   get bibinTiesAlreadyConfirmed() {
@@ -171,7 +171,16 @@ export default class Dialog extends DialogHelper  {
 
   canReportHerdConnection() {
     return this.investigateBibinQuest && !this.bibinTiesAlreadyConfirmed
-        && this.bibinRescueHerdQuest?.script?.hasEvent("met-herd-leader") === true;
+        && this.investigateBibinQuest.script.metHerdLeader === true;
+  }
+
+  canReportHerdLetter() {
+    return this.investigateBibinQuest && !this.bibinTiesAlreadyConfirmed
+        && this.investigateBibinQuest.script.hasHerdLetter === true;
+  }
+
+  reportHerdLetter() {
+    this.confirmBibinTies();
   }
 
   canReportNote() {
@@ -505,8 +514,16 @@ export default class Dialog extends DialogHelper  {
     return game.quests.getQuest("cristal-den/potioks-spy");
   }
 
+  // The quest also exists, hidden, when the player found the spy before being given the job:
+  // the matriarch must not act as if she had hired them.
   sneakJobIsOngoing() {
-    return this.sneakJobQuest && this.sneakJobQuest.inProgress;
+    return this.sneakJobQuest && this.sneakJobQuest.inProgress && !this.sneakJobQuest.hidden;
+  }
+
+  sneakJobFoundBeforeHire() {
+    const quest = this.sneakJobQuest;
+
+    return quest && quest.hidden && quest.inProgress && quest.isObjectiveCompleted("findSpy");
   }
 
   sneakJobSpyKilled() {

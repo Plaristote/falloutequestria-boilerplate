@@ -9,7 +9,13 @@
       "desc-completed": "You told the Matriarch everything. Seems like she was already expecting that news. She's preparing something big.",
       "findEvidence": "Find proof of Bibin's misdeeds",
       "confirmTies": "Report back to the Matriarch",
-      "outpost-note": "<p><b>GUARD OUTPOST #4 — CONFIDENTIAL</b></p><p>0600 — 4 guards, 4 on patrol<br>1200 — 8 guards<br>1800 — 4 guards, 4 on patrol<br>0000 — 8 guards<br>Radio: 91.7</p><p><i>Scribbled hastily, in a different hoofwriting:</i><br>Hit at 1830. Intercept patrol on north road. Kill radio operator first. Move onto the outpost.</p>"
+      "outpost-note": "<p><b>GUARD OUTPOST #4 — CONFIDENTIAL</b></p><p>0600 — 4 guards, 4 on patrol<br>1200 — 8 guards<br>1800 — 4 guards, 4 on patrol<br>0000 — 8 guards<br>Radio: 91.7</p><p><i>Scribbled hastily, in a different hoofwriting:</i><br>Hit at 1830. Intercept patrol on north road. Kill radio operator first. Move onto the outpost.</p>",
+      "desc-found-herd-letter": "You found your proof on the leader of the Golden Herd riders besieged in the farmhouse: a letter signed by Bibin himself, telling them to hold on until he gets them out.",
+      "herd-letter": "<p><b>— BURN AFTER READING —</b></p><p>The guards have been warned about your recent activities. I recommend finding a safe place and make yourself scarce for the time being. Limit radio communication to emergencies. In case things go south, I'll try to send you reinforcements. Keep the Herd calm until the shipment is ready.</p><p><i>— Bibin</i></p>"
     }
+  },
+  "items": {
+    "quest-bibin-herd-letter": "Bibin's letter",
+    "quest-bibin-outpost-note": "Outpost guard schedule"
   }
 }

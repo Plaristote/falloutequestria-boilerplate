@@ -31,6 +31,14 @@
       "investigate": "Inspecte l'avant-poste",
       "report": "Informe Cass de la situation",
       "kill-wolves": "Neutraliser les loups"
+    },
+    "cristal-den/copper-siege": {
+      "title": "Déloger les cavaliers",
+      "description": "La capitaine Cass veut que les poneys du Troupeau d'Or retranchés dans une ferme en plein désert soient gérés. Les agents les ont coincés, mais elle ne veut pas sacrifier de poneys pour les déloger, et elle ne compte plus les prendre vivants. Prenez la ferme d'assaut, tuez l'ennemi et faites-lui votre rapport.",
+      "kill-herd": "Tuer les poneys du Troupeau d'Or",
+      "report": "Faire son rapport à Cass",
+      "desc-herd-killed": "La ferme est silencieuse : les dorés sont morts. Cass voudra en être informée.",
+      "desc-herd-escaped": "Les dorés sont sortis de la ferme vivants. Cass ne sera pas contente."
     }
   }
 }

@@ -42,6 +42,8 @@
             "work-patrol-negociate-pay": "Et comme je ne suis pas un mercenaire standard, je peux demander {{patrolWorkIncreasedReward}} capsules, pas vrai ?",
             "work-patrol-reject": "Non merci, ça m'intéresse pas.",
             "work-reject-introduction": "Ca ne te regarde pas.",
+            "work-siege-accept": "C'est comme si c'était fait.",
+            "work-siege-decline": "Ce n'est pas mon genre de travail.",
             "work/ask-name": "Et si tu te présentais d'abord ?",
             "work/entry": "T'as l'air de pouvoir te débrouiller. Si tu peux suivre des ordres et rester dans les rangs, nous allons nous s'entendre, toi et moi.",
             "work/entry-bad-rep": "Ah. Je vois. J'ai entendu parler de toi. Et comme tu peux l'imaginer, ça n'aide pas vraiment ton cas.<br>\nTu sais quoi ? J'ai rien contre les secondes chances. Prouve que tu peux être un citoyen modèle, améliore ta réputation, et reviens me voir. Peut-être alors que j'aurais du travail pour toi.",
@@ -50,6 +52,7 @@
             "work/on-reject-introduction": "Ah ouais ? On travaille au propre, dans ce métier. J'ai pas besoin de ton engeance dans mes rangs. Dégage.",
             "work/outpost/about-pay": "Tu sera payé ton salaire habituel. {{outpostWorkReward}} capsules.",
             "work/outpost/accepted": "Je vais marquer la position de l'avant-poste sur ta carte. Ne perds pas de temps. J'attends ton rapport.",
+            "work/outpost/in-progress": "Vous êtes déjà sur la mission de l'avant-poste. Allez la terminer, puis venez me voir.",
             "work/outpost/intro": "J'ai quelque chose qui devrait être un peu plus dans tes cordes. Un de nos postes avancé à cessé d'émettre. Je veux que tu t'y rende, et que tu me fasse un rapport sur la situation.",
             "work/outpost/leads": "Peut-être bien que l'équipement radio a un problème. Ou peut-être que des bandits les ont embusqués. Dans le doute, soit prudent.",
             "work/outpost/negociate-pay-failure": "Tu rigole ? T'as pas du tout prouvé que t'étais fiable. Estime-toi heureux que je sois prêt à te donner une seconde chance.",
@@ -69,12 +72,19 @@
             "work/outpost/report/prompt": "Merde. Je peux pas dire que je m'attendais à autre chose, mais j'avais pas envie d'y croire. Qu'est-ce que t'as trouvé sur place ?",
             "work/patrol/about-pay": "Puisque tu es un étranger, tu sera payé en tant que mercenaire. La paie standard est de {{patrolWorkReward}} capsules.",
             "work/patrol/expectations": "Rien de très dangereux, en principe. Quelques meutes d'animaux sauvage, qu'on doit maintenir à distance de la ville. Parfois, des bandits, si la chance te sourit.",
+            "work/patrol/in-progress": "Vous êtes encore en patrouille. Retournez-y et faites votre travail, puis venez me voir.",
             "work/patrol/intro": "Très bien. Il y a une patrouille qui décolle dans quelques minutes. Juste la routine. Tu pars avec eux, tu les accompagne, vous revenez tous en vie, et on reparle après.",
             "work/patrol/negociate-pay-failure": "Pour autant que je sache, t'es personne. Tu prendra la paie standard, et pas un sous de plus.",
             "work/patrol/negociate-pay-success": "Hm. Ouais. T'as déjà fait tes preuves en ville. Je suppose que tu peux.",
             "work/patrol/report-failure": "Alors comme ça, on abandonne son poste ? Je t'ai confié une mission simple, et t'as quand même réussi à me décevoir. Ta carrière commence très mal.<br>\nC'est la dernière fois que tu pars en patrouille. Et tu peux oublier ta solde. T'as de la chance qu'on soit en manque d'effectif. Mais tes prochaines missions, tu les fera en solo, c'est clair ? Pas question que tu mette d'autres collègues en danger.",
             "work/patrol/report-success": "<p>Déjà de retour de patrouille ? Excellent. J'ai entendu dire que t'avais fais un boulot acceptable.</p>\n\n<p>Prend ta solde et tend l'oreille. J'ai une autre mission pour toi. <i>Elle te tend {{patrolWorkReward}} capsules</i>.</p>",
-            "work/send-to-potioks": "J'ai rien à te faire faire. Mais j'ai parlé de toi à la Matriarche des Potioks. Elle veut te voir. Un genre de mission secrète qu'elle te croit capable de remplir. Je crois que tu devrais y penser. C'est toujours bon d'être dans les petits papiers des Potioks, dans cette ville."
+            "work/send-to-potioks": "J'ai rien à te faire faire. Mais j'ai parlé de toi à la Matriarche des Potioks. Elle veut te voir. Un genre de mission secrète qu'elle te croit capable de remplir. Je crois que tu devrais y penser. C'est toujours bon d'être dans les petits papiers des Potioks, dans cette ville.",
+            "work/siege/accepted": "Bien. Faites ça proprement, et ne revenez pas avant que la ferme soit silencieuse.",
+            "work/siege/declined": "Alors ne me faites pas perdre mon temps. L'offre tient toujours, mais pas éternellement.",
+            "work/siege/in-progress": "Vous êtes toujours sur la mission de la ferme. Allez la terminer, puis venez me voir.",
+            "work/siege/offer": "En fait, oui. Une bande de poneys aux couleurs du Troupeau d'Or s'est retranchée dans une ferme en plein désert. Mon sergent les a encerclés, mais ils refusent de sortir, et je ne compte pas sacrifier des poneys pour les en déloger. J'ai cessé d'espérer les prendre vivants. Allez-y, faites en sorte qu'ils ne soient plus un problème, puis faites votre rapport. Je vous paierai 400 capsules. Je marquerai l'endroit sur votre carte.",
+            "work/siege/report-escaped": "On m'a dit que les dorés étaient sortis de cette ferme vivants. Quelqu'un les a laissés partir. Je ne paie pas pour ça, et je ne l'oublierai pas.",
+            "work/siege/report-success": "La ferme est donc silencieuse. Bien. Mon sergent aura quelques poneys à enterrer et un rapport à écrire, mais c'est un problème de moins pour Crystal Den. Voici vos 400 capsules, comme promis. Vous les avez méritées."
         }
     }
 }

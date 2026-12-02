@@ -15,6 +15,10 @@ export class MatriarchDoor extends VaultDoor {
       if (character == game.player && level.script.hasAccess(RanchAccess.MatriarchOffice)) {
         return false;
       }
+      if (character == game.player && guard.script.dialog) {
+        level.initializeDialog(guard, guard.script.dialog, "interrupt");
+        return true;
+      }
       level.addTextBubble(guard, i18n.t("cristal-den.potioks.cant-enter-matriarch-office"), 5000, "yellow");
       return true;
     }

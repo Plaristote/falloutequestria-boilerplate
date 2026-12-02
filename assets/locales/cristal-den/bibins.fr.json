@@ -3,7 +3,9 @@
     "bibin-bodyguard": {
       "office-door-forbidden": "Le patron veut pas te voir.",
       "cell-door-forbidden": "T'approche pas de cette porte."
-    }
+    },
+    "bibin-trespassing": "Hé ! T'as rien à faire là-dedans !",
+    "bibin-guard-prisoner-escaping": "Le prisonnier s'évade ! Arrêtez-le !"
   }
 }
 

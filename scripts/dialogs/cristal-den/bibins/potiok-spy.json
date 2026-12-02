@@ -33,6 +33,10 @@
             "state": "on-misunderstanding",
             "text": "end-probing-truth"
         },
+        "escape-bye": {
+            "hook": "onEscapeFarewell",
+            "text": "escape-bye"
+        },
         "express-misunderstanding": {
             "state": "on-misunderstanding",
             "text": "express-misunderstanding"
@@ -116,7 +120,6 @@
                 "back-to-probing"
             ],
             "hook": "onProbeVisitorFurther",
-            "mood": "",
             "text": "about-findings"
         },
         "entry": {
@@ -125,16 +128,24 @@
                 "ask-whats-going-on",
                 "leave-alone"
             ],
-            "hook": "",
-            "mood": "",
             "text": "entry"
+        },
+        "escape-farewell": {
+            "answers": [
+                "escape-bye"
+            ],
+            "text": "escape-farewell"
+        },
+        "escape-farewell-hired": {
+            "answers": [
+                "escape-bye"
+            ],
+            "text": "escape-farewell-hired"
         },
         "murdered": {
             "answers": [
                 "perform-murder"
             ],
-            "hook": "",
-            "mood": "",
             "text": "murdered"
         },
         "on-confession": {
@@ -144,15 +155,12 @@
                 "end-probing-bluff"
             ],
             "hook": "onConfession",
-            "mood": "",
             "text": "on-confession"
         },
         "on-convinced-to-confess": {
             "answers": [
                 "back-to-probing"
             ],
-            "hook": "",
-            "mood": "",
             "text": "on-convinced-to-confess"
         },
         "on-escaping": {
@@ -160,8 +168,6 @@
                 "trigger-escape",
                 "cant-help-right-now"
             ],
-            "hook": "",
-            "mood": "",
             "text": "on-escaping"
         },
         "on-misunderstanding": {
@@ -171,8 +177,6 @@
                 "cant-help-right-now",
                 "refuse-to-help"
             ],
-            "hook": "",
-            "mood": "",
             "text": "on-misunderstanding"
         },
         "on-potiok-probing": {
@@ -184,7 +188,6 @@
                 "ask-about-findings"
             ],
             "hook": "onPotiokProbing",
-            "mood": "",
             "text": "on-potiok-probing"
         },
         "on-probe-employer": {
@@ -192,15 +195,12 @@
                 "probe-discoveries"
             ],
             "hook": "onProbeEmployer",
-            "mood": "",
             "text": "on-probe-employer"
         },
         "on-probe-visitor": {
             "answers": [
                 "probe-visitor-further"
             ],
-            "hook": "",
-            "mood": "",
             "text": "on-probe-visitor"
         },
         "on-probe-visitor-further": {
@@ -210,7 +210,6 @@
                 "end-probing-bluff"
             ],
             "hook": "onProbeVisitorFurther",
-            "mood": "",
             "text": "on-probe-visitor-further"
         },
         "on-probing": {
@@ -218,8 +217,6 @@
                 "probe-identity",
                 "tell-sent-by-bibin-alt"
             ],
-            "hook": "",
-            "mood": "",
             "text": "on-probing"
         },
         "on-probing-capture": {
@@ -227,23 +224,18 @@
                 "probe-discoveries",
                 "probe-employer"
             ],
-            "hook": "",
-            "mood": "",
             "text": "on-probing-capture"
         },
         "on-probing-discoveries": {
             "answers": [
                 "probe-discoveries-further"
             ],
-            "hook": "",
-            "mood": "",
             "text": "on-probing-discoveries"
         },
         "on-probing-discoveries-further": {
             "answers": [
                 "probe-visitor"
             ],
-            "mood": "",
             "text": "on-probing-discoveries-further"
         },
         "potiok-escape": {
@@ -254,7 +246,6 @@
                 "trigger-murder"
             ],
             "hook": "triggerFoundPotiokSpy",
-            "mood": "",
             "text": "potiok-escape"
         },
         "start-explanations": {
@@ -264,7 +255,6 @@
                 "leave-alone"
             ],
             "hook": "triggerFoundPotiokSpy",
-            "mood": "",
             "text": "start-explanations"
         }
     }

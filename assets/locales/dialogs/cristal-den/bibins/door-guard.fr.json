@@ -1,0 +1,14 @@
+{
+    "dialogs": {
+        "cristal-den/bibins/door-guard": {
+            "entry": "Circule. Y'a rien à voir ici.",
+            "bribe-barter": "On peut sûrement s'arranger. Considère ça comme un petit marché : tu oublies m'avoir vu, et je fais en sorte que ça en vaille la peine.",
+            "bribe-speech": "Tu ne dois rien à Bibin. Fais comme si je n'étais jamais venu, et personne n'aura d'ennuis.",
+            "leave": "Laisse tomber.",
+            "on-bribed": "<i>Il jette un coup d'œil à la porte derrière lui, puis à toi.</i><br/><br/>Bah, j'en ai marre de rester planté là. Je vais regarder le mur un moment. Je t'ai pas vu, tu m'as pas vu.",
+            "on-refused": "<i>Il ne cille même pas.</i><br/><br/>Bien essayé. Maintenant éloigne-toi d'ici avant que j'appelle les autres.",
+            "already-bribed": "<i>Il continue de fixer le mur.</i><br/><br/>J'ai rien vu. Fais vite.",
+            "thanks": "Merci."
+        }
+    }
+}

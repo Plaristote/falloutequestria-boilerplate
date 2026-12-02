@@ -7,6 +7,14 @@ export default class extends CharacterBehaviour {
     this.speakOnDetection = true;
   }
 
+  initialize() {
+    super.initialize();
+    if (!this.model.hasVariable("carriesBibinLetter")) {
+      this.model.setVariable("carriesBibinLetter", 1);
+      this.model.inventory.addItemOfType("quest-bibin-herd-letter", 1);
+    }
+  }
+
   get quest() {
     return requireQuest("cristal-den/bibins-rescue-herd", QuestFlags.HiddenQuest);
   }

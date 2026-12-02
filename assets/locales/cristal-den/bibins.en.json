@@ -3,6 +3,8 @@
     "bibin-bodyguard": {
       "office-door-forbidden": "Boss doesn't want to see you.",
       "cell-door-forbidden": "Don't you go in there."
-    }
+    },
+    "bibin-trespassing": "Hey! You're not supposed to be in there!",
+    "bibin-guard-prisoner-escaping": "The prisoner is escaping! Stop them!"
   }
 }

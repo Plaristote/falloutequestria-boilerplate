@@ -1,0 +1,49 @@
+{
+    "answers": {
+        "bribe-barter": {
+            "hook": "bribeWithBarter",
+            "state": "on-refused",
+            "text": "bribe-barter"
+        },
+        "bribe-speech": {
+            "hook": "bribeWithSpeech",
+            "state": "on-refused",
+            "text": "bribe-speech"
+        },
+        "leave": {
+            "text": "leave"
+        },
+        "thanks": {
+            "text": "thanks"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "already-bribed": {
+            "answers": [
+                "thanks"
+            ],
+            "text": "already-bribed"
+        },
+        "entry": {
+            "answers": [
+                "bribe-barter",
+                "bribe-speech",
+                "leave"
+            ],
+            "text": "entry"
+        },
+        "on-bribed": {
+            "answers": [
+                "thanks"
+            ],
+            "text": "on-bribed"
+        },
+        "on-refused": {
+            "answers": [
+                "leave"
+            ],
+            "text": "on-refused"
+        }
+    }
+}

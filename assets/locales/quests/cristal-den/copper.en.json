@@ -31,6 +31,14 @@
       "investigate": "Investigate the outpost",
       "report": "Report your findings to Cass",
       "kill-wolves": "Kill the wolves"
+    },
+    "cristal-den/copper-siege": {
+      "title": "Smoking out the herders",
+      "description": "Captain Cass wants the Golden Herd riders holed up in a farmhouse out in the wasteland dealt with. The enforcers have them pinned down, but she won't waste ponies pulling them out, and she has given up on taking them alive. Storm the place, kill the herders, and report to her.",
+      "kill-herd": "Kill the Golden Herd riders",
+      "report": "Report to Cass",
+      "desc-herd-killed": "The farmhouse is quiet: the herders are dead. Cass will want to hear about it.",
+      "desc-herd-escaped": "The riders walked out of the farmhouse alive. Cass will not be pleased."
     }
   }
 }

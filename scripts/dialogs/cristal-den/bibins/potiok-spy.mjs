@@ -1,7 +1,7 @@
 import {
   hasPotiokSpyQuest, learnedAboutPotiokSpyConfession, foundPotiokSpy, learnedAboutSavageConnection,
   onFoundPotiokSpy, onLearnedAboutPotiokSpyConfession, onLearnedAboutSavageConnection,
-  onStartPotiokSpyEscape
+  onStartPotiokSpyEscape, onFinishPotiokSpyEscape
 } from "../../../quests/cristal-den/potioks-spy.mjs";
 
 class Dialog {
@@ -58,11 +58,15 @@ class Dialog {
   }
 
   murderNpc() {
-    this.dialog.npc.takeDamage(this.dialog.npc.statistics.hitPoints + 1, game.player);
+    this.dialog.npc.takeSanctionedDamage(this.dialog.npc.statistics.hitPoints + 1, game.player);
   }
 
   onStartEscape() {
     onStartPotiokSpyEscape(this.dialog.npc);
+  }
+
+  onEscapeFarewell() {
+    onFinishPotiokSpyEscape(this.dialog.npc);
   }
 
   onPotiokProbing() {

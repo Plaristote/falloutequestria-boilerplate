@@ -3,13 +3,21 @@ import {QuestHelper, QuestFlags, requireQuest} from "../helpers.mjs";
 const questName = "cristal-den/potioks-spy";
 
 export function potiokSpyQuestStarted() {
-  return game.quests.hasQuest(questName);
+  return game.quests.getQuest(questName) != null;
 }
 
 export function hasPotiokSpyQuest() {
   const quest = game.quests.getQuest(questName);
 
   return quest && !quest.hidden;
+}
+
+export function knowsAboutPotiokSpyPrisoner() {
+  const quest = game.quests.getQuest(questName);
+
+  if (!quest || quest.completed || quest.failed || quest.isObjectiveCompleted("solveSpy"))
+    return false;
+  return !quest.hidden || quest.isObjectiveCompleted("findSpy");
 }
 
 export function onFoundPotiokSpy() {
@@ -61,25 +69,46 @@ export function onStartPotiokSpyEscape(spy) {
 export function onEndPotiokSpyEscape(spy) {
   const quest = requireQuest(questName, QuestFlags.HiddenQuest);
 
-  level.addTextBubble(spy, quest.tr("thanks-for-escape"), 3000, "lightgreen");
+  if (quest.isObjectiveCompleted("escortSpy"))
+    return ;
   spy.tasks.removeTask("followPlayer");
-  spy.script.delayedRemoval(3250);
   game.playerParty.removeCharacter(spy);
+  spy.script.delayedRemoval(60000); // in case the dialog never reaches its end
   quest.completeObjective("escortSpy");
+  level.initializeDialog(spy, "cristal-den/bibins/potiok-spy", quest.hidden ? "escape-farewell" : "escape-farewell-hired");
+}
+
+export function onFinishPotiokSpyEscape(spy) {
+  spy.script.delayedRemoval(1500);
+}
+
+const spySheet = "cristal-den/bibins/potiok-spy";
+
+function findSpyInParty() {
+  return Array.from(game.playerParty.list).find(character => character.characterSheet === spySheet);
 }
 
 export function onExitPotiokSpyEscape() {
   const quest = requireQuest(questName, QuestFlags.HiddenQuest);
 
   if (quest.hasObjective("escortSpy")) {
-    const spy = level.findObject("hostel.cell-room.potiok-spy");
+    const spyInParty = findSpyInParty();
+    const spy = spyInParty || level.findObject("hostel.cell-room.potiok-spy");
 
-    if (!quest.isObjectiveCompleted("escortSpy")) {
-      game.playerParty.removeCharacter(spy);
-      quest.failObjective("escortSpy");
-      quest.script.onSolvedSpyIssue();
+    if (spyInParty) {
+      game.playerParty.removeCharacter(spyInParty);
+      spyInParty.tasks.removeTask("followPlayer");
     }
-    level.deleteObject(spy);
+    if (!quest.isObjectiveCompleted("escortSpy")) {
+      if (spyInParty)
+        quest.completeObjective("escortSpy");
+      else {
+        quest.failObjective("escortSpy");
+        quest.script.onSolvedSpyIssue();
+      }
+    }
+    if (spy && !spyInParty)
+      level.deleteObject(spy);
   }
 }
 

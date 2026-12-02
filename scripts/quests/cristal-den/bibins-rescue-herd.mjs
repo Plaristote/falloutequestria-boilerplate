@@ -1,22 +1,12 @@
 import {QuestHelper, QuestFlags, requireQuest} from "../helpers.mjs";
+import {herdSiegeLevelName, ensureHerdSiegeLocation} from "./herd-siege-location.mjs";
 
-const levelName = "cristal-den-herd-siege";
-
-function createLocation() {
-  const outpost = game.worldmap.createCity(levelName);
-
-  outpost.level = levelName;
-  outpost.position.x = 1170;
-  outpost.position.y = 1705;
-  outpost.size = 20;
-  game.worldmap.revealCity(outpost);
-  return outpost;
-}
+const levelName = herdSiegeLevelName;
 
 export default class BibinsRescueHerd extends QuestHelper {
   initialize() {
     this.model.addObjective("rescue");
-    createLocation();
+    ensureHerdSiegeLocation();
   }
 
   getDescription() {

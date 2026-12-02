@@ -157,6 +157,14 @@
             "hook": "onRefuseIntroduction",
             "state": "work/on-reject-introduction",
             "text": "work-reject-introduction"
+        },
+        "work-siege-accept": {
+            "state": "work/siege/accepted",
+            "text": "work-siege-accept"
+        },
+        "work-siege-decline": {
+            "state": "work/siege/declined",
+            "text": "work-siege-decline"
         }
     },
     "entryPoint": "prompt",
@@ -273,6 +281,12 @@
             "hook": "startOutpostQuest",
             "mood": "neutral",
             "text": "work/outpost/accepted"
+        },
+        "work/outpost/in-progress": {
+            "answers": [
+            ],
+            "mood": "angry",
+            "text": "work/outpost/in-progress"
         },
         "work/outpost/intro": {
             "answers": [
@@ -426,6 +440,12 @@
             "mood": "smile",
             "text": "work/patrol/expectations"
         },
+        "work/patrol/in-progress": {
+            "answers": [
+            ],
+            "mood": "angry",
+            "text": "work/patrol/in-progress"
+        },
         "work/patrol/intro": {
             "answers": [
                 "work-patrol-accept",
@@ -478,6 +498,47 @@
             "hook": "sendToPotioks",
             "mood": "neutral",
             "text": "work/send-to-potioks"
+        },
+        "work/siege/accepted": {
+            "answers": [
+            ],
+            "hook": "startSiegeQuest",
+            "mood": "neutral",
+            "text": "work/siege/accepted"
+        },
+        "work/siege/declined": {
+            "answers": [
+            ],
+            "mood": "angry",
+            "text": "work/siege/declined"
+        },
+        "work/siege/in-progress": {
+            "answers": [
+            ],
+            "mood": "dubious",
+            "text": "work/siege/in-progress"
+        },
+        "work/siege/offer": {
+            "answers": [
+                "work-siege-accept",
+                "work-siege-decline"
+            ],
+            "mood": "neutral",
+            "text": "work/siege/offer"
+        },
+        "work/siege/report-escaped": {
+            "answers": [
+            ],
+            "hook": "onReportSiegeEscaped",
+            "mood": "angry",
+            "text": "work/siege/report-escaped"
+        },
+        "work/siege/report-success": {
+            "answers": [
+            ],
+            "hook": "onReportSiegeSuccess",
+            "mood": "smile",
+            "text": "work/siege/report-success"
         }
     }
 }

@@ -258,6 +258,12 @@
             "state": "sneak-job/done",
             "text": "report-details-done"
         },
+        "report-herd-letter": {
+            "availableHook": "canReportHerdLetter",
+            "hook": "reportHerdLetter",
+            "state": "bibin-investigation/report/herd-letter",
+            "text": "report-herd-letter"
+        },
         "report-herd-connection": {
             "availableHook": "canReportHerdConnection",
             "hook": "reportHerdConnection",
@@ -384,6 +390,11 @@
             "state": "sneak-job/entry",
             "text": "sneak-job-reentry"
         },
+        "sneak-job-found-before-hire": {
+            "availableHook": "sneakJobFoundBeforeHire",
+            "state": "sneak-job/on-already-found",
+            "text": "sneak-job-found-before-hire"
+        },
         "sneak-job-report": {
             "availableHook": "sneakJobIsOngoing",
             "state": "sneak-job/report",
@@ -447,6 +458,7 @@
             "text": "sneak-job/entry-alt-go-on"
         },
         "sneak-job/on-found-done": {
+            "hook": "sneakJobAccepted",
             "text": "sneak-job/on-found-done"
         },
         "sneak-job/reject": {
@@ -614,11 +626,19 @@
         "bibin-investigation/report/entry": {
             "answers": [
                 "report-herd-connection",
+                "report-herd-letter",
                 "report-note",
                 "report-suitcase",
                 "report-bibin-exit"
             ],
             "text": "bibin-investigation/report/entry"
+        },
+        "bibin-investigation/report/herd-letter": {
+            "answers": [
+                "bibin-investigation-next"
+            ],
+            "mood": "cocky",
+            "text": "bibin-investigation/report/herd-letter"
         },
         "bibin-investigation/report/herd-connection": {
             "answers": [
@@ -846,6 +866,7 @@
                 "bibin-investigation-trigger-battle",
                 "was-sent-by-pat-alt",
                 "sneak-job-reentry",
+                "sneak-job-found-before-hire",
                 "sneak-job-report",
                 "sabotage-job-report",
                 "rewan-job-report",

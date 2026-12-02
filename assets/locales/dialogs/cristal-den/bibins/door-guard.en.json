@@ -1,0 +1,14 @@
+{
+    "dialogs": {
+        "cristal-den/bibins/door-guard": {
+            "entry": "Keep moving. Nothing to see here.",
+            "bribe-barter": "Surely we can come to an arrangement. Think of it as a small business deal: you forget you saw me, I make it worth your while.",
+            "bribe-speech": "You don't owe Bibin anything. Pretend I was never here, and nobody gets hurt.",
+            "leave": "Never mind.",
+            "on-bribed": "<i>He glances at the door behind him, then at you.</i><br/><br/>Well, I do get tired of standing here. I'm going to look at the wall for a while. I haven't seen you, you haven't seen me.",
+            "on-refused": "<i>He doesn't even blink.</i><br/><br/>Nice try. Now step away from here before I call the others.",
+            "already-bribed": "<i>He keeps staring at the wall.</i><br/><br/>I haven't seen anything. Make it quick.",
+            "thanks": "Thanks."
+        }
+    }
+}
