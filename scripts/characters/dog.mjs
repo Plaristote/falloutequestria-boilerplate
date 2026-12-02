@@ -15,8 +15,8 @@ export default class Dog extends Rat {
         case "damaged":
           game.sounds.play(`critters/dog/${reaction}-${getValueFromRange(1,2)}`);
           break ;
-        case "died":
-          game.sounds.play("critters/dog/${reaction}");
+        case "dead":
+          game.sounds.play("critters/dog/dead");
           break ;
     }
   }

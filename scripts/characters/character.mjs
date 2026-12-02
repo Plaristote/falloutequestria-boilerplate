@@ -2,6 +2,18 @@ import {SceneActorComponent} from "./components/sceneActor.mjs";
 import {awarenessHint} from "../cmap/perks/awareness.mjs";
 import * as Finesse from "../cmap/traits/finesse.mjs";
 
+// Which variations of each reaction exist in assets/audio.json ("category/gender/sound-#")
+const reactionSounds = {
+  ponies: {
+    female: { damaged: [1, 2, 3, 4, 5], fall: [1, 2], dead: ["death", [1, 2]], dodged: ["dodge", [1]] },
+    male:   { damaged: [1, 3],          fall: [1, 2], dead: ["death", [1, 2]], dodged: ["dodge", [1, 2]] }
+  },
+  ghoul: {
+    female: { damaged: [1, 2], fall: [1, 2], dodged: ["dodge", [1]] },
+    male:   { damaged: [1, 2], fall: [1, 2], dodged: ["dodge", [1]] }
+  }
+};
+
 export class CharacterBehaviour extends SceneActorComponent {
   constructor(model) {
     super(model);
@@ -134,22 +146,29 @@ export class CharacterBehaviour extends SceneActorComponent {
     }
   }
 
+  get reactionSoundCategory() {
+    const race = this.model.statistics.race;
+
+    if (["earth-pony", "pegasus", "unicorn"].indexOf(race) >= 0)
+      return "ponies";
+    // ghoul, ghoul-earth-pony, ghoul-unicorn...
+    if (race.startsWith("ghoul"))
+      return "ghoul";
+    return null;
+  }
+
   playReactionSound(reaction) {
-    const stats = this.model.statistics;
-    const soundCats = {
-      "ponies": ["earth-pony", "pegasus", "unicorn"],
-      "ghoul": ["ghoul"]
-    }
-    if (["damaged", "fall"].indexOf(reaction) >= 0)
-      reaction = `${reaction}-${1 + Math.floor(Math.random() * 1.99)}`;
-    else
-      reaction = `${reaction}-1`;
-    for (let cat in soundCats) {
-      if (soundCats[cat].indexOf(stats.race) >= 0) {
-        game.sounds.play(this.model, `${cat}/${stats.gender}/${reaction}`)
-        return ;
-      }
-    }
+    const category = this.reactionSoundCategory;
+    const sounds   = reactionSounds[category]?.[this.model.statistics.gender]?.[reaction];
+
+    if (!sounds)
+      return ;
+    // Either a list of variations, or [name in the audio library, list of variations]
+    const name       = Array.isArray(sounds) ? reaction : sounds[0];
+    const variations = Array.isArray(sounds) ? sounds : sounds[1];
+    const variation  = variations[Math.floor(Math.random() * variations.length)];
+
+    game.sounds.play(this.model, `${category}/${this.model.statistics.gender}/${name}-${variation}`);
   }
 
   mitigateDamage(damage, type, dealer) {
