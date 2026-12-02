@@ -24,6 +24,8 @@ export class UndergroundCombattant extends CharacterBehaviour {
     ];
   }
 
+  get deathAttribution() { return "suspected"; }
+
   runAwayToCaveExit() {
     if (this.model.actionPoints > 0) {
       const ladder = level.findObject("ladder-dumps");

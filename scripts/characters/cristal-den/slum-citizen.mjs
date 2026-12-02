@@ -2,6 +2,8 @@ import {CharacterBehaviour} from "./../character.mjs";
 import {RoutineComponent} from "../../behaviour/routine.mjs";
 
 export class SlumCitizen extends CharacterBehaviour {
+  get courage() { return 25; }
+
   constructor(model) {
     super(model);
     this.routineComponent = new RoutineComponent(this, [

@@ -1,4 +1,4 @@
-import {LevelBase} from "./base.mjs";
+import LevelBase from "./cristal-den.mjs";
 
 function importCaravaners() {
   const caravanLeader = game.uniqueCharacterStorage.getCharacter("cristal-den/caravan-leader");

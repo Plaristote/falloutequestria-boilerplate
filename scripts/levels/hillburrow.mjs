@@ -23,6 +23,10 @@ export class Hillburrow extends LevelBase {
     super.onLoaded();
   }
 
+  get faction() {
+    return "hillburrow";
+  }
+
   get waterCarrier() {
     return level.findObject("water-carrier");
   }

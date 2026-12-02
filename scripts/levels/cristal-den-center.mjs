@@ -1,4 +1,4 @@
-import {LevelBase} from "./base.mjs";
+import LevelBase from "./cristal-den.mjs";
 import {popPasserby} from "../characters/popping-passerby.mjs";
 
 function prepareRainyPurpleVendetta() {

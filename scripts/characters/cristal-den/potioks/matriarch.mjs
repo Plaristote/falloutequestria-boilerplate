@@ -7,6 +7,8 @@ export class Matriarch extends CharacterBehaviour {
     this.dialog = "cristal-den/potioks/matriarch";
   }
 
+  get deathAttribution() { return "obvious"; }
+
   get speakOnDetection() {
     return this.model.getVariable("met") !== true && !this.hasPlayerBeenIntroduced;
   }

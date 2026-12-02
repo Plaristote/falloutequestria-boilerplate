@@ -19,6 +19,10 @@ import {
 } from "../quests/junkville/findHelpful.mjs";
 
 export class JunkvilleUnderground extends LevelBase {
+  get faction() {
+    return "diamond-dogs";
+  }
+
   onLoaded() {
     ensureNegotiationQuest();
     if (game.getVariable("junkville-dog-hole") === true) {

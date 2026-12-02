@@ -6,6 +6,10 @@ const lightLayers = ["hall", "bar"];
 const ghoulFighters = ["founder", "engineer", "journalist", "mercenary"];
 
 export default class extends LevelBase {
+  get faction() {
+    return "ash-aven";
+  }
+
   onLoaded() {
     super.onLoaded();
     this.updateLights();

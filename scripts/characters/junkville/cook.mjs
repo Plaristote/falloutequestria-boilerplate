@@ -39,6 +39,8 @@ export class Cook extends CharacterBehaviour {
     return level.findGroup("inn");
   }
 
+  get deathAttribution() { return "obvious"; }
+
   shouldTalkAboutDogDealDecision() {
     if (this.routineComponent.isActiveRoutine("assembly") && game.quests.hasQuest("junkvilleNegociateWithDogs")) {
       const quest = requireQuest("junkvilleNegociateWithDogs");

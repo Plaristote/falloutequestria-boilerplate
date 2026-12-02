@@ -7,6 +7,8 @@ class PotiokBoss extends CharacterBehaviour {
     this.dialog = "hillburrow/potiok-boss";
   }
 
+  get deathAttribution() { return "obvious"; }
+
   onDied() {
     game.setVariable("potiokBittyDead", 1);
     notifyPotiokDeath();

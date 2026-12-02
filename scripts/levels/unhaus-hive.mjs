@@ -9,6 +9,7 @@ export default class extends LevelBase {
     this.hiveElevator = new HiveElevator();
     this.caput = game.getCharacter("unhaus/idiot-changeling");
     this.ambiance = "cavern";
+    this.faction = "changeling-hive";
   }
 
   get jailShelf() {

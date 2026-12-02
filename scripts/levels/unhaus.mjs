@@ -5,6 +5,7 @@ export default class extends LevelBase {
   constructor(model) {
     super(model);
     this.hiveElevator = new HiveElevator();
+    this.faction = "unhaus";
   }
 
   onZoneEntered(zoneName, character) {

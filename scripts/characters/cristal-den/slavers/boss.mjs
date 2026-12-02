@@ -2,13 +2,15 @@ import {CharacterBehaviour} from "./../../character.mjs";
 import {updateDenSlaversDead} from "./denSlaversDead.mjs";
 
 export class Boss extends CharacterBehaviour {
+  get deathAttribution() { return "obvious"; }
+  get lawfulness() { return 5; }
+
   constructor(model) {
     super(model);
     this.dialog = "cristal-den/slavers/boss";
     this.speakOnDetection = true;
   }
 
-  // Scheduled by the dialog (so that it closes first), see slaversErrand escort.
   startSlaveConvoy() {
     game.script.slaveConvoy.startConvoy();
   }

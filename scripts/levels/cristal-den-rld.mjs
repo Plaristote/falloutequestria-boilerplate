@@ -1,4 +1,4 @@
-import {LevelBase} from "./base.mjs";
+import LevelBase from "./cristal-den.mjs";
 
 export default class extends LevelBase {
   get pimpChangelingQuest() {

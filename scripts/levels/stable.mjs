@@ -6,6 +6,7 @@ export default class extends LevelBase {
   constructor() {
     super();
     this.outsiders = new StableOutsidersComponent(this);
+    this.faction = "stable-103";
   }
 
   onLoaded() {

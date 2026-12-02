@@ -11,6 +11,7 @@ import {sayChatter, gatherStragglers} from "../characters/junkville/assembly.mjs
 class Level extends LevelBase {
   constructor(model) {
     super(model);
+    this.faction = "junkville";
     console.log("JUNKVILLE constructor");
   }
 

@@ -7,6 +7,8 @@ export default class extends CharacterBehaviour {
     this.dialog = "cristal-den/potioks/engineer";
   }
 
+  get deathAttribution() { return "obvious"; }
+
   onDied() {
     game.setVariable("potiokCraftyDead", 1);
     notifyPotiokDeath();

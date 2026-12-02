@@ -1,4 +1,4 @@
-import {LevelBase} from "./base.mjs";
+import LevelBase from "./thornhoof.mjs";
 
 export default class extends LevelBase {
   get storedSilvertide() {

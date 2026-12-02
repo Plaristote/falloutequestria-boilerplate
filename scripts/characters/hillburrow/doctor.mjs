@@ -2,6 +2,9 @@ import {CharacterBehaviour} from "../character.mjs";
 import {drunkenQuestOver, drunkenQuestKilledPatient} from "../../quests/hillburrow/saveDrunkenMaster.mjs"
 
 class Doctor extends CharacterBehaviour {
+  get deathAttribution() { return "suspected"; }
+  get courage() { return 20; }
+
   constructor(model) {
     super(model);
   }

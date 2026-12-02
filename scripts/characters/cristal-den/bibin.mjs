@@ -7,9 +7,11 @@ export class Bibin extends CharacterBehaviour {
     this.dialog = "cristal-den/bibin";
   }
 
+  get deathAttribution() { return "obvious"; }
+
   onDied() {
     game.setVariable("bibinDead", 1);
-    game.dataEngine.addReputation(100, "potioks");
+    game.dataEngine.addReputation("potioks", 100);
     onBibinKilled();
     super.onDied();
   }

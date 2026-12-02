@@ -21,6 +21,8 @@ export class CookUndergroundCombat extends UndergroundCombattant {
     return null;
   }
 
+  get deathAttribution() { return "obvious"; }
+
   onDied() {
     const quest = requireQuest(questName);
     game.setVariable("junkvilleBattleCookDied", 1);
