@@ -95,6 +95,8 @@
         "spellcast-critical-success": "{{character}} invoque le sort {{spell}} avec une parfaite précision.",
         "spellcast-critical-failure": "{{character}} échoue horriblement à invoquer un sort.",
         "buff-wear-off": "{{character}} n'est plus sous l'effet de {{buff}}.",
+        "discovered-secret-entrance": "Vous remarquez une trappe dissimulée.",
+        "tunnel-hatch-pushed": "Vous repoussez la lourde étagère qui bloquait la trappe et sortez du tunnel.",
         "spell-wear-off": "Les effets du sort « {{spell}} » se sont dissipés.",
         "cannot-sneak": "Tu ne peux pas te cacher.",
         "cannot-use-in-combat": "Ne peux pas être uilisé pendant un combat.",

@@ -60,6 +60,8 @@
     },
     "messages": {
         "buff-wear-off": "{{character}} is no longer {{buff}}.",
+        "discovered-secret-entrance": "You notice a hidden hatch.",
+        "tunnel-hatch-pushed": "You push the heavy shelf off the hatch and climb out of the tunnel.",
         "spell-wear-off": "The effects of the {{spell}} spell wore off.",
         "cannot-sneak": "You cannot sneak in plain sight.",
         "cannot-use-in-combat": "Cannot be used during combat.",
