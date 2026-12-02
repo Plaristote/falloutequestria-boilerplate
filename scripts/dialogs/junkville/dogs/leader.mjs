@@ -260,7 +260,7 @@ export default class Dialog {
     return  this.scavengerHealedWoundedDogs
         &&  this.scavengerQuest?.isObjectiveCompleted("save-captives")
         && !this.negociateQuest?.isObjectiveCompleted("peaceful-resolve")
-        && game.dataEngine.isLevelActive("junkville");
+        && game.dataEngine.hasLevelBeenVisited("junkville");
   }
 
   negociateHasStartedDebate() {
