@@ -74,6 +74,15 @@ export class CombatComponent extends SkillTargetComponent {
     this.playReactionSound("damaged", 1);
   }
 
+  onCombatEnded() {
+    this.recoverDroppedWeapons();
+  }
+
+  // Also the callback of the retry task (see Scavenger.retryDrop)
+  recoverDroppedWeapons() {
+    this.scavenger.recoverDrops();
+  }
+
   onFell() {
     this.playReactionSound("fall");
   }
@@ -160,6 +169,9 @@ export class CombatComponent extends SkillTargetComponent {
     turnActions.slotName = equipment.pickBestUseSlotToUseAgainst(this.combatTarget);
     result = turnActions.run();
     if (result === "unreachable") {
+      // Nothing we carry can get to the target: maybe a ranged weapon lying around could
+      if (this.scavenger.tryScavenge(true))
+        return true;
       this.targetSelector.excludedTargets.add(this.combatTarget);
       this.combatTarget = this.targetSelector.pickTarget();
       return this.hasCombatTarget() ? this.fightCombatTarget() : null;

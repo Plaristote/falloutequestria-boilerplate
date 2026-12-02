@@ -92,14 +92,18 @@ export default class {
 
   // Called once per scavenging attempt: does the character lack suitable equipment?
   // (no weapon it can equip and feed with ammo, or only one it has no proficiency with)
-  needsLoot() {
-    this._carried = this.carriedWeaponStatus;
+  needsLoot(stuck = false) {
+    this._stuck = stuck;
+    // A character that is stuck does not count what it carries: it wants something else
+    this._carried = stuck ? {rating: 0, suitable: false} : this.carriedWeaponStatus;
     return !this._carried.suitable;
   }
 
   // How much the character wants this item (0: not interested). Only meaningful after needsLoot().
   rateLoot(item) {
     if (!this.isUsable(item) || item.script.questItem)
+      return 0;
+    if (this._stuck && !item.script.isRangedWeapon())
       return 0;
     const rating = evaluateWeapon(this.model, item);
     const carried = this._carried ? this._carried.rating : 0;
