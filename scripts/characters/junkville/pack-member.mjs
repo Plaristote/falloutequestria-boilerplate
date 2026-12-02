@@ -28,7 +28,10 @@ export class PackMember extends CharacterBehaviour {
   }
 
   playReactionSound(reaction) {
-    game.sounds.play(this.model, `critters/dog/${reaction}-1`)
+    if (reaction === "damaged")
+      game.sounds.play(this.model, "critters/dog/damaged-1");
+    else if (reaction === "dead")
+      game.sounds.play(this.model, "critters/dog/dead");
   }
 
   onDied() {
