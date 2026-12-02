@@ -1,5 +1,6 @@
 import {getValueFromRange} from "./random.mjs";
 import {skillCheck} from "../cmap/helpers/checks.mjs";
+import * as incidents from "./incidents/index.mjs";
 
 function getEquippedLockpickToolsFor(character) {
   for (var slotI = 1 ; slotI <= 2 ; ++slotI) {
@@ -60,6 +61,7 @@ export class LockedComponent {
   }
 
   onLockpickSuccess(user) {
+    incidents.onLockpick(user, this.model, "success");
     this.toggleLocked();
     this.onSuccess(user);
     if (user === level.player && this.xpReward > 0)
@@ -77,6 +79,7 @@ export class LockedComponent {
 
     if (breakable) {
       this.model.setVariable("broken", true);
+      incidents.onLockpick(user, this.model, "criticalFailure");
       this.onCriticalFailure(user);
     }
     else
@@ -84,6 +87,7 @@ export class LockedComponent {
   }
 
   onLockpickFailure(user) {
+    incidents.onLockpick(user, this.model, "failure");
     this.onFailure(user);
   }
 }

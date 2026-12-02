@@ -20,7 +20,12 @@
         "liked+++": "adoré",
         "max": "idolâtré",
         "min": "vilipendé",
-        "neutral": "neutre"
+        "neutral": "neutre",
+        "heat-none": "remarqué",
+        "heat-watch": "surveillé",
+        "heat-report": "signalé",
+        "heat-hunt": "traqué",
+        "heat-war": "en guerre"
     },
     "cmap": {
         "skin": "Apparence",

@@ -5,6 +5,10 @@ import SlaveConvoy from "./behaviour/cristal-den/slaveConvoy.mjs";
 import cristalDenPatrol from "./behaviour/cristal-den/copper-patrol.mjs";
 import {getValueFromRange} from "./behaviour/random.mjs";
 import makeEndGameSlides from "./slides/endGame.mjs";
+import {applyDiplomacyGroups} from "./behaviour/diplomacyGroups.mjs";
+import {getHeat, getTier, addHeat as incidentsAddHeat} from "./behaviour/incidents/heat.mjs";
+import {preview} from "./behaviour/incidents/preview.mjs";
+import {debugSnapshot} from "./behaviour/incidents/index.mjs";
 
 function contains(array, faction1, faction2) {
   return array.indexOf(faction1) >= 0 && array.indexOf(faction2) >= 0;
@@ -49,16 +53,58 @@ export default class extends RandomEncounterComponent {
 
   diplomacyUpdate(factions, hostility) {
     console.log("diplomacyUpdate", factions, ", hostility=", hostility);
-    if (hostility && factions.indexOf("player") >= 0) {
-      if (factions.indexOf("cristal-den") >= 0) {
-        ["potioks", "cristal-den-slavers", "cristal-den-slaves", "cristal-den-brothel"]
-          .forEach(faction => { game.diplomacy.setAsEnemy(true, "player", faction); });
-      }
-      if (factions.indexOf("potioks") >= 0) {
-        game.diplomacy.setAsEnemy(true, "player", "hillburrow-potioks");
-      }
+    applyDiplomacyGroups(factions, hostility);
+  }
+
+  // BEGIN Heat/Incidents
+  getHeatTier(faction) {
+    return getTier(getHeat(faction));
+  }
+
+  addHeat(faction, amount) {
+    return incidentsAddHeat(faction, amount);
+  }
+
+  getHeatTiers() {
+    const tiers = {};
+
+    try {
+      game.dataEngine.getFactionList().forEach(faction => {
+        const tier = getTier(getHeat(faction));
+
+        if (tier !== "none")
+          tiers[faction] = tier;
+      });
+    } catch (err) { /* no faction list */ }
+    return JSON.stringify(tiers);
+  }
+
+  getIncidentPreview(request) {
+    try {
+      const result = preview(JSON.parse(request));
+
+      return result ? JSON.stringify(result) : "";
+    } catch (err) {
+      console.log("getIncidentPreview:", err);
+      return "";
     }
   }
+
+  getLevelHeat() {
+    const faction = level.script?.faction;
+    const value = faction ? getHeat(faction) : 0;
+
+    return value > 0 ? JSON.stringify({ faction, value: Math.round(value), tier: getTier(value) }) : "";
+  }
+
+  getIncidentDebug() {
+    try {
+      return JSON.stringify(debugSnapshot());
+    } catch (err) {
+      return "";
+    }
+  }
+  // END Heat/Incidents
 
   enableEncounters() {
     console.log("NOW ENABLING ECOUERs");

@@ -3,6 +3,8 @@ import {getValueFromRange, randomCheck, randomCheckByOutcomes} from "../behaviou
 import {areInContact} from "../behaviour/pathfinding.mjs";
 import {rollCriticalSuccess, rollCriticalFailure} from "./critical-effects.mjs";
 import {dealDamage, reportableItem} from "../behaviour/damage.mjs";
+import * as incidents from "../behaviour/incidents/index.mjs";
+import {NoiseRanges} from "../behaviour/incidents/config.mjs";
 
 function weaponDescription(model) {
   let html = "<table>";
@@ -80,6 +82,10 @@ export class WeaponBehaviour extends ItemBehaviour {
     return 1.6;
   }
 
+  get noiseRange() {
+    return this.isRangedWeapon() ? NoiseRanges.firearm : NoiseRanges.other;
+  }
+
   triggerUseOn(target) {
     const successRate = this.getUseSuccessRate(target);
     const missRate = this.getMissThreshold(target);
@@ -90,6 +96,7 @@ export class WeaponBehaviour extends ItemBehaviour {
     this.user.script.lastTarget = target;
     if (this.fireSound)
       game.sounds.play(this.fireSound);
+    incidents.reportNoise(this.user, this.user.position, this.noiseRange);
     if (this.isStealthy != true && this.user.sneaking)
       this.user.sneaking = false;
     return randomCheckByOutcomes({
@@ -125,6 +132,8 @@ export class WeaponBehaviour extends ItemBehaviour {
     return {
       steps: this.getUseAnimation(target),
       callback: () => {
+        // A fumbled attack is loud whatever the sneak skill of the one who fumbled it
+        incidents.reportNoise(this.user, this.user.position, this.noiseRange, { ignoreSkill: true });
         const result = rollCriticalFailure(target, this.model);
 
         if (result == null)

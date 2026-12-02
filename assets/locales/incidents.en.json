@@ -1,0 +1,58 @@
+{
+  "incidents": {
+    "types": {
+      "assault": "an assault",
+      "murder": "a murder",
+      "explosion": "an explosion",
+      "lockpick": "a break-in",
+      "theft": "a theft",
+      "forbidden": "a forbidden act"
+    },
+    "log": {
+      "witnessed": "{{witnesses}} saw you commit {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
+      "witnessed-no-faction": "{{witnesses}} saw you commit {{crime}}.",
+      "victim": "{{victim}} knows it was you: {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
+      "victim-no-faction": "{{victim}} knows it was you: {{crime}}.",
+      "obvious": "Everybody knows you killed {{victim}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
+      "obvious-no-faction": "Everybody knows you killed {{victim}}.",
+      "escalated": "{{victim}} is dead: the assault becomes {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
+      "escalated-no-faction": "{{victim}} is dead: the assault becomes {{crime}}.",
+      "discovered": "{{witnesses}} found {{victim}}'s body. Everybody suspects you of {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
+      "discovered-no-faction": "{{witnesses}} found {{victim}}'s body. Everybody suspects you of {{crime}}.",
+      "missed": "{{victim}} has been missing for hours. People suspect you of {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
+      "missed-no-faction": "{{victim}} has been missing for hours. People suspect you of {{crime}}.",
+      "caught": "{{victim}} caught you stealing: {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
+      "caught-no-faction": "{{victim}} caught you stealing: {{crime}}."
+    },
+    "effects": {
+      "guards-searching": "The guards are looking for you.",
+      "guards-hunting": "The guards will shoot you on sight.",
+      "war": "{{faction}} is now hostile to you.",
+      "pardoned": "You have served your sentence. {{faction}} forgets about it."
+    },
+    "bubbles": {
+      "witness-1": "I saw that!",
+      "witness-2": "You will answer for this!",
+      "witness-3": "That's a crime, and I saw it.",
+      "guards-1": "Guards! Somebody call the guards!",
+      "guards-2": "Guards, over here!",
+      "guards-3": "I'm calling the guards, you criminal!",
+      "curious-1": "Huh? What was that?",
+      "curious-2": "Did something happen over there?",
+      "curious-3": "I'd better take a look.",
+      "afraid-1": "Help! Somebody help!",
+      "afraid-2": "I'm getting out of here!",
+      "afraid-3": "I don't want any trouble!",
+      "found-1": "A body! Somebody killed them!",
+      "found-2": "By the stars... they're dead!",
+      "found-3": "Somebody help, there's a body here!",
+      "thief-1": "Hey! Hands off!",
+      "thief-2": "What do you think you're doing?!",
+      "thief-3": "Try that again and you'll regret it."
+    },
+    "preview": {
+      "crime": "Crime: {{crime}}",
+      "range": "Heard up to {{radius}} tiles ({{worst}} if it goes wrong)"
+    }
+  }
+}

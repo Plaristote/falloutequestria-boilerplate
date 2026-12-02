@@ -1,3 +1,5 @@
+import {serveSentence} from "./incidents/index.mjs";
+
 class Jail {
   constructor(model) {
     this.model = model;
@@ -37,6 +39,7 @@ class Jail {
 
   playerSentenceEnded() {
     level.player.unsetVariable(this.wantedVarname);
+    serveSentence(this);
     for (var i = 0 ; i < this.model.groups.length ; ++i) {
       const cell = this.model.groups[i];
 

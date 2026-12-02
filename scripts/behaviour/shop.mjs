@@ -1,6 +1,7 @@
 import {callGuards, AlarmLevel} from "../characters/components/alarm.mjs";
 import {RoutineComponent} from "./routine.mjs";
 import {overrideBehaviour} from "./override.mjs";
+import * as incidents from "./incidents/index.mjs";
 
 const stealReactions = [
   {content: i18n.t("bubbles.steal-warning-1"), duration: 2500, color: "yellow"},
@@ -198,18 +199,36 @@ export class Shop {
       displayRandomTextBubble(this.shopOwner, exitReactions);
   }
 
-  onShopliftAttempt(user) {
-    if (this.isUnderSurveillance()) {
-      var i = this.stealAttemptCount;
+  get ownerFaction() {
+    return this.shopOwner?.getFactionName ? this.shopOwner.getFactionName() : "";
+  }
 
-      this.stealAttemptCount = i + 1;
-      i = Math.min(i, this.maxShopliftAttempts);
-      if (i >= this.maxShopliftAttempts && this.guards)
-        callGuards(this.guards, user, AlarmLevel.Arrest);
-      level.addTextBubble(this.shopOwner, stealReactions[i].content, stealReactions[i].duration, stealReactions[i].color);
+  get warnsThieves() { return true; }
+
+  onShopliftAttempt(user, guard = null, critical = false) {
+    const watched = this.isUnderSurveillance();
+    if (watched) {
+      if (guard)
+        guard.fieldOfView.setCharacterDetected(user);
+      incidents.onTheft(user, this, critical ? "criticalFailure" : "failure", guard || this.shopOwner);
+    }
+    else
+      incidents.onTheft(user, this, "success");
+    if (watched) {
+      this.triggerShopliftReaction();
       return false;
     }
     return true;
+  }
+
+  triggerShopliftReaction() {
+    let i = this.stealAttemptCount;
+
+    this.stealAttemptCount = i + 1;
+    i = Math.min(i, this.maxShopliftAttempts);
+    if (i >= this.maxShopliftAttempts && this.guards)
+      callGuards(this.guards, user, AlarmLevel.Arrest);
+    level.addTextBubble(this.shopOwner, stealReactions[i].content, stealReactions[i].duration, stealReactions[i].color);
   }
 
   refillShop() {
