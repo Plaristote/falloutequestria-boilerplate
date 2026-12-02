@@ -108,24 +108,27 @@
     },
     "capital-laboratory-key-lvl-1": {
         "icon": "access-card-yellow.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "sprite": "misc",
+        "type": "keys",
         "value": 5,
-        "weight": null
+        "weight": 0
     },
     "capital-laboratory-key-lvl-2": {
         "icon": "access-card-red.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "sprite": "misc",
+        "type": "keys",
         "value": 5,
-        "weight": null
+        "weight": 0
     },
     "capital-laboratory-key-lvl-3": {
         "icon": "access-card-blue.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "sprite": "misc",
+        "type": "keys",
         "value": 5,
-        "weight": null
+        "weight": 0
     },
     "capital-laboratory-locker-key": {
         "icon": "locker-key.png",
