@@ -184,7 +184,7 @@ export class CharacterBehaviour extends SceneActorComponent {
     if (armor?.script?.mitigateDamage)
       damage = armor.script.mitigateDamage(damage, type);
     damage -= Math.ceil(damage * resistance / 100);
-    return damage;
+    return Math.max(0, damage);
   }
 
   get hasWeaponsLayers() {
