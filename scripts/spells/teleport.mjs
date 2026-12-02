@@ -1,13 +1,21 @@
-import {spellCast} from "./base.mjs";
+import {spellCast, spellSuccessRate} from "./base.mjs";
 
 const difficulty = 4;
 export const targetMode = 2;
 export const actionPointCost = 2;
 
-export function use(character, x, y) {
+function isInRange(character, x, y) {
   const range = Math.floor(character.statistics.spellcasting / 12);
 
-  if (character.getDistance(x, y) > range) {
+  return character.getDistance(x, y) <= range;
+}
+
+export function getUseSuccessRateAt(user, x, y) {
+  return isInRange(user, x, y) ? spellSuccessRate(difficulty, user) : 0;
+}
+
+export function use(character, x, y) {
+  if (!isInRange(character, x, y)) {
     if (character === game.player)
       game.appendToConsole(i18n.t("messages.out-of-range"));
     return false;

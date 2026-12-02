@@ -1,4 +1,4 @@
-import {spellCast} from "./base.mjs";
+import {spellCast, spellSuccessRate} from "./base.mjs";
 
 const difficulty = 2;
 const buffName = "frost-armor";
@@ -6,6 +6,11 @@ const buffName = "frost-armor";
 export const targetMode = 1;
 
 export const actionPointCost = 3;
+
+export function getUseSuccessRate(user, target) {
+  // Always applies to the caster, TODO maybe frost armor should also be able to target others ?
+  return user.getBuff(buffName) ? 0 : spellSuccessRate(difficulty, user);
+}
 
 export function use(character) {
   const buff = character.getBuff(buffName);
