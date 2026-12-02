@@ -3,9 +3,15 @@ import {generateEncounterLevel} from "../../worldmap/encounterLevels.mjs";
 
 const expeditionPartyName = "ghoul-hunter-expedition";
 
+const laurieLeadsExpedition = false;
+
+// Party members are named after the party (their character sheet is the sheet they were made from)
 function isCharacterInExpedition(character) {
-  return character.characterSheet.indexOf(expeditionPartyName) == 0
-      || character.characterSheet.indexOf("caravan-leader") == 0;
+  return character.objectName.indexOf(expeditionPartyName) == 0 || isLeader(character);
+}
+
+function isLeader(character) {
+  return character.objectName.indexOf("caravan-leader") == 0;
 }
 
 function positionForPathPoint(point) {
@@ -168,13 +174,26 @@ export default class GhoulHunterExpeditionProcess {
     return 4;
   }
 
+  get leader() {
+    return this.party ? this.party.list.find(isLeader) : null;
+  }
+
   get laurieCharacter() {
     return game.getCharacter("cristal-den/caravan-leader");
   }
 
-  // How much of the escort (Laurie included) is still alive - used by the
-  // caravan-leader dialog to pick her reaction while an expedition is
-  // mid-way, and to gate the "let's retreat" option.
+  makeLeaderCharacter() {
+    if (laurieLeadsExpedition)
+      return this.laurieCharacter;
+    if (typeof level != "undefined") {
+      const character = level.factory().generateCharacter("caravan-leader", "cristal-den/caravan-leader-alt");
+
+      character.setScript("cristal-den/caravan-leader-alt");
+      return character;
+    }
+    return { "sheet": "cristal-den/caravan-leader-alt", "inventory": inventoryFighter };
+  }
+
   get aliveRatio() {
     if (!this.party || this.party.list.length === 0)
       return 1;
@@ -202,6 +221,9 @@ export default class GhoulHunterExpeditionProcess {
   onExpeditionStarted() {
     this.variableStore.unsetVariables(["abandonnedExpedition", "wipedOutExpedition"]);
     this.party = this.createExpeditionParty();
+    // The leader may have been generated inside the level we are leaving: take it out of there.
+    if (typeof level != "undefined")
+      this.party.extractFromLevel(level);
     this.triggerNextEncounter();
   }
 
@@ -210,12 +232,14 @@ export default class GhoulHunterExpeditionProcess {
   }
 
   onExitingLevel() {
-    game.uniqueCharacterStorage.detachCharacter(this.laurieCharacter);
+    // A unique character is saved with the level she leaves: detach Laurie so that she cannot resurface (dead) in the next one.
+    if (laurieLeadsExpedition && this.laurieCharacter)
+      game.uniqueCharacterStorage.detachCharacter(this.laurieCharacter);
     if (this.party)
       this.party.extractFromLevel(level);
     if (!this.party)
       this.onExpeditionStarted();
-    else if (this.hostileEncounterOver && this.party.list.length > 0)
+    else if (this.hostileEncounterOver && this.party.list.length > 0 && (this.isFinalEncounter() || this.leader))
       this.triggerNextEncounter();
     else
       this.onExpeditionFailure();
@@ -304,9 +328,10 @@ export default class GhoulHunterExpeditionProcess {
 
   onHostileEncounterStarted() {
     const isFinal = this.isFinalEncounter();
-    const laurie = this.laurieCharacter;
+    const laurie = this.leader;
     const line = (key) => this.tr(`bubbles.${key}`);
 
+    console.log(`[expedition] encounter ${this.currentEncounter}/${this.totalEncounters}, party:`, this.party.list.map(c => `${c.objectName} (${c.characterSheet})`).join(", "));
     level.insertPartyIntoZone(this.party, "encounter-zone-2");
     if (laurie)
       level.addTextBubble(laurie, line("encounter-line"), 4000, "white");
@@ -339,9 +364,6 @@ export default class GhoulHunterExpeditionProcess {
     this.deleteExpeditionParty();
   }
 
-  // Called when the player agrees with Laurie's suggestion to turn back
-  // mid-expedition. Not a failure (no failedExpeditionCount bump, no
-  // ranaway/wipedout framing) - just postponed to another day, empty-handed.
   abortExpedition() {
     const path = expeditionPath();
 
@@ -374,7 +396,7 @@ export default class GhoulHunterExpeditionProcess {
   expeditionPartyData(members = null) {
     if (members === null) {
       members = [];
-      members.push(this.laurieCharacter);
+      members.push(this.makeLeaderCharacter());
       for (let i = 0 ; i < this.escortMembersCount ; ++i) {
         const characterSheet = i % 2 == 0 ? "cristal-den/caravaneer-A" : "cristal-den/caravaneer-B";
         members.push({
@@ -398,8 +420,9 @@ export default class GhoulHunterExpeditionProcess {
     if (!this.party && typeof level != "undefined") {
       const members = level.find(isCharacterInExpedition);
 
-      if (members.indexOf(this.laurieCharacter) < 0)
+      if (laurieLeadsExpedition && this.laurieCharacter && members.indexOf(this.laurieCharacter) < 0)
         members.push(this.laurieCharacter);
+      console.log("[expedition] party restored from the level:", members.map(c => c.objectName).join(", "));
       this.party = game.createNpcGroup(this.expeditionPartyData(members));
     }
     return this.party;
