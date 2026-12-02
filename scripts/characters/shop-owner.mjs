@@ -1,6 +1,9 @@
 import {CharacterBehaviour} from "./character.mjs";
 
 export default class ShopOwner extends CharacterBehaviour {
+  get deathAttribution() { return "suspected"; }
+  get courage() { return 20; }
+
   constructor(model) {
     super(model);
   }

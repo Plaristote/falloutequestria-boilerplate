@@ -1,5 +1,6 @@
 import {getValueFromRange} from "./random.mjs";
 import {LockedComponent} from "./locked.mjs";
+import * as incidents from "./incidents/index.mjs";
 
 const racesOpeningDoors = [
   'diamond-dog', 'earth-pony', 'gator-pony', 'griffon', 'pegasus', 'unicorn',
@@ -42,6 +43,11 @@ export class Door {
     if (racesOpeningDoors.indexOf(character.statistics.race) < 0)
       return false;
     return null;
+  }
+
+  onUse(user) {
+    incidents.onForbidden(user, this.model);
+    return false;
   }
 
   isBroken() {

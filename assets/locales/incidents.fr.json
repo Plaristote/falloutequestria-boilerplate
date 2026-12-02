@@ -1,0 +1,58 @@
+{
+  "incidents": {
+    "types": {
+      "assault": "une agression",
+      "murder": "un meurtre",
+      "explosion": "une explosion",
+      "lockpick": "une effraction",
+      "theft": "un vol",
+      "forbidden": "un acte interdit"
+    },
+    "log": {
+      "witnessed": "{{witnesses}} vous a vu commettre {{crime}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
+      "witnessed-no-faction": "{{witnesses}} vous a vu commettre {{crime}}.",
+      "victim": "{{victim}} sait que c'était vous : {{crime}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
+      "victim-no-faction": "{{victim}} sait que c'était vous : {{crime}}.",
+      "obvious": "Tout le monde sait que vous avez tué {{victim}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
+      "obvious-no-faction": "Tout le monde sait que vous avez tué {{victim}}.",
+      "escalated": "{{victim}} est mort : l'agression devient {{crime}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
+      "escalated-no-faction": "{{victim}} est mort : l'agression devient {{crime}}.",
+      "discovered": "{{witnesses}} a trouvé le corps de {{victim}}. Tout le monde vous soupçonne de {{crime}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
+      "discovered-no-faction": "{{witnesses}} a trouvé le corps de {{victim}}. Tout le monde vous soupçonne de {{crime}}.",
+      "missed": "{{victim}} a disparu depuis des heures. On vous soupçonne de {{crime}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
+      "missed-no-faction": "{{victim}} a disparu depuis des heures. On vous soupçonne de {{crime}}.",
+      "caught": "{{victim}} vous a pris la main dans le sac : {{crime}}. {{faction}} : réputation {{reputation}}, chaleur {{heat}}.",
+      "caught-no-faction": "{{victim}} vous a pris la main dans le sac : {{crime}}."
+    },
+    "effects": {
+      "guards-searching": "Les gardes vous cherchent.",
+      "guards-hunting": "Les gardes tireront à vue.",
+      "war": "{{faction}} vous est maintenant hostile.",
+      "pardoned": "Vous avez purgé votre peine. {{faction}} passe l'éponge."
+    },
+    "bubbles": {
+      "witness-1": "J'ai tout vu !",
+      "witness-2": "Vous allez payer pour ça !",
+      "witness-3": "C'est un crime, et je l'ai vu.",
+      "guards-1": "Les gardes ! Appelez les gardes !",
+      "guards-2": "Gardes, par ici !",
+      "guards-3": "J'appelle les gardes, criminel !",
+      "curious-1": "Hein ? C'était quoi ?",
+      "curious-2": "Il s'est passé quelque chose, là-bas ?",
+      "curious-3": "Je ferais mieux d'aller voir.",
+      "afraid-1": "Au secours ! À l'aide !",
+      "afraid-2": "Je me sauve !",
+      "afraid-3": "Je ne veux pas d'ennuis !",
+      "found-1": "Un corps ! On l'a tué !",
+      "found-2": "Par les étoiles... il est mort !",
+      "found-3": "À l'aide, il y a un cadavre ici !",
+      "thief-1": "Hé ! Bas les sabots !",
+      "thief-2": "Qu'est-ce que tu fabriques ?!",
+      "thief-3": "Recommence, et tu vas le regretter."
+    },
+    "preview": {
+      "crime": "Crime : {{crime}}",
+      "range": "Entendu jusqu'à {{radius}} cases ({{worst}} en cas d'échec critique)"
+    }
+  }
+}

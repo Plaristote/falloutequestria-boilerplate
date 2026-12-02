@@ -2,6 +2,7 @@ import {DialogComponent} from "./dialog.mjs";
 import {getValueFromRange} from "../../behaviour/random.mjs";
 import {skillCheck, stealCheck} from "../../cmap/helpers/checks.mjs";
 import {dealDamage} from "../../behaviour/damage.mjs";
+import * as incidents from "../../behaviour/incidents/index.mjs";
 
 const medicineInterval    = 21600000;
 const medicineMaxUseCount = 2;
@@ -96,21 +97,30 @@ export class SkillTargetComponent extends DialogComponent {
   }
 
   onTakeItem(user, item, quantity) {
-    console.log("on take item", user, item, quantity);
-    if (this.model.isAlive() && !this.model.unconscious) {
-      return stealCheck(user, this.model, item, quantity, {
-        failure:         this.onStealFailure.bind(this, user, false, item),
-        criticalFailure: this.onStealFailure.bind(this, user, true, item)
-      });
+    if (!this.model.isAlive())
+      return true;
+    if (this.model.unconscious) {
+      incidents.onTheft(user, this.model, "success", this.model);
+      return true;
     }
-    return true;
+    const allowed = stealCheck(user, this.model, item, quantity, {
+      failure:         this.onStealFailure.bind(this, user, false, item),
+      criticalFailure: this.onStealFailure.bind(this, user, true, item)
+    });
+
+    if (allowed)
+      incidents.onTheft(user, this.model, "success", this.model);
+    return allowed;
   }
 
+  // Putting something in a pocket is no theft, but TODO should probably check for trapped items 
   onPutItem(user, item, quantity) {
-    return this.onTakeItem(user, item, quantity);
+    if (!this.model.isAlive() || this.model.unconscious)
+      return true;
+    return stealCheck(user, this.model, item, quantity, {});
   }
 
   onStealFailure(character, critical, item) {
-    console.log("onStealFailure", critical);
+    incidents.onTheft(character, this.model, critical ? "criticalFailure" : "failure", this.model);
   }
 }

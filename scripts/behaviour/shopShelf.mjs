@@ -99,8 +99,9 @@ export class ShopShelf extends OwnedStorage {
     return this.shopScript.isUnderSurveillance();
   }
 
-  onStealFailure(guard, user, critical, item) {
-    this.shopScript.onShopliftAttempt(user);
+  onStealFailure(guard, user, critical, item, isTaking = true) {
+    if (isTaking)
+      this.shopScript.onShopliftAttempt(user, guard, critical);
   }
 }
 

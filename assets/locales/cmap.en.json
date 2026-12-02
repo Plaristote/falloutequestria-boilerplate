@@ -180,6 +180,11 @@
         "liked+++": "adored",
         "max": "idolatred",
         "min": "villified",
-        "neutral": "neutral"
+        "neutral": "neutral",
+        "heat-none": "noticed",
+        "heat-watch": "watched",
+        "heat-report": "reported",
+        "heat-hunt": "hunted",
+        "heat-war": "at war"
     }
 }

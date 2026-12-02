@@ -19,6 +19,12 @@ export class GuardBehaviour extends CharacterBehaviour {
 
   get squad() { return this.model.parent.objects; }
 
+  get deathAttribution() { return "obvious"; }
+
+  get lawfulness() { return 100; }
+
+  get courage() { return 90; }
+
   onCharacterDetected(character) {
     if (this.alarmComponent.onCharacterDetected(character))
       return ;

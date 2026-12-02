@@ -1,6 +1,9 @@
 import {SceneActorComponent} from "./components/sceneActor.mjs";
 import {awarenessHint} from "../cmap/perks/awareness.mjs";
 import * as Finesse from "../cmap/traits/finesse.mjs";
+import * as incidents from "../behaviour/incidents/index.mjs";
+import * as awareness from "../behaviour/incidents/awareness.mjs";
+import {DefaultLawfulness, DefaultCourage} from "../behaviour/incidents/config.mjs";
 
 // Which variations of each reaction exist in assets/audio.json ("category/gender/sound-#")
 const reactionSounds = {
@@ -19,6 +22,30 @@ export class CharacterBehaviour extends SceneActorComponent {
     super(model);
     this.xpBaseValue = 25;
     this.canPush = true;
+  }
+
+  get lawfulness() { return DefaultLawfulness; }
+
+  get courage() { return DefaultCourage; }
+
+  get reportsCrimes() { return true; }
+
+  get deathAttribution() { return "anonymous"; } // How obvious assassination is: anonymous/suspected/obvious
+
+  onAttacked(dealer, damage, flags) {
+    incidents.onAttacked(this.model, dealer, damage, flags);
+  }
+
+  incidentTick() {
+    incidents.tick();
+  }
+
+  investigationEnded() {
+    awareness.finish(this.model);
+  }
+
+  investigationTimeout() {
+    awareness.finish(this.model);
   }
 
   get isBusy() {

@@ -10,6 +10,7 @@ export default class PlasmaRifle extends Rifle {
     this.model.maxAmmo = 10;
     this.zoneSize = 1;
     this.ammoType = "40mm-grenade-ammo";
+    this.isExplosive = true;
     this.getUseAtSuccessRate = ThrowableBehaviour.prototype['getUseAtSuccessRate'].bind(this);
     this.disperseThrow       = ThrowableBehaviour.prototype['disperseThrow'].bind(this);
     this.onCriticalFailure   = ThrowableBehaviour.prototype['onCriticalFailure'].bind(this);

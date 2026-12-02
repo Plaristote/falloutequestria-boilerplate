@@ -1,5 +1,6 @@
 import {randomCheck} from "./random.mjs";
 import {dealDamage, reportFall} from "./damage.mjs";
+import * as incidents from "./incidents/index.mjs";
 
 function makeExplosionAnimationAt(x, y) {
   const ground = level.tilemap.getLayer("ground");
@@ -62,8 +63,12 @@ export class Explosion extends BlastWave {
   withDamageDealer(damageDealer) { this.damageDealer = damageDealer; return this; }
 
   trigger() {
+    this.victims = [];
+    this.propertyDamaged = false;
     super.trigger();
     game.sounds.play(this.sound);
+    if (this.damageDealer)
+      incidents.onExplosion(this.damageDealer, this.victims, this.propertyDamaged, this.position);
   }
 
   triggeredOnPosition(x, y) {
@@ -87,6 +92,9 @@ export class Explosion extends BlastWave {
   }
 
   applyDamageOnCharacter(character) {
+    const wasNotHostile = this.victims && this.victims.indexOf(character) < 0 && !(this.damageDealer && character.isEnemy(this.damageDealer));
+    if (wasNotHostile)
+      this.victims.push(character);
     let resistance = (character.statistics.strength * 2 + character.statistics.endurance + character.statistics.agility);
     let damage = this.damage;
 
@@ -117,13 +125,17 @@ export class Explosion extends BlastWave {
   }
 
   applyDamageOnDoorway(object) {
-    if (object.destructible)
+    if (object.destructible) {
+      this.propertyDamaged = true;
       object.bustOpen(this.damage);
+    }
   }
 
   applyDamageOnDestructible(object) {
-    if (object.destructible)
+    if (object.destructible) {
+      this.propertyDamaged = true;
       level.deleteObject(object);
+    }
     else if (typeof object.script?.onDamaged == "function")
       object.script.onDamaged();
   }

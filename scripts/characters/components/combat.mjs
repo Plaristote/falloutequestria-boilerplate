@@ -7,6 +7,7 @@ import TargetSelector from "./combat/target-selector.mjs";
 import TrashTalkComponent, {canTrashTalk} from "./combat/trash-talker.mjs";
 
 import CompanionFighterComponent from "./companion/fighter.mjs";
+import * as incidents from "../../behaviour/incidents/index.mjs";
 
 export class CombatComponent extends SkillTargetComponent {
   constructor(model) {
@@ -74,6 +75,16 @@ export class CombatComponent extends SkillTargetComponent {
     this.playReactionSound("damaged", 1);
   }
 
+  onCombatEnded() {
+    incidents.onCombatEnded();
+    this.recoverDroppedWeapons();
+  }
+
+  // Also the callback of the retry task (see Scavenger.retryDrop)
+  recoverDroppedWeapons() {
+    this.scavenger.recoverDrops();
+  }
+
   onFell() {
     this.playReactionSound("fall");
   }
@@ -117,6 +128,7 @@ export class CombatComponent extends SkillTargetComponent {
 
   onTurnStart(isContinuation = false) {
     if (!isContinuation) {
+      incidents.onVictimTurnStart(this.model);
       this._combatRunCount++;
       this._combatRunAP = this.model.actionPoints;
       console.log(this.logPrefix, "on turn start", this.model, this.combatTarget);
