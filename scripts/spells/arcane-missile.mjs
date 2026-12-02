@@ -36,11 +36,11 @@ export function triggerUse(character, targets) {
     game.appendToConsole(i18n.t("messages.invalid-target"));
     return true;
   }
-  targets.forEach(target => dealDamageTo(character, target));
   game.appendToConsole(i18n.t("messages.spellcast-success", {
     character: character.displayName,
     spell: i18n.t("spells.arcane-missiles")
   }));
+  targets.forEach(target => dealDamageTo(character, target, "arcane-missiles"));
   return true;
 }
 

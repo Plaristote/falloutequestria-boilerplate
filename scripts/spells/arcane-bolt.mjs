@@ -1,4 +1,4 @@
-import {spellCast, useSuccessTarget} from "./base.mjs";
+import {spellCast, spellSuccessRate, isLivingCharacter, refuseTarget} from "./base.mjs";
 import {getMagicDamage, dealMagicDamage, criticalFailureSelfDamage} from "./helpers/magic.mjs";
 
 const difficulty = 1;
@@ -8,6 +8,9 @@ export const targetMode = 1;
 export const actionPointCost = 3;
 
 export function use(character, target) {
+  if (!isLivingCharacter(target))
+    return refuseTarget(character);
+
   const result = spellCast(difficulty, character, {
     success: triggerUse.bind(null, character, target),
     criticalFailure: criticalFailure.bind(null, character)
@@ -21,18 +24,14 @@ export function use(character, target) {
       ]
     };
   }
-  return { steps: [{ type: "Animation", animation: "damaged", object: character }], callback: function() {} };
+  return {
+    steps: [{ type: "Animation", animation: "damaged", object: character }],
+    callback: result.callback
+  };
 }
 
 export function triggerUse(character, target) {
-  const damage = dealDamageTo(character, target);
-
-  game.appendToConsole(i18n.t("messages.weapons.use", {
-    user:   character.displayName,
-    target: target.displayName,
-    item:   i18n.t("spells.arcane-bolt"),
-    damage
-  }));
+  dealDamageTo(character, target);
   return true;
 }
 
@@ -40,8 +39,10 @@ export function criticalFailure(character) {
   criticalFailureSelfDamage(character, getMagicDamage(character, damageRange), damageType);
 }
 
-export function dealDamageTo(character, target) {
-  return dealMagicDamage(character, target, getMagicDamage(character, damageRange), damageType);
+export function dealDamageTo(character, target, spell = "arcane-bolt") {
+  return dealMagicDamage(character, target, getMagicDamage(character, damageRange), damageType, {
+    item: i18n.t(`spells.${spell}`)
+  });
 }
 
 export function getBoltAnimationStep(character, target) {
@@ -60,5 +61,5 @@ export function getBoltAnimationStep(character, target) {
 }
 
 export function getUseSuccessRate(user, target) {
-  return 100 - useSuccessTarget(difficulty, user);
+  return isLivingCharacter(target) ? spellSuccessRate(difficulty, user) : 0;
 }

@@ -1,13 +1,28 @@
-import {spellCast} from "./base.mjs";
+import {spellCast, spellSuccessRate, refuseTarget} from "./base.mjs";
+
+const difficulty = 2;
 
 export const targetMode = 1;
 
 export const actionPointCost = 2;
 
+// Changelings don't need to cast anything
+function isNatural(character) {
+  return character.statistics.race == "changeling";
+}
+
+export function getUseSuccessRate(user, target) {
+  if (target.getObjectType() !== "Character")
+    return 0;
+  return isNatural(user) ? 100 : spellSuccessRate(difficulty, user);
+}
+
 export function use(character, target) {
-  if (character.statistics.race == "changeling")
+  if (target.getObjectType() !== "Character")
+    return refuseTarget(character);
+  if (isNatural(character))
     return true;
-  return spellCast(2, character, {
+  return spellCast(difficulty, character, {
     success: triggerUse.bind(null, character, target)
   });
 }
