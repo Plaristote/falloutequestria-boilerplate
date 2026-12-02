@@ -42,7 +42,7 @@ class Dialog {
 
   startTraining() {
     const maxTraining = this.dialog.npc.statistics.unarmed - game.player.statistics.unarmed;
-    const trainingValue = Math.min(10, maxTraining);
+    const trainingValue = Math.max(0, Math.min(10, maxTraining));
 
     game.appendToConsole(i18n.t("messages.training", { skill: i18n.t("cmap.unarmed"), amount: trainingValue }));
     game.player.statistics.unarmed += trainingValue;
