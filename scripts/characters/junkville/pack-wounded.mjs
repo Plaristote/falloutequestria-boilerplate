@@ -1,12 +1,13 @@
 import {CharacterBehaviour} from "./../character.mjs";
 import {skillCheck} from "../../cmap/helpers/checks.mjs";
+import {dealDamage} from "../../behaviour/damage.mjs";
 
 function getQuest() {
   return game.quests.getQuest("junkvilleDumpsDisappeared");
 }
 
 function healCriticalFail(model, user) {
-  model.takeDamage(model.statistics.hitPoints + 1, user);
+  dealDamage(model, model.statistics.hitPoints + 1, user, { actor: user });
   game.appendToConsole(i18n.t("quests.junkvilleDumpsDisappeared.medicine-critical-fail"));
   game.diplomacy.setAsEnemy(true, "player", "diamond-dogs");
 }

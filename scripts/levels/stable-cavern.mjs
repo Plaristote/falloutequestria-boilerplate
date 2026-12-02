@@ -1,4 +1,5 @@
 import {getValueFromRange} from "../behaviour/random.mjs";
+import {dealDamage} from "../behaviour/damage.mjs";
 
 export class Level {
   constructor(model) {
@@ -27,11 +28,7 @@ export class Level {
       damage = damage * (resistance / 100);
       damage = Math.ceil(damage);
       character.actionQueue.reset();
-      character.takeDamage(damage, null);
-      game.appendToConsole(i18n.t("messages.damaged", {
-        target: character.statistics.name,
-        damage: damage
-      }));
+      dealDamage(character, damage, null);
       character.addBuff("irradiated");
     }
   }

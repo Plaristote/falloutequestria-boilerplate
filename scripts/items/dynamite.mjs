@@ -26,6 +26,24 @@ export class Dynamite extends ThrowableBehaviour {
     return this.model.useMode != "use";
   }
 
+  // The character the explosion is attributed to: whoever lit the fuse, or last threw the stick.
+  // Only a path is stored, so that it survives saving and loading. Null when unknown (trap, world event),
+  // or when the character is not in the current level anymore.
+  get armedBy() {
+    const path = this.model.getVariable("armed-by");
+
+    if (typeof path != "string" || path.length == 0)
+      return null;
+    if (game.player && game.player.path == path)
+      return game.player;
+    return level.findObject(path);
+  }
+
+  setArmedBy(character) {
+    if (character)
+      this.model.setVariable("armed-by", character.path);
+  }
+
   getActionPointCost() {
     switch (this.model.useMode) {
     case "throw":
@@ -56,7 +74,13 @@ export class Dynamite extends ThrowableBehaviour {
     return false;
   }
 
+  useAt(x, y) {
+    this.setArmedBy(this.user); // a stick thrown while lit is the thrower's doing
+    return super.useAt(x, y);
+  }
+
   onCountdownReceived(timeout) {
+    this.setArmedBy(this.user);
     const skill = this.user.statistics.explosives;
     const roll  = getValueFromRange(0, 100, this.user);
 
@@ -111,6 +135,7 @@ export class Dynamite extends ThrowableBehaviour {
     explosion.withRadius(2)
              .withDamage(getValueFromRange(20, 50))
              .withWearer(wearer)
+             .withDamageDealer(this.armedBy)
              .trigger();
     if (this.model.getVariable("trigger-failed") == true)
       game.appendToConsole(i18n.t("messages.explosive-triggered-prematurely", { item: this.trName }));

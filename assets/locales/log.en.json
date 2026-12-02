@@ -1,0 +1,76 @@
+{
+  "log": {
+    "attack": {
+      "hit": {
+        "0": "{{actor}} hits {{target}} with {{item}} for {{amount}} damage.",
+        "1": "{{actor}} hits {{target}} for {{amount}} damage.",
+        "2": "{{target}} takes {{amount}} damage.",
+        "3": "{{actor}} hits {{target}}."
+      },
+      "critical-hit": {
+        "0": "{{actor}} lands a critical hit on {{target}} with {{item}} for {{amount}} damage.",
+        "1": "{{actor}} lands a critical hit on {{target}} for {{amount}} damage.",
+        "2": "{{target}} takes a critical hit: {{amount}} damage.",
+        "3": "{{actor}} lands a critical hit on {{target}}."
+      },
+      "miss": {
+        "0": "{{actor}} misses {{target}} with {{item}}.",
+        "1": "{{actor}} misses {{target}}.",
+        "2": "{{actor}} misses."
+      },
+      "dodge": {
+        "0": "{{target}} dodges {{actor}}'s attack.",
+        "1": "{{target}} dodges the attack."
+      },
+      "critical-failure": {
+        "0": "{{actor}} fumbles an attack on {{target}} with {{item}}.",
+        "1": "{{actor}} fumbles an attack on {{target}}.",
+        "2": "{{actor}} fumbles with {{item}}.",
+        "3": "{{actor}} fumbles."
+      }
+    },
+    "damage": {
+      "critical-failure": {
+        "0": "{{target}} fumbles with {{item}} and takes {{amount}} damage.",
+        "1": "{{target}} fumbles and takes {{amount}} damage."
+      },
+      "default": {
+        "0": "{{target}} takes {{amount}} damage."
+      }
+    },
+    "heal": {
+      "critical-success": {
+        "0": "{{actor}} masterfully uses {{item}}: {{target}} recovers {{amount}} HP.",
+        "1": "{{target}} recovers {{amount}} HP."
+      },
+      "default": {
+        "0": "{{actor}} uses {{item}}: {{target}} recovers {{amount}} HP.",
+        "1": "{{target}} recovers {{amount}} HP."
+      }
+    },
+    "spell-backlash": "{{actor}} horribly fails to cast a spell and takes {{amount}} damage.",
+    "spell-fail": "{{actor}} fails to cast a spell and takes {{amount}} damage.",
+    "separator": {
+      "round": "Round {{round}}",
+      "turn": "{{actor}}'s turn",
+      "combat-end": "End of combat"
+    },
+    "effects": {
+      "fall-prone": {
+        "0": "{{subject}} falls prone."
+      },
+      "ko": {
+        "0": "{{subject}} is knocked out."
+      },
+      "disarm": {
+        "0": "{{subject}} is disarmed."
+      },
+      "lost-ammo": {
+        "0": "{{subject}} wastes all their ammo."
+      },
+      "weapon-destroyed": {
+        "0": "{{subject}}'s weapon is destroyed."
+      }
+    }
+  }
+}

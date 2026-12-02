@@ -45,7 +45,7 @@ class Scene extends SceneManager {
     actions.pushAnimation("use");
     actions.pushWait(1);
     actions.pushScript(() => {
-      this.victim.takeDamage(this.victim.statistics.hitPoints, this.changeling);
+      this.victim.takeSanctionedDamage(this.victim.statistics.hitPoints, this.changeling);
     });
     actions.pushWait(2);
     actions.pushLookAt(game.player);

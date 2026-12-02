@@ -1,4 +1,5 @@
 import {getValueFromRange} from "../../behaviour/random.mjs";
+import {dealDamage} from "../../behaviour/damage.mjs";
 
 export function getSpellPower(character) {
   return character.statistics.spellcasting + character.statistics.intelligence;
@@ -10,10 +11,12 @@ export function getMagicDamage(character, range, powerDivisor = 20) {
   return getValueFromRange(range[0], range[1], character) + bonus;
 }
 
-export function dealMagicDamage(caster, target, damage, damageType) {
+export function dealMagicDamage(caster, target, damage, damageType, report = {}) {
   if (typeof target.script?.mitigateDamage == "function")
     damage = target.script.mitigateDamage(damage, damageType, caster);
-  target.takeDamage(damage, caster);
+  dealDamage(target, damage, caster, Object.assign({
+    category: "attack", outcome: "hit", actor: caster
+  }, report));
   return damage;
 }
 
@@ -26,11 +29,18 @@ export function getVisibleEnemiesInZone(user, x, y, radius) {
 export function criticalFailureSelfDamage(character, damage, damageType) {
   const backlash = Math.floor(damage / 2);
 
-  game.appendToConsole(i18n.t("messages.spellcast-critical-failure", {
-    character: character.displayName
-  }));
-  if (backlash > 0)
-    dealMagicDamage(character, character, backlash, damageType);
-  else
+  const report = { outcome: "critical-failure", actor: character };
+
+  if (backlash > 0) {
+    dealMagicDamage(character, character, backlash, damageType, Object.assign({
+      category: "damage", key: "log.spell-backlash"
+    }, report));
+  } else {
+    game.log(Object.assign({
+      category: "spell",
+      key:      "messages.spellcast-critical-failure",
+      params:   { character: character.displayName }
+    }, report));
     character.addBuff("magic-exhaustion");
+  }
 }

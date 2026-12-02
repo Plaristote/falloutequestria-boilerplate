@@ -2,6 +2,7 @@ import {WeaponBehaviour} from "./weapon.mjs";
 import {randomCheck, getValueFromRange} from "../behaviour/random.mjs";
 import {BlastWave} from "../behaviour/explosion.mjs";
 import {attemptPushAway} from "./push.mjs";
+import {dealDamage} from "../behaviour/damage.mjs";
 
 export default class Sledgehammer extends WeaponBehaviour {
   constructor(model) {
@@ -81,17 +82,11 @@ export default class Sledgehammer extends WeaponBehaviour {
 
       randomCheck(successRate, {
         success: () => {
-          game.appendToConsole(i18n.t("messages.damaged", {
-            target: target.statistics.name, damage: damage
-          }));
-          target.takeDamage(damage, this.user);
+          dealDamage(target, damage, this.user, this.getAttackReport(target, "hit"));
           attemptPushAway(target, damage, this.user.position);
         },
         failure: () => {
-          game.appendToConsole(i18n.t("messages.weapons.dodge", {
-            target: target.displayName,
-            user: this.user.displayName
-          }));
+          game.log(this.getAttackReport(target, "dodge"));
         }
       });
     }
@@ -122,10 +117,7 @@ export default class Sledgehammer extends WeaponBehaviour {
   }
 
   criticalFailToUseAt(x, y) {
-    game.appendToConsole(i18n.t("messages.weapons.critical-failure", {
-      user: this.user.displayName,
-      item: this.model.displayName
-    }));
-    this.user.takeDamage(this.getDamageFor(this.user), null);
+    dealDamage(this.user, this.getDamageFor(this.user), null,
+      this.getAttackReport(this.user, "critical-failure", { category: "damage" }));
   }
 }

@@ -2,12 +2,20 @@ import {StackableBuff} from "./helpers/stackable.mjs";
 
 class Ko extends StackableBuff {
   initialize() {
-    const message = this.model.target === game.player ? "player-ko" : "ko";
+    const target = this.model.target;
+    const message = target === game.player ? "player-ko" : "ko";
+
     this.charges = 1;
-    this.model.target.fallUnconscious();
-    game.appendToConsole(i18n.t(`messages.${message}`, {
-      target: this.model.target.displayName
-    }));
+    target.fallUnconscious();
+    if (!target.hasVariable("ko-reported")) {
+      game.log({
+        category: "effect",
+        effect:   "ko",
+        target:   target,
+        key:      `messages.${message}`,
+        params:   { target: target.displayName }
+      });
+    }
     this.model.tasks.addTask("trigger", 10000, 0);
   }
 

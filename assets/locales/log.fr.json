@@ -1,0 +1,76 @@
+{
+  "log": {
+    "attack": {
+      "hit": {
+        "0": "{{actor}} touche {{target}} ({{item}}) : {{amount}} dégâts.",
+        "1": "{{actor}} touche {{target}} : {{amount}} dégâts.",
+        "2": "{{target}} subit {{amount}} dégâts.",
+        "3": "{{actor}} touche {{target}}."
+      },
+      "critical-hit": {
+        "0": "Coup critique de {{actor}} sur {{target}} ({{item}}) : {{amount}} dégâts.",
+        "1": "Coup critique de {{actor}} sur {{target}} : {{amount}} dégâts.",
+        "2": "{{target}} subit un coup critique : {{amount}} dégâts.",
+        "3": "Coup critique de {{actor}} sur {{target}}."
+      },
+      "miss": {
+        "0": "{{actor}} rate {{target}} ({{item}}).",
+        "1": "{{actor}} rate {{target}}.",
+        "2": "{{actor}} rate son coup."
+      },
+      "dodge": {
+        "0": "{{target}} esquive l'attaque de {{actor}}.",
+        "1": "{{target}} esquive l'attaque."
+      },
+      "critical-failure": {
+        "0": "Échec critique de {{actor}} contre {{target}} ({{item}}).",
+        "1": "Échec critique de {{actor}} contre {{target}}.",
+        "2": "Échec critique de {{actor}} ({{item}}).",
+        "3": "Échec critique de {{actor}}."
+      }
+    },
+    "damage": {
+      "critical-failure": {
+        "0": "Échec critique ({{item}}) : {{target}} subit {{amount}} dégâts.",
+        "1": "Échec critique : {{target}} subit {{amount}} dégâts."
+      },
+      "default": {
+        "0": "{{target}} subit {{amount}} dégâts."
+      }
+    },
+    "heal": {
+      "critical-success": {
+        "0": "Réussite critique de {{actor}} ({{item}}) : {{target}} récupère {{amount}} PV.",
+        "1": "{{target}} récupère {{amount}} PV."
+      },
+      "default": {
+        "0": "{{actor}} utilise {{item}} : {{target}} récupère {{amount}} PV.",
+        "1": "{{target}} récupère {{amount}} PV."
+      }
+    },
+    "spell-backlash": "{{actor}} rate lamentablement un sort et subit {{amount}} dégâts.",
+    "spell-fail": "{{actor}} rate un sort et subit {{amount}} dégâts.",
+    "separator": {
+      "round": "Tour {{round}}",
+      "turn": "Au tour de {{actor}}",
+      "combat-end": "Fin du combat"
+    },
+    "effects": {
+      "fall-prone": {
+        "0": "{{subject}} tombe à terre."
+      },
+      "ko": {
+        "0": "{{subject}} perd connaissance."
+      },
+      "disarm": {
+        "0": "{{subject}} perd son arme."
+      },
+      "lost-ammo": {
+        "0": "{{subject}} gaspille toutes ses munitions."
+      },
+      "weapon-destroyed": {
+        "0": "L'arme de {{subject}} est détruite."
+      }
+    }
+  }
+}

@@ -66,10 +66,12 @@ export class ThrowableBehaviour extends ItemBehaviour {
   }
 
   onCriticalFailure() {
-    game.appendToConsole(i18n.t("messages.weapons.critical-failure", {
-      user: this.user.displayName,
-      item: this.trName
-    }));
+    game.log({
+      category: "attack",
+      outcome:  "critical-failure",
+      actor:    this.user,
+      item:     this.model
+    });
     return [this.user.position.x, this.user.position.y]
   }
  

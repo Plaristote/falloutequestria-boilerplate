@@ -1,5 +1,6 @@
 import {CharacterBehaviour} from "./character.mjs";
 import {skillCheck} from "../cmap/helpers/checks.mjs";
+import {dealDamage} from "../behaviour/damage.mjs";
 
 export default class Turret extends CharacterBehaviour {
   // A turret is bolted to the floor
@@ -66,9 +67,12 @@ export default class Turret extends CharacterBehaviour {
       success: () => {
         const xpReward = this.model.statistics.level * 12;
         if (friendly) {
+          const repaired = this.model.statistics.maxHitPoints - this.model.statistics.hitPoints;
+
           this.model.statistics.hitPoints = this.model.statistics.maxHitPoints;
+          game.log({ category: "heal", actor: user, target: this.model, amount: repaired });
         } else {
-          this.model.takeDamage(this.model.statistics.hitPoints, user);
+          dealDamage(this.model, this.model.statistics.hitPoints, user, { actor: user });
         }
         user.statistics.addExperience(xpReward);
       },

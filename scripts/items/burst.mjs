@@ -1,4 +1,5 @@
 import {getValueFromRange, randomCheck} from "../behaviour/random.mjs";
+import {dealDamage} from "../behaviour/damage.mjs";
 
 export function isBursting(weapon) {
   return weapon.model.useMode === "burst";
@@ -30,13 +31,7 @@ export function applyBurstDamage(weapon, character) {
 
   if (weapon.getDamageType && typeof character.script?.mitigateDamage == "function")
     damage = character.script.mitigateDamage(damage, weapon.getDamageType(), weapon.user);
-  game.appendToConsole(i18n.t("messages.weapons.use", {
-    user:   weapon.user.statistics.name,
-    item:   weapon.model.displayName,
-    target: character.statistics.name,
-    damage: damage
-  }));
-  character.takeDamage(damage, weapon.user);
+  dealDamage(character, damage, weapon.user, weapon.getAttackReport(character, "hit"));
   weapon.playHitSound(character, damage);
 }
 
@@ -50,11 +45,11 @@ export function triggerBurstUseOn(weapon, target) {
   return randomCheck(successRate, {
     success:         () => resolveBurstUseOn(weapon, target, true, bystanders),
     failure:         () => resolveBurstUseOn(weapon, target, false, bystanders),
-    criticalFailure: () => resolveBurstUseOn(weapon, target, false, bystanders)
+    criticalFailure: () => resolveBurstUseOn(weapon, target, false, bystanders, "critical-failure")
   }, weapon.user);
 }
 
-function resolveBurstUseOn(weapon, target, targetHit, bystanders) {
+function resolveBurstUseOn(weapon, target, targetHit, bystanders, missOutcome = "miss") {
   const hitBystanders = rollBystanderHits(weapon, bystanders);
   const hitCharacters = targetHit ? [...hitBystanders, target] : hitBystanders;
 
@@ -65,8 +60,7 @@ function resolveBurstUseOn(weapon, target, targetHit, bystanders) {
         applyBurstDamage(weapon, character);
       if (!targetHit) {
         // explicit target dodged - same feedback as a normal weapon miss
-        weapon.playMissSound(target);
-        target.attackedBy(weapon.user);
+        weapon.onMissed(target, missOutcome);
       }
       return true;
     }
