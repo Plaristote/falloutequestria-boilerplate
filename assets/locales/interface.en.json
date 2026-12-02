@@ -14,6 +14,9 @@
     "autosave": "Autosave",
     "save-default-name": "Saved game",
     "controls": {
+        "back": "Close the current panel, or open the menu",
+        "gamepadBack": "Go back, or leave the interaction mode",
+        "openSpellbook": "Open the spellbook",
         "centerCamera": "Center the camera on the player",
         "click": "Click",
         "cmap": "Open the character sheet",
@@ -34,10 +37,17 @@
         "nextTarget": "Move cursor to the next target",
         "previousTarget": "Move cursor to the previous target"
     },
-    "controls-dialog": "Contrôles",
+    "controls-dialog": "Controls",
     "gamepad": "Gamepad",
     "keyboard": "Keyboard",
     "hud": {
+        "end-turn": "End turn",
+        "inventory": "Inventory",
+        "menu": "Menu",
+        "skills": "Skills",
+        "spells": "Spells",
+        "stats": "Stats",
+        "stats-tooltip": "Character sheet",
         "AC": "AC",
         "AP": "AP",
         "CHA": "CHA",
