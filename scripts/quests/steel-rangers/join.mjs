@@ -2,7 +2,7 @@ import {QuestHelper} from "../helpers.mjs";
 
 export default class Join extends QuestHelper {
   initialize() {
-    this.model.location = "capital-ruins";
+    this.model.location = "capital";
     this.model.addObjective("find-ranger-plaques", this.tr("find-ranger-plaques"));
   }
 
