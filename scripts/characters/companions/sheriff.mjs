@@ -6,4 +6,11 @@ export default class Sheriff extends CompanionCharacter {
     this.dialog = "companions/sheriff";
     this.fallbackFaction = "hillburrow";
   }
+
+  get home() {
+    return {
+      level: "hillburrow-entrance",
+      x: 11, y: 25, z: 0
+    };
+  }
 }

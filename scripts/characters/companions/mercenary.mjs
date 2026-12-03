@@ -6,4 +6,11 @@ export default class Sheriff extends CompanionCharacter {
     this.dialog = "companions/mercenary";
     this.fallbackFaction = "ash-aven";
   }
+
+  get home() {
+    return {
+      level: "capital-theater",
+      x: 14, y: 36, z: 0
+    };
+  }
 }
