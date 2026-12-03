@@ -141,3 +141,13 @@ export function theftAttemptsAllowed(reputation) {
 // --- Stolen goods (see stolen.mjs) ---
 // How long (game seconds) what the player took stays marked as stolen. After that, nobody can tell.
 export const StolenMarkSeconds = 3 * SecondsPerDay;
+
+// --- Jails (see behaviour/jail.mjs) ---
+// How long (game minutes) the sentence is: at least this, plus this for each point of heat the region's factions hold
+export const SentenceMinutesBase = 4 * 60;
+export const SentenceMinutesPerHeat = 12;
+export const SentenceMinutesMax = 3 * 24 * 60;
+
+export function sentenceMinutes(heat) {
+  return Math.round(Math.min(SentenceMinutesMax, SentenceMinutesBase + SentenceMinutesPerHeat * Math.max(0, heat)));
+}

@@ -1,90 +1,95 @@
 import {serveSentence} from "./incidents/index.mjs";
-import {recoverStolenGoods} from "./incidents/stolen.mjs";
+import {getHeat} from "./incidents/heat.mjs";
+import {sentenceMinutes} from "./incidents/config.mjs";
 
-class Jail {
+// The sentence being served, if any, wherever the player is: { level, path, cell }
+const sentenceKey = "jailSentence";
+
+function currentSentence() {
+  return game.hasVariable(sentenceKey) ? JSON.parse(game.getVariable(sentenceKey)) : null;
+}
+
+function jailForSentence(sentence) {
+  return level.name === sentence.level ? level.findGroup(sentence.path)?.script : null;
+}
+
+export function getJail() {
+  try { return level.script?.jail || null; }
+  catch (err) { return null; }
+}
+
+export function canArrest() {
+  return getJail() != null;
+}
+
+export function imprisonPlayer() {
+  const sentence = currentSentence();
+  const jail = sentence || getJail();
+
+  if (jail) {
+    const minutes = sentence ? 0 : sentenceMinutes(getHeat(level.script?.faction));
+    const start = () => jailForSentence(jail).sentencePlayer(minutes);
+
+    if (level.name === jail.level)
+      start();
+    else
+      game.switchToLevel(jail.level, "", start);
+    return true;
+  }
+  return false;
+}
+
+export function isEvading(character) {
+  const sentence = currentSentence();
+
+  return character === level.player
+      && sentence != null && jailForSentence(sentence) && jailForSentence(sentence).isPlayerOutOfCell();
+}
+
+export default class Jail {
   constructor(model) {
     this.model = model;
   }
 
-  get guard() {
-    return this.model.findObject("guard");
+  get cells() {
+    return this.model.groups.length > 0 ? this.model.groups : [this.model];
   }
 
-  get wantedVarname() {
-    return level.name + this.model.path + '.wanted';
-  }
+  sentencePlayer(minutes) {
+    const sentence = currentSentence() || { level: level.name, path: this.model.path };
 
-  sendToRandomCell(character) {
-    const cell = Math.floor(Math.random() * 101) % Math.max(1, this.model.groups.length);
-
-    this.sendToCell(character, cell);
-  }
-
-  sendToCell(character, cellNumber) {
-    const cell = this.model.groups[cellNumber];
-
-    if (cell) {
-      const door = cell.findObject("door");
-
-      door.opened = false;
-      door.locked = true;
-      level.moveCharacterToZone(character, cell.controlZone);
+    if (minutes > 0) {
+      sentence.cell = Math.floor(Math.random() * this.cells.length);
+      this.model.tasks.removeTask("sentenceEnded");
+      this.model.tasks.addUniqueTask("sentenceEnded", minutes * 60 * 1000, 1);
+      game.appendToConsole(i18n.t("messages.jail-sentence", { duration: Math.max(1, Math.ceil(minutes / (24 * 60))) }));
     }
+    game.setVariable(sentenceKey, JSON.stringify(sentence));
+    this.sendToCell(level.player, this.cells[sentence.cell]);
   }
 
-  sentencePlayer(duration) {
-    recoverStolenGoods();
-    level.player.setVariable(this.wantedVarname, 1);
-    this.model.tasks.removeTask("playerSentenceEnded");
-    this.model.tasks.addTask("playerSentenceEnded", duration, 1);
+  sendToCell(character, cell) {
+    const door = cell.findObject("door");
+
+    door.opened = false;
+    door.locked = true;
+    level.moveCharacterToZone(character, cell.controlZone);
   }
 
-  playerSentenceEnded() {
-    level.player.unsetVariable(this.wantedVarname);
-    serveSentence(this);
-    for (var i = 0 ; i < this.model.groups.length ; ++i) {
-      const cell = this.model.groups[i];
+  isPlayerOutOfCell() {
+    return !this.cells.some(cell => cell.getControlZoneOccupants().indexOf(level.player) >= 0);
+  }
 
-      if (cell.getControlZoneOccupants().indexOf(level.player) >= 0) {
-        level.player.unsetVariable(this.wantedVarname);
-        level.moveCharacterToZone(level.player, this.model.controlZone);
-        game.appendToConsole(i18n.t("messages.jail-sentence-over"));
-        break ;
-      }
+  // The sentence is over: the door unlocks and the guards forget
+  sentenceEnded() {
+    const door = this.cells[currentSentence()?.cell]?.findObject("door");
+
+    if (door) {
+      door.locked = false;
+      door.opened = true;
     }
+    game.unsetVariable(sentenceKey);
+    serveSentence({ pardonedFactions: level.script?.faction ? [level.script.faction] : [] });
+    game.appendToConsole(i18n.t("messages.jail-sentence-over"));
   }
-
-  isPlayerWanted() {
-    return level.player.hasVariable(this.wantedVarname);
-  }
-
-  shouldPlayerBeInJail() {
-    return this.model.tasks.hasTask("playerSentenceEnded");
-  }
-}
-
-export class JailComponent {
-  constructor(parent, path) {
-    this.model = parent.model;
-    this.jailPath = path;
-  }
-
-  get jail() {
-    return level.findGroup(this.jailPath).getScriptObject();
-  }
-
-  onCharacterDetected(character) {
-    if (character === level.player && this.jail) {
-      if (this.jail.isPlayerWanted()) {
-        level.initializeDialog(this.model, "town-guard");
-        recoverStolenGoods();
-        return true;
-      }
-    }
-    return false;
-  }
-}
-
-export function create(model) {
-  return new Jail(model);
 }
