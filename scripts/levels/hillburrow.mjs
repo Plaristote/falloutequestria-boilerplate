@@ -27,6 +27,10 @@ export class Hillburrow extends LevelBase {
     return "hillburrow";
   }
 
+  get jail() {
+    return { level: "hillburrow-entrance", path: "police.jail" };
+  }
+
   get waterCarrier() {
     return level.findObject("water-carrier");
   }
