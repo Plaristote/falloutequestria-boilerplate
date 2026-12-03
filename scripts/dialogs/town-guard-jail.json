@@ -1,0 +1,22 @@
+{
+    "answers": {
+        "fight": {
+            "hook": "resistArrest",
+            "text": "fight"
+        },
+        "surrender": {
+            "hook": "surrender",
+            "text": "surrender"
+        }
+    },
+    "entryPoint": "detected",
+    "states": {
+        "detected": {
+            "answers": [
+                "surrender",
+                "fight"
+            ],
+            "text": "detected"
+        }
+    }
+}

@@ -1,4 +1,5 @@
 import {recoverStolenGoods} from "../../behaviour/incidents/stolen.mjs";
+import {canArrest, isEvading} from "../../behaviour/jail.mjs";
 export const AlarmLevel = {
   ShootOnSight: 0,
   Arrest: 1
@@ -125,19 +126,23 @@ export class AlarmComponent {
   }
   
   onTargetFound() {
-    const shouldAttemptArrest = this.alarmLevel === AlarmLevel.Arrest && this.targetPath === "player";
+    const shouldAttemptArrest = this.alarmLevel === AlarmLevel.Arrest && this.targetPath === "player" && canArrest();
 
-    if (!shouldAttemptArrest || !level.initializeDialog(this.model, this.parent.arrestDialogState)) {
+    if (shouldAttemptArrest) {
+      recoverStolenGoods();
+      level.initializeDialog(this.model, this.parent.arrestDialogState);
+    } else {
       this.model.setAsEnemy(this.target);
       this.model.requireJoinCombat();
-    } else {
-      // Caught by the guards: what was stolen in this level goes back to its owners
-      recoverStolenGoods();
     }
     this.onAlarmSignalReached();
   }
 
   onCharacterDetected(character) {
+    if (isEvading(character)) {
+      level.initializeDialog(this.model, "town-guard-jail");
+      return true;
+    }
     if (character.path === this.targetPath && this.isActive) {
       this.onTargetFound();
       return true;
