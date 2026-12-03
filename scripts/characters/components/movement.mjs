@@ -9,7 +9,7 @@ export class MovementComponent {
   }
 
   onMovementStart() {
-    if (this.model.movementMode === "running" && this.model.sneaking)
+    if (this.model.currentMovementMode === "running" && this.model.sneaking)
       onSneakRunning(this.model);
   }
 

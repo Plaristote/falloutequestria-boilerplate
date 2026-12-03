@@ -172,6 +172,7 @@ export class CharacterBehaviour extends SceneActorComponent {
       "earth-pony", "unicorn", "pegasus", "ghoul-earth-pony", "ghoul-unicorn"
     ];
     if (ponies.indexOf(this.model.statistics.race) >= 0) {
+      this.model.setVariable("spriteOverride", "pony-skeleton");
       this.model.spriteName = "pony-skeleton";
       this.model.setAnimation("idle");
     } else {

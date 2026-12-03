@@ -187,7 +187,6 @@ export class CombatComponent extends SkillTargetComponent {
   runAwayFromCombatTarget() {
     console.log(this.logPrefix, "runAwayFromTarget", this.combatTarget, this.model.actionPoints);
     if (this.model.actionPoints > 0) {
-      this.model.movementMode = "running";
       this.model.moveAway(this.combatTarget);
     }
     if (!this.model.actionQueue.isEmpty())
