@@ -1,5 +1,7 @@
 import {CharacterBehaviour} from "../character.mjs";
 
+const homeVariable = "companionHome";
+
 export const StalkingDistances = {
   "close":  2,
   "medium": 6,
@@ -11,8 +13,46 @@ export class CompanionCharacter extends CharacterBehaviour {
     return game.playerParty;
   }
 
+  get canSplitUp() {
+    return true;
+  }
+
+  get isInParty() {
+    return this.party.containsCharacter(this.model);
+  }
+
+  rememberHome() {
+    if (this.canSplitUp && !this.model.hasVariable(homeVariable) && typeof level != "undefined") {
+      const position = this.model.position;
+
+      this.home = { level: level.name, x: position.x, y: position.y, z: this.model.floor };
+    }
+  }
+
+  set home(value) {
+    this.model.setVariable(homeVariable, JSON.stringify(value));
+  }
+
+  get home() {
+    return this.model.hasVariable(homeVariable) ? JSON.parse(this.model.getVariable(homeVariable)) : null;
+  }
+
   startCompanionship() {
     this.party.addCharacter(this.model);
+  }
+
+  leaveParty() {
+    this.party.removeCharacter(this.model);
+  }
+
+  goHome() {
+    const home = this.home;
+
+    this.leaveParty();
+    if (home.level == level.name)
+      level.setCharacterPosition(this.model, home.x, home.y, home.z);
+    else
+      game.uniqueCharacterStorage.sendTo(this.model, home.level, home.x, home.y, home.z);
   }
 
   endCompanionship() {
@@ -20,6 +60,7 @@ export class CompanionCharacter extends CharacterBehaviour {
   }
 
   onPartyJoined() {
+    this.rememberHome();
     this.model.attacksOnSight = false;
     this.playerStalking();
   }

@@ -19,6 +19,8 @@ export default class CompanionDialog extends DialogHelper {
   }
 
   getEntryPoint() {
+    if (this.canSplitUp && !this.isInParty)
+      return this.returnDialog();
     return this.entryDialog();
   }
 
@@ -29,6 +31,29 @@ export default class CompanionDialog extends DialogHelper {
   }
 
   get customMenuAnswers() {
+    return [];
+  }
+
+  get npcScript() {
+    return this.dialog.npc.script;
+  }
+
+  get isInParty() {
+    return game.playerParty.containsCharacter(this.dialog.npc);
+  }
+
+  get canSplitUp() {
+    return this.npcScript?.canSplitUp === true;
+  }
+
+  get partyAnswers() {
+    if (this.canSplitUp && this.isInParty) {
+      return [{
+        symbol:   "companion-split",
+        textHook: () => this.tr("companion.entry-split"),
+        hook:     this.splitDialog.bind(this)
+      }];
+    }
     return [];
   }
 
@@ -55,6 +80,7 @@ export default class CompanionDialog extends DialogHelper {
           textHook: () => this.tr("companion.entry-distance"),
           hook:     this.distanceDialog.bind(this)
         },
+        ...this.partyAnswers,
         {
           symbol:   "exit",
           textHook: () => this.tr("companion.entry-exit")
@@ -70,6 +96,74 @@ export default class CompanionDialog extends DialogHelper {
       hook:     this.entryDialog.bind(this)
     };
   }
+
+  // BEGIN Party
+  farewellDialog(text) {
+    return {
+      text: this.tr(text),
+      answers: [{
+        symbol:   "exit",
+        textHook: () => this.tr("companion.party-exit")
+      }]
+    };
+  }
+
+  // The player comes back to a companion who is not in the party
+  returnDialog() {
+    return {
+      text: this.tr("companion.return"),
+      answers: [
+        {
+          symbol:   "companion-join",
+          textHook: () => this.tr("companion.return-join"),
+          hook:     this.joinParty.bind(this)
+        },
+        {
+          symbol:   "exit",
+          textHook: () => this.tr("companion.return-nothing")
+        }
+      ]
+    };
+  }
+
+  splitDialog() {
+    return {
+      text: this.tr("companion.split"),
+      answers: [
+        {
+          symbol:   "companion-split-wait",
+          textHook: () => this.tr("companion.split-wait"),
+          hook:     this.waitHere.bind(this)
+        },
+        ...(this.npcScript.home ? [{
+          symbol:   "companion-split-home",
+          textHook: () => this.tr("companion.split-home"),
+          hook:     this.goHome.bind(this)
+        }] : []),
+        {
+          symbol:   "companion-split-cancel",
+          textHook: () => this.tr("companion.split-cancel"),
+          hook:     this.entryDialog.bind(this)
+        }
+      ]
+    };
+  }
+
+  waitHere() {
+    this.npcScript.leaveParty();
+    return this.farewellDialog("companion.split-wait-reply");
+  }
+
+  goHome() {
+    this.npcScript.goHome();
+    return this.farewellDialog("companion.split-home-reply");
+  }
+
+  joinParty() {
+    this.npcScript.startCompanionship();
+    return this.farewellDialog("companion.join-reply");
+  }
+  // END Party
 
   // BEGIN Distance
   distanceDialog() {
