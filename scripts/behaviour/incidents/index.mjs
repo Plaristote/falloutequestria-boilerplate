@@ -14,6 +14,7 @@ import {
   TheftAttemptMemorySeconds, theftAttemptsAllowed
 } from "./config.mjs";
 import {addHeat, respondToHeat, pardon, getHeat, getTier} from "./heat.mjs";
+import {expectStolenItem, forgetExpectedStolenItem, stolenHereIn} from "./stolen.mjs";
 import {isInPlayerParty, findCaringWitnesses, explainWitnesses, caresAbout} from "./witness.mjs";
 import {guardsCanBeCalled, getGuards} from "./guards.mjs";
 import {effectiveRadius, findHearers} from "./noise.mjs";
@@ -27,6 +28,7 @@ const witnessBubbles = makeBubbles("witness", 3);
 const callForGuardsBubbles = makeBubbles("guards", 3);
 const foundBodyBubbles = makeBubbles("found", 3);
 const thiefBubbles = makeBubbles("thief", 3);
+const fenceBubbles = makeBubbles("fence", 3);
 
 let nextId = 1;
 let pending = [];
@@ -242,6 +244,11 @@ export function onTheft(user, container, outcome = "success", victim = null) {
   // Taking from an enemy, an ally or the party is not stealing
   if (victim && (isInPlayerParty(victim) || victim.isAlly(game.player) || victim.isEnemy(game.player)))
     return ;
+  // What changes hands next is stolen: the engine is about to announce the item (see stolen.mjs)
+  if (outcome === "success")
+    expectStolenItem();
+  else
+    forgetExpectedStolenItem();
   const caught = outcome !== "success" && !!victim && victim.isAlive() && !victim.unconscious;
   // What the victim puts up with depends on the standing the player has *now*, before this act is charged
   const attempts = caught ? countTheftAttempt(victim) : null;
@@ -260,6 +267,22 @@ export function onTheft(user, container, outcome = "success", victim = null) {
   }
   reportNoise(user, user.position, outcome === "criticalFailure" ? NoiseRanges.lockpick.criticalFailure : NoiseRanges.theft,
               { ignoreSkill: outcome === "criticalFailure" });
+}
+
+// The player offers stolen goods to `npc` in a barter (`inventory` is what the player puts on the table), see
+// BarterController. If any of it was stolen in this level, the npc will have none of it: the trade is off and so is
+// the conversation (returns true), and the player is reported for it like for any other crime, guards included
+// when there are any to call. Goods stolen elsewhere are nobody's business here.
+export function onStolenGoodsOffered(npc, inventory) {
+  if (stolenHereIn(inventory).length === 0)
+    return false;
+  const faction = npc.getFactionName?.() || "";
+  const incident = raiseAct("fence", game.player, npc, undefined, { victims: [npc], faction });
+
+  npc.script?.displayRandomTextBubble?.(fenceBubbles);
+  if (incident && !incident.committed)
+    commit(incident, "refused", []);
+  return true;
 }
 
 // Counts a failed attempt on `victim`: how many they have caught lately and how many they are willing to put up with
@@ -486,7 +509,7 @@ function commit(incident, reason, witnesses) {
   // The victim of an assault is not a bystander: it is already fighting back, it has nothing to "witness"
   if (reason === "discovered")
     witnesses.forEach(finder => finder.script?.displayRandomTextBubble?.(foundBodyBubbles));
-  else if (reason !== "victim" && reason !== "missed" && reason !== "caught")
+  else if (reason !== "victim" && reason !== "missed" && reason !== "caught" && reason !== "refused")
     reactWitnesses(witnesses, incident, heat.tier);
   announce(incident, reason, witnesses, faction, reputation, heat, effects);
 }

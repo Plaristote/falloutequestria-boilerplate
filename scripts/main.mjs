@@ -8,7 +8,8 @@ import makeEndGameSlides from "./slides/endGame.mjs";
 import {applyDiplomacyGroups} from "./behaviour/diplomacyGroups.mjs";
 import {getHeat, getTier, addHeat as incidentsAddHeat} from "./behaviour/incidents/heat.mjs";
 import {preview} from "./behaviour/incidents/preview.mjs";
-import {debugSnapshot} from "./behaviour/incidents/index.mjs";
+import {debugSnapshot, onStolenGoodsOffered as incidentGoodsOffered} from "./behaviour/incidents/index.mjs";
+import {onItemLooted as incidentItemLoot} from "./behaviour/incidents/stolen.mjs";
 
 function contains(array, faction1, faction2) {
   return array.indexOf(faction1) >= 0 && array.indexOf(faction2) >= 0;
@@ -55,6 +56,25 @@ export default class extends RandomEncounterComponent {
     console.log("diplomacyUpdate", factions, ", hostility=", hostility);
     applyDiplomacyGroups(factions, hostility);
   }
+
+  // BEGIN Stolen Item Marking and Trading
+  onItemLooted(container, user, item) {
+    try {
+      incidentItemLoot(container, user, item);
+    } catch (err) {
+      console.log("onItemLooted:", err);
+    }
+  }
+
+  onStolenGoodsOffered(npc, inventory) {
+    try {
+      return incidentGoodsOffered(npc, inventory);
+    } catch (err) {
+      console.log("onStolenGoodsOffered:", err);
+      return false;
+    }
+  }
+  // END Stolen Item Marking and Trading
 
   // BEGIN Heat/Incidents
   getHeatTier(faction) {

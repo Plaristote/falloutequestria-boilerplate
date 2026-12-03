@@ -6,7 +6,8 @@
       "explosion": "an explosion",
       "lockpick": "a break-in",
       "theft": "a theft",
-      "forbidden": "a forbidden act"
+      "forbidden": "a forbidden act",
+      "fence": "an attempt to sell stolen goods"
     },
     "log": {
       "witnessed": "{{witnesses}} saw you commit {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
@@ -22,13 +23,16 @@
       "missed": "{{victim}} has been missing for hours. People suspect you of {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
       "missed-no-faction": "{{victim}} has been missing for hours. People suspect you of {{crime}}.",
       "caught": "{{victim}} caught you stealing: {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
-      "caught-no-faction": "{{victim}} caught you stealing: {{crime}}."
+      "caught-no-faction": "{{victim}} caught you stealing: {{crime}}.",
+      "refused": "{{victim}} will not touch stolen goods and knows it was you: {{crime}}. {{faction}}: reputation {{reputation}}, heat {{heat}}.",
+      "refused-no-faction": "{{victim}} will not touch stolen goods and knows it was you: {{crime}}."
     },
     "effects": {
       "guards-searching": "The guards are looking for you.",
       "guards-hunting": "The guards will shoot you on sight.",
       "war": "{{faction}} is now hostile to you.",
-      "pardoned": "You have served your sentence. {{faction}} forgets about it."
+      "pardoned": "You have served your sentence. {{faction}} forgets about it.",
+      "stolen-recovered": "The stolen goods have been returned to their owners."
     },
     "bubbles": {
       "witness-1": "I saw that!",
@@ -48,7 +52,10 @@
       "found-3": "Somebody help, there's a body here!",
       "thief-1": "Hey! Hands off!",
       "thief-2": "What do you think you're doing?!",
-      "thief-3": "Try that again and you'll regret it."
+      "thief-3": "Try that again and you'll regret it.",
+      "fence-1": "I don't deal with thieves!",
+      "fence-2": "Those are stolen! Get out of my sight!",
+      "fence-3": "I won't be your fence. Guards!"
     },
     "preview": {
       "crime": "Crime: {{crime}}",

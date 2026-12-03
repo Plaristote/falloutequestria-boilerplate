@@ -21,6 +21,7 @@ export const IncidentTypes = {
   murder:    { severity: 100, threshold: 0,  reputation: -75, forgivable: false },
   lockpick:  { severity: 15,  threshold: 15, reputation: -4 },
   theft:     { severity: 15,  threshold: 15, reputation: -20 },
+  fence:     { severity: 25,  threshold: 15, reputation: -5 },
   forbidden: { severity: 25,  threshold: 0,  reputation: -25, forgivable: false }, // objects with interactionIsCrime = true
   explosion: { severity: 30,  threshold: 0,  reputation: -10, victimSeverity: 10, victimReputation: -30, propertySeverity: 10, propertyReputation: -10 }
 };
@@ -136,3 +137,7 @@ export function reputationTier(value) {
 export function theftAttemptsAllowed(reputation) {
   return Math.max(1, TheftAttemptsBase + reputationTier(reputation));
 }
+
+// --- Stolen goods (see stolen.mjs) ---
+// How long (game seconds) what the player took stays marked as stolen. After that, nobody can tell.
+export const StolenMarkSeconds = 3 * SecondsPerDay;

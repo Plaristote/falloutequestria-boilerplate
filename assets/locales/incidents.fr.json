@@ -6,7 +6,8 @@
       "explosion": "une explosion",
       "lockpick": "une effraction",
       "theft": "un vol",
-      "forbidden": "un acte interdit"
+      "forbidden": "un acte interdit",
+      "fence": "une tentative de vente de biens volés"
     },
     "log": {
       "witnessed": "{{witnesses}} vous a vu commettre {{crime}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
@@ -21,14 +22,17 @@
       "discovered-no-faction": "{{witnesses}} a trouvé le corps de {{victim}}. Tout le monde vous soupçonne de {{crime}}.",
       "missed": "{{victim}} a disparu depuis des heures. On vous soupçonne de {{crime}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
       "missed-no-faction": "{{victim}} a disparu depuis des heures. On vous soupçonne de {{crime}}.",
-      "caught": "{{victim}} vous a pris la main dans le sac : {{crime}}. {{faction}} : réputation {{reputation}}, chaleur {{heat}}.",
-      "caught-no-faction": "{{victim}} vous a pris la main dans le sac : {{crime}}."
+      "caught": "{{victim}} vous a pris la main dans le sac : {{crime}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
+      "caught-no-faction": "{{victim}} vous a pris la main dans le sac : {{crime}}.",
+      "refused": "{{victim}} ne touchera pas à des biens volés et sait que c'était vous : {{crime}}. {{faction}} : réputation {{reputation}}, recherche {{heat}}.",
+      "refused-no-faction": "{{victim}} ne touchera pas à des biens volés et sait que c'était vous : {{crime}}."
     },
     "effects": {
       "guards-searching": "Les gardes vous cherchent.",
       "guards-hunting": "Les gardes tireront à vue.",
       "war": "{{faction}} vous est maintenant hostile.",
-      "pardoned": "Vous avez purgé votre peine. {{faction}} passe l'éponge."
+      "pardoned": "Vous avez purgé votre peine. {{faction}} passe l'éponge.",
+      "stolen-recovered": "Les biens volés ont été rendus à leurs propriétaires."
     },
     "bubbles": {
       "witness-1": "J'ai tout vu !",
@@ -48,7 +52,10 @@
       "found-3": "À l'aide, il y a un cadavre ici !",
       "thief-1": "Hé ! Bas les sabots !",
       "thief-2": "Qu'est-ce que tu fabriques ?!",
-      "thief-3": "Recommence, et tu vas le regretter."
+      "thief-3": "Recommence, et tu vas le regretter.",
+      "fence-1": "Je ne traite pas avec les voleurs !",
+      "fence-2": "C'est de la marchandise volée ! Dehors !",
+      "fence-3": "Je ne serai pas votre receleur. Gardes !"
     },
     "preview": {
       "crime": "Crime : {{crime}}",

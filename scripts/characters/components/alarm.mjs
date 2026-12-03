@@ -1,3 +1,4 @@
+import {recoverStolenGoods} from "../../behaviour/incidents/stolen.mjs";
 export const AlarmLevel = {
   ShootOnSight: 0,
   Arrest: 1
@@ -129,6 +130,9 @@ export class AlarmComponent {
     if (!shouldAttemptArrest || !level.initializeDialog(this.model, this.parent.arrestDialogState)) {
       this.model.setAsEnemy(this.target);
       this.model.requireJoinCombat();
+    } else {
+      // Caught by the guards: what was stolen in this level goes back to its owners
+      recoverStolenGoods();
     }
     this.onAlarmSignalReached();
   }

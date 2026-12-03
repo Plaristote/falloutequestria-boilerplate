@@ -1,4 +1,5 @@
 import {serveSentence} from "./incidents/index.mjs";
+import {recoverStolenGoods} from "./incidents/stolen.mjs";
 
 class Jail {
   constructor(model) {
@@ -32,6 +33,7 @@ class Jail {
   }
 
   sentencePlayer(duration) {
+    recoverStolenGoods();
     level.player.setVariable(this.wantedVarname, 1);
     this.model.tasks.removeTask("playerSentenceEnded");
     this.model.tasks.addTask("playerSentenceEnded", duration, 1);
@@ -75,6 +77,7 @@ export class JailComponent {
     if (character === level.player && this.jail) {
       if (this.jail.isPlayerWanted()) {
         level.initializeDialog(this.model, "town-guard");
+        recoverStolenGoods();
         return true;
       }
     }
