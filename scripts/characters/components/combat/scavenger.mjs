@@ -41,15 +41,18 @@ export default class Scavenger {
   }
 
   findBestFind(finds = this.model.findLootInRange(this.radius, this.withContainers)) {
-    const candidates = finds.filter(entry => this.isWithinTurn(entry) && entry.object && !this.mayLootAt(entry.object.position));
-    const items = entry.item ? [entry.item] : (entry.inventory ? entry.inventory.items : []);
+    const candidates = finds.filter(entry => this.isWithinTurn(entry) && (!entry.object || this.mayLootAt(entry.object.position)));
     let best = null;
 
-    for (const item of items) {
-      const rating = this.isClaimedByOther(item) ? 0 : this.equipment.rateLoot(item);
+    for (const entry of candidates) {
+      const items = entry.item ? [entry.item] : (entry.inventory ? entry.inventory.items : []);
 
-      if (rating > (best ? best.rating : 0))
-        best = {entry, item, rating};
+      for (const item of items) {
+        const rating = this.isClaimedByOther(item) ? 0 : this.equipment.rateLoot(item);
+
+        if (rating > (best ? best.rating : 0))
+          best = {entry, item, rating};
+      }
     }
     return best;
   }
