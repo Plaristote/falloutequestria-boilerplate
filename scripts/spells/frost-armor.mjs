@@ -25,10 +25,14 @@ export function triggerUse(character, target = character) {
 
   if (!buff) {
     target.addBuff(buffName);
-    game.appendToConsole(i18n.t(message, {
-      character: character.displayName,
-      target: target.displayName,
-      spell: i18n.t(`cmap.buffs.${buffName}`)
-    }));
+    game.log({
+      category: "spell",
+      actor:    character,
+      text:     i18n.t(message, {
+        character: character.displayName,
+        target: target.displayName,
+        spell: i18n.t(`cmap.buffs.${buffName}`)
+      })
+    });
   }
 }

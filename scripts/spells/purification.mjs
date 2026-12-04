@@ -34,12 +34,16 @@ export function use(character) {
 export function triggerUse(character) {
   const buff = purifiedBuff(character);
 
-  game.appendToConsole(i18n.t("messages.spellcast-success", {
-    character: character.displayName,
-    spell: i18n.t("spells.purification")
-  }) + ' ' + i18n.t("messages.buff-wear-off", {
-    character: character.displayName,
-    buff: i18n.t(`cmap.buffs.${buff.name}`)
-  }));
+  game.log({
+    category: "spell",
+    actor:    character,
+    text:     i18n.t("messages.spellcast-success", {
+      character: character.displayName,
+      spell: i18n.t("spells.purification")
+    }) + ' ' + i18n.t("messages.buff-wear-off", {
+      character: character.displayName,
+      buff: i18n.t(`cmap.buffs.${buff.name}`)
+    })
+  });
   buff.remove();
 }
