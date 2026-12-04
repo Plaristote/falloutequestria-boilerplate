@@ -1,4 +1,5 @@
 import {WeaponBehaviour} from "./weapon.mjs";
+import {getLandingPosition} from "./throwable.mjs";
 import {explode} from "../behaviour/explosion.mjs";
 import {getValueFromRange, randomCheck} from "../behaviour/random.mjs";
 
@@ -60,6 +61,7 @@ export class Grenade extends WeaponBehaviour {
       },
       success: () => {}
     });
+    [x, y] = getLandingPosition(this.user, x, y);
     return {
       steps:    this.getAnimationSteps(x, y),
       callback: this.useAt.bind(this, x, y)

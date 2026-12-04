@@ -18,6 +18,12 @@ export function makeThrowCurve(from, target) {
   };
 }
 
+export function getLandingPosition(user, x, y) {
+  const landing = level.getThrowLanding(user.position.x, user.position.y, x, y, user.floor);
+
+  return [landing.x, landing.y];
+}
+
 export class ThrowableBehaviour extends ItemBehaviour {
   constructor(model) {
     super(model);
@@ -93,6 +99,7 @@ export class ThrowableBehaviour extends ItemBehaviour {
       x = dispersedPos[0];
       y = dispersedPos[1];
     }
+    [x, y] = getLandingPosition(this.user, x, y);
     return {
       steps:    this.getThrowAnimationSteps(x, y),
       callback: this.useAt.bind(this, x, y)

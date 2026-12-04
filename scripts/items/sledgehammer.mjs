@@ -1,6 +1,6 @@
 import {WeaponBehaviour} from "./weapon.mjs";
 import {randomCheck, getValueFromRange} from "../behaviour/random.mjs";
-import {BlastWave} from "../behaviour/explosion.mjs";
+import {BlastWave} from "../behaviour/blastwave.mjs";
 import {attemptPushAway} from "./push.mjs";
 import {dealDamage} from "../behaviour/damage.mjs";
 

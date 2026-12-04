@@ -1,6 +1,7 @@
 import {randomCheck} from "./random.mjs";
 import {dealDamage, reportFall} from "./damage.mjs";
 import * as incidents from "./incidents/index.mjs";
+import {BlastWave} from "./blastwave.mjs";
 
 function makeExplosionAnimationAt(x, y) {
   const ground = level.tilemap.getLayer("ground");
@@ -17,36 +18,6 @@ function makeExplosionAnimationAt(x, y) {
   }
   return {};
 }
-
-export class BlastWave {
-  constructor(position) {
-    this.position = position;
-    this.radius = 0;
-  }
-
-  withRadius(radius) { this.radius = radius; return this; }
-
-  trigger() {
-    const fromPos  = [this.position.x - this.radius, this.position.y - this.radius];
-    const toPos    = [this.position.x + this.radius, this.position.y + this.radius];
-
-    for (var x = fromPos[0] ; x <= toPos[0] ; ++x) {
-      for (var y = fromPos[1] ; y <= toPos[1] ; ++y) {
-        const objects = level.getDynamicObjectsAt(x, y, this.position.z);
-
-        if (this.position.z === level.currentFloor)
-          this.triggeredOnPosition(x, y);
-        objects.forEach(this.triggeredOnObject.bind(this));
-      }
-    }
-  }
-
-  triggeredOnPosition(x, y) {
-  }
-
-  triggeredOnObject(object) {
-  }
-};
 
 export class Explosion extends BlastWave {
   constructor(position) {
@@ -115,7 +86,7 @@ export class Explosion extends BlastWave {
 
     console.log("- resistance check failed");
     reportFall(character);
-    character.fallAwayFrom(this.position.x, this.position.y, slideDistance);
+    character.fallAwayFrom(this.origin.x, this.origin.y, slideDistance);
   }
 
   onCriticallyFailedResistCheck(character, damage) {
