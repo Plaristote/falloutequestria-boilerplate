@@ -1,5 +1,26 @@
 import {SceneManager} from "../../behaviour/sceneManager.mjs";
 
+const turns = [
+  { line: "#1-scroll",      parts: 3, speaker: "thornhoof-scroll", towards: { x: 38, y: 5 } },
+  { line: "#2-silvertide",  parts: 3, speaker: "silvertide",       target: "thornhoof-scroll" },
+  { line: "#3-hoarfrost",   parts: 3, speaker: "hoarfrost",        target: "silvertide", color: "lightgreen" },
+  { line: "#4-beryl",       parts: 2, speaker: "thornhoof-beryl",  target: "hoarfrost", color: "beige" },
+  { line: "#5-leaf",        parts: 2, speaker: "thornhoof-leaf",   target: "thornhoof-beryl", color: "beige" },
+  { line: "#6-varka",       parts: 4, speaker: "thornhoof-varka",  towards: { x: 36, y: 6 }, color: "lightgreen" },
+  { line: "#7-scroll",      parts: 2, speaker: "thornhoof-scroll", target: "thornhoof-varka" },
+  { line: "#8-varka",       parts: 2, speaker: "thornhoof-varka",  target: "thornhoof-scroll", color: "lightgreen" },
+  { line: "#9-hoarfrost",   parts: 3, speaker: "hoarfrost",        target: "thornhoof-scroll", color: "beige" },
+  { line: "#10-beryl",      parts: 2, speaker: "thornhoof-beryl",  target: "hoarfrost", color: "yellow" },
+  { line: "#11-leaf",       parts: 2, speaker: "thornhoof-leaf",   target: "thornhoof-beryl", color: "yellow" },
+  { line: "#12-silvertide", parts: 2, speaker: "silvertide",       target: "thornhoof-leaf", color: "red" },
+  { line: "#13-scroll",     parts: 2, speaker: "thornhoof-scroll", towards: { x: 38, y: 5 } },
+];
+
+// Seconds a bubble stays up, depending on its length
+function readingTime(text) {
+  return Math.max(3, Math.ceil(text.length / 14));
+}
+
 export default class CouncilMeeting extends SceneManager {
   constructor(parent) {
     super(parent, "council-meeting");
@@ -18,8 +39,11 @@ export default class CouncilMeeting extends SceneManager {
 
   get states() {
     const array = [];
-    for (let i = 1 ; i <= 13 ; ++i)
-      array.push(this[`state${i}`].bind(this));
+
+    turns.forEach(turn => {
+      for (let part = 1 ; part <= turn.parts ; ++part)
+        array.push(this.speak.bind(this, turn, part));
+    });
     array.push(this.waitForPlayerInteraction.bind(this));
     return array;
   };
@@ -31,135 +55,33 @@ export default class CouncilMeeting extends SceneManager {
     super.initialize();
   }
 
+  // Beryl stands in when Silvertide isn't there to be addressed
+  findAddressee(name) {
+    return level.findObject(name) || (name === "silvertide" ? level.findObject("thornhoof-beryl") : null);
+  }
+
   dialogLineStep(options) {
-    this.actors.forEach(actor => actor.lookAt(options.speaker));
+    this.actors.forEach(actor => actor?.lookAt(options.speaker));
     return super.dialogLineStep(options);
   }
 
-  state1() {
-    return this.dialogLineStep({
-      speaker: level.findObject("thornhoof-scroll"),
-      line: this.line("#1-scroll"),
-      duration: 5,
-      towards: { x: 38, y: 5 }
-    });
-  }
+  speak(turn, part) {
+    // Silvertide's first reply falls back on Beryl, and her closing outburst is skipped without her
+    const speaker = turn.line === "#2-silvertide"
+      ? this.findAddressee(turn.speaker)
+      : level.findObject(turn.speaker);
+    const target = turn.target ? this.findAddressee(turn.target) : null;
+    const line = this.line(`${turn.line}/${part}`, { target: target?.statistics.name });
+    const duration = readingTime(line);
 
-  state2() {
     return this.dialogLineStep({
-      speaker: level.findObject("silvertide") || level.findObject("thornhoof-beryl"),
-      line: this.line("#2-silvertide"),
-      duration: 7,
-      target: level.findObject("thornhoof-scroll")
-    });
-  }
-
-  state3() {
-    const target = level.findObject("silvertide") || level.findObject("thornhoof-beryl");
-    return this.dialogLineStep({
-      speaker: level.findObject("hoarfrost"),
-      line: this.line("#3-hoarfrost", { target: target.statistics.name }),
-      duration: 7,
+      speaker: speaker,
+      line: line,
+      duration: duration,
+      bubbleDuration: duration - 0.25,
       target: target,
-      color: "lightgreen"
-    });
-  }
-
-  state4() {
-    return this.dialogLineStep({
-      speaker: level.findObject("thornhoof-beryl"),
-      line: this.line("#4-beryl"),
-      duration: 10,
-      target: level.findObject("hoarfrost"),
-      color: "beige"
-    });
-  }
-
-  state5() {
-    return this.dialogLineStep({
-      speaker: level.findObject("thornhoof-leaf"),
-      line: this.line("#5-leaf"),
-      duration: 12,
-      target: level.findObject("thornhoof-beryl"),
-      color: "beige"
-    });
-  }
-
-  state6() {
-    return this.dialogLineStep({
-      speaker: level.findObject("thornhoof-varka"),
-      line: this.line("#6-varka"),
-      duration: 12,
-      towards: { x: 36, y: 6},
-      color: "lightgreen"
-    });
-  }
-
-  state7() {
-    return this.dialogLineStep({
-      speaker: level.findObject("thornhoof-scroll"),
-      line: this.line("#7-scroll"),
-      duration: 8,
-      target: level.findObject("thornhoof-varka")
-    });
-  }
-
-  state8() {
-    return this.dialogLineStep({
-      speaker: level.findObject("thornhoof-varka"),
-      line: this.line("#8-varka"),
-      duration: 9,
-      target: level.findObject("thornhoof-scroll"),
-      color: "lightgreen"
-    });
-  }
-
-  state9() {
-    return this.dialogLineStep({
-      speaker: level.findObject("hoarfrost"),
-      line: this.line("#9-hoarfrost"),
-      duration: 8,
-      target: level.findObject("thornhoof-scroll"),
-      color: "beige"
-    });
-  }
-
-  state10() {
-    return this.dialogLineStep({
-      speaker: level.findObject("thornhoof-beryl"),
-      line: this.line("#10-beryl"),
-      duration: 8,
-      target: level.findObject("hoarfrost"),
-      color: "yellow"
-    });
-  }
-
-  state11() {
-    return this.dialogLineStep({
-      speaker: level.findObject("thornhoof-leaf"),
-      line: this.line("#11-leaf"),
-      duration: 7,
-      target: level.findObject("thornhoof-beryl"),
-      color: "yellow"
-    });
-  }
-
-  state12() {
-    return this.dialogLineStep({
-      speaker: level.findObject("silvertide"),
-      line: this.line("#12-silvertide"),
-      duration: 5,
-      target: level.findObject("thornhoof-leaf"),
-      color: "red"
-    });
-  }
-
-  state13() {
-    return this.dialogLineStep({
-      speaker: level.findObject("thornhoof-scroll"),
-      line: this.line("#13-scroll"),
-      duration: 5,
-      towards: { x: 38, y: 5 }
+      towards: turn.towards,
+      color: turn.color
     });
   }
 
