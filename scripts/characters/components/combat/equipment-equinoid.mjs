@@ -6,6 +6,27 @@ export function evaluateWeapon(user, weapon) {
   return average * user.statistics[weapon.script.skill] / 100;
 }
 
+function scriptAsUsedBy(user, item) {
+  const properties = {user: {value: user}};
+
+  if (item.useMode === "reload" || item.useMode === "unload")
+    properties.model = { value: { useMode: "shoot" } };
+  return Object.create(item.script, properties);
+}
+
+export function evaluateDamagePerTurn(user, weapon) {
+  if (typeof weapon.script?.getDamageRange == "function") {
+    const script = scriptAsUsedBy(user, weapon);
+    const damage = script.getDamageRange();
+    const cost = typeof script.getActionPointCost == "function" ? script.getActionPointCost() : 4;
+    const actionPoints = user.statistics.actionPoints || 8;
+    const attacks = Math.floor(actionPoints / cost) || actionPoints / cost;
+
+    return (damage[0] + damage[1]) / 2 * attacks * (user.statistics[script.skill] || 0) / 100;
+  }
+  return 0;
+}
+
 function evaluateSidearm(user, weapon) {
   return typeof weapon.script?.getActionPointCost == "function" && weapon.script.getActionPointCost() < 5
     ? evaluateWeapon(user, weapon)
@@ -20,10 +41,11 @@ function weaponNeedsReload(weapon) {
   return weapon && weapon.ammo == 0 && weapon.maxAmmo > 0;
 }
 
-// Below this skill value, a weapon does not "suit" its user
-const MIN_PROFICIENCY = 30;
-// When replacing a weapon that does not suit its user, the new one must rate this much better
-const MIN_IMPROVEMENT = 1.25;
+const WEAPON_SKILLS                 = ["smallGuns", "bigGuns", "energyGuns", "unarmed", "meleeWeapons"];
+const INTELLIGENCE_SKILL_JUDGEMENT  = 4;
+const INTELLIGENCE_DAMAGE_JUDGEMENT = 6;
+const MIN_SKILL_RATIO               = 0.75;
+const MIN_IMPROVEMENT               = 1.25;
 
 function isRatableWeapon(item) {
   return item.category === "weapon" && typeof item.script?.getDamageRange == "function";
@@ -32,27 +54,22 @@ function isRatableWeapon(item) {
 export default class {
   constructor(model) {
     this.model = model;
-    this.evaluateWeapon = evaluateWeapon;
+    this.evaluateWeapon = (user, weapon) => this.judgement === "damage"
+      ? evaluateDamagePerTurn(user, weapon)
+      : evaluateWeapon(user, weapon);
     this.evaluateSidearm = evaluateSidearm;
   }
 
-  // --- Scavenging (see scavenger.mjs): what this kind of character looks for, and when ---
-
   get scavenges() { return true; }
 
-  // Can this character equip the weapon? The item's own rule (a rifle needs a saddle, or a unicorn)
-  // looks at the item's owner, which is nobody (or a corpse) for what we find on the ground: we
-  // run it as if this character were the owner.
   canEquip(item) {
     const script = item.script;
 
     if (typeof script.canEquipInSlotType != "function")
       return true;
-    return script.canEquipInSlotType.call(Object.create(script, {user: {value: this.model}}), "any");
+    return script.canEquipInSlotType.call(scriptAsUsedBy(this.model, item), "any");
   }
 
-  // Can it be fired by this character? Melee weapons need no ammunition, others need loaded
-  // ammunition or a spare of the right type in the character's inventory.
   hasAmmo(item) {
     const ammoType = item.script.ammoType;
 
@@ -67,7 +84,6 @@ export default class {
     return this.model.statistics[item.script.skill] || 0;
   }
 
-  // The weapons currently carried (equipped or not) that the character can actually use
   get usableWeapons() {
     const inventory = this.model.inventory;
     const equipped = ["use-1", "use-2"].map(slot => inventory.getEquippedItem(slot)).filter(item => item);
@@ -75,50 +91,77 @@ export default class {
     return [...equipped, ...inventory.items].filter(item => this.isUsable(item));
   }
 
-  // Rating of the best usable weapon carried, and whether it suits the character (0 / false if none)
-  get carriedWeaponStatus() {
-    let best = null;
+  get judgement() {
+    const intelligence = this.model.statistics.intelligence;
 
-    for (const item of this.usableWeapons) {
-      const rating = evaluateWeapon(this.model, item);
-
-      if (!best || rating > best.rating)
-        best = {item, rating};
-    }
-    if (!best)
-      return {rating: 0, suitable: false};
-    return {rating: best.rating, suitable: this.proficiencyWith(best.item) >= MIN_PROFICIENCY};
+    if (intelligence >= INTELLIGENCE_DAMAGE_JUDGEMENT)
+      return "damage";
+    return intelligence >= INTELLIGENCE_SKILL_JUDGEMENT ? "skill" : "any";
   }
 
-  // Called once per scavenging attempt: does the character lack suitable equipment?
-  // (no weapon it can equip and feed with ammo, or only one it has no proficiency with)
+  get bestWeaponSkill() {
+    return Math.max(...WEAPON_SKILLS.map(skill => this.model.statistics[skill] || 0));
+  }
+
+  suitsBestSkill(item) {
+    return this.proficiencyWith(item) >= this.bestWeaponSkill * MIN_SKILL_RATIO;
+  }
+
+  judge(item) {
+    if (this.judgement != "damage") {
+      const damage = item.script.getDamageRange.call(scriptAsUsedBy(this.model, item));
+      return this.proficiencyWith(item) + (damage[0] + damage[1]) / 20000;
+    }
+    return evaluateDamagePerTurn(this.model, item);
+  }
+
+  get carriedWeaponStatus() {
+    const weapons = this.usableWeapons;
+    const rating = Math.max(0, ...weapons.map(item => this.judge(item)));
+
+    switch (this.judgement) {
+    case "damage":
+      return {rating, suitable: false}; // always looking for better
+    case "skill":
+      return {rating, suitable: weapons.some(item => this.suitsBestSkill(item))};
+    }
+    return {rating, suitable: weapons.length > 0};
+  }
+
   needsLoot(stuck = false) {
+    // If stuck, should always look for something better to loot
     this._stuck = stuck;
-    // A character that is stuck does not count what it carries: it wants something else
     this._carried = stuck ? {rating: 0, suitable: false} : this.carriedWeaponStatus;
     return !this._carried.suitable;
   }
 
-  // How much the character wants this item (0: not interested). Only meaningful after needsLoot().
   rateLoot(item) {
     if (!this.isUsable(item) || item.script.questItem)
       return 0;
     if (this._stuck && !item.script.isRangedWeapon())
       return 0;
-    const rating = evaluateWeapon(this.model, item);
+    if (!this._stuck && this.judgement === "skill" && !this.suitsBestSkill(item))
+      return 0;
+    const rating = this.judge(item);
     const carried = this._carried ? this._carried.rating : 0;
 
-    return carried > 0 ? (rating > carried * MIN_IMPROVEMENT ? rating : 0) : rating;
+    return rating > carried * MIN_IMPROVEMENT ? rating : 0;
+  }
+
+  wantsBack(item) {
+    if (this.isUsable(item)) {
+      const carried = this.usableWeapons.filter(weapon => !weapon.isVirtual);
+      return carried.every(weapon => this.judge(item) > this.judge(weapon));
+    }
+    return false;
   }
 
   getBestUnequippedWeapon(evaluator) {
-    if (!evaluator) evaluator = this.evaluateWeapon;
-    const candidates = this.model.inventory.find(item => {
-      return item.category === "weapon" && weaponHasEnoughAmmo(item);
-    });
-    return candidates.sort((itemA, itemB) => {
-      return evaluator(this.model, itemB) - evaluator(this.model, itemA);
-    })[0];
+    const candidates = this.model.inventory.find(item => item.category === "weapon" && weaponHasEnoughAmmo(item));
+
+    if (!evaluator)
+      evaluator = this.evaluateWeapon;
+    return candidates.sort((itemA, itemB) => evaluator(this.model, itemB) - evaluator(this.model, itemA))[0];
   }
 
   getBestUnequippedSidearm() {
@@ -142,8 +185,8 @@ export default class {
   pickBestUseSlotToUseAgainst(target) {
     const weapon1 = this.model.inventory.getEquippedItem("use-1");
     const weapon2 = this.model.inventory.getEquippedItem("use-2");
-    const weapon1Rate = weapon1 ? evaluateWeapon(this.model, weapon1) : 0;
-    const weapon2Rate = weapon2 ? evaluateWeapon(this.model, weapon2) : 0;
+    const weapon1Rate = weapon1 ? this.evaluateWeapon(this.model, weapon1) : 0;
+    const weapon2Rate = weapon2 ? this.evaluateWeapon(this.model, weapon2) : 0;
     const canInstantUse1 = weapon1 && this.canInstantUseWeaponOn(weapon1, target);
     const canInstantUse2 = weapon2 && this.canInstantUseWeaponOn(weapon2, target);
 

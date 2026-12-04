@@ -1,6 +1,8 @@
-const DEFAULT_RADIUS  = 8;
+const DEFAULT_RADIUS        = 8;
 const MAX_RECOVERY_ATTEMPTS = 3;
-const RECOVERY_RETRY_DELAY = 5000;
+const RECOVERY_RETRY_DELAY  = 5000;
+const OWN_WEAPON_DISTANCE   = 2;
+const USE_SLOTS             = ["use-1", "use-2", "use"];
 
 const claims = new Map();
 
@@ -30,24 +32,48 @@ export default class Scavenger {
     return false;
   }
 
-  // Best { entry, item, rating } among what the engine found, or null
-  findBestFind() {
-    const ap = this.model.actionPoints;
+  mayLootAt(position) {
+    return !this.script.allowsLootAt || this.script.allowsLootAt(position);
+  }
+
+  isWithinTurn(entry) {
+    return entry.pathCost + 1 <= this.model.actionPoints;
+  }
+
+  findBestFind(finds = this.model.findLootInRange(this.radius, this.withContainers)) {
+    const candidates = finds.filter(entry => this.isWithinTurn(entry) && entry.object && !this.mayLootAt(entry.object.position));
+    const items = entry.item ? [entry.item] : (entry.inventory ? entry.inventory.items : []);
     let best = null;
 
-    for (const entry of this.model.findLootInRange(this.radius, this.withContainers)) {
-      if (entry.pathCost + 1 > ap)
-        continue ; // too far to get there and back to fighting this turn
-      const items = entry.item ? [entry.item] : (entry.inventory ? entry.inventory.items : []);
+    for (const item of items) {
+      const rating = this.isClaimedByOther(item) ? 0 : this.equipment.rateLoot(item);
 
-      for (const item of items) {
-        const rating = this.isClaimedByOther(item) ? 0 : this.equipment.rateLoot(item);
-
-        if (rating > (best ? best.rating : 0))
-          best = {entry, item, rating};
-      }
+      if (rating > (best ? best.rating : 0))
+        best = {entry, item, rating};
     }
     return best;
+  }
+
+  findOwnWeapon(finds, stuck = false) {
+    for (const drop of this.pendingDrops()) {
+      const entry = finds.find(candidate => candidate.item
+        && candidate.item.itemType === drop.type
+        && this.isWithinTurn(candidate)
+        && !this.isClaimedByOther(candidate.item)
+        && this.isWhereDropped(candidate, drop));
+
+      if (entry && this.equipment.wantsBack(entry.item) && (!stuck || entry.item.script.isRangedWeapon()))
+        return {entry, item: entry.item};
+    }
+    return null;
+  }
+
+  isWhereDropped(entry, drop) {
+    const position = entry.object && entry.object.position;
+
+    if (drop.level && drop.level !== level.name)
+      return false;
+    return !!position && Math.hypot(position.x - drop.x, position.y - drop.y) <= OWN_WEAPON_DISTANCE;
   }
 
   // Returns true if it scheduled a trip to pick something up (the turn then goes on when the
@@ -61,9 +87,12 @@ export default class Scavenger {
     if (!this.enabled || this[key] === run || this.model.actionPoints < 2)
       return false;
     this[key] = run; // at most one attempt per turn, including when the turn is resumed
-    if (!this.equipment.needsLoot(stuck))
+    const interested = this.equipment.needsLoot(stuck);
+
+    if (!interested && this.pendingDrops().length === 0)
       return false;
-    const find = this.findBestFind();
+    const finds = this.model.findLootInRange(this.radius, this.withContainers);
+    const find = this.findOwnWeapon(finds, stuck) || (interested ? this.findBestFind(finds) : null);
 
     if (!find)
       return false;
@@ -81,19 +110,37 @@ export default class Scavenger {
     }
   }
 
-  // Called when the character drops a weapon: remembers what and where
-  rememberDrop(item) {
-    const position = this.model.position;
-
-    this.model.setVariable("droppedWeapons", JSON.stringify([
-      ...this.drops,
-      { type: item.itemType, skill: item.script.skill, x: position.x, y: position.y, floor: this.model.floor }
-    ]));
+  set drops(list) {
+    this.model.setVariable("droppedWeapons", JSON.stringify(list));
   }
 
-  // The weapon dropped at `drop` among what the engine found: the same type of weapon, the closest
-  // to where it was dropped (it is most likely the one), or else a similar weapon (same skill)
-  // somebody else left lying around.
+  heldCount(type) {
+    const inventory = this.model.inventory;
+    const equipped = USE_SLOTS.filter(slot => inventory.getEquippedItem(slot)?.itemType === type);
+
+    return equipped.length + inventory.count(type);
+  }
+
+  onItemDropped(item) {
+    const position = this.model.position;
+
+    this.drops = [
+      ...this.drops,
+      { type: item.itemType, skill: item.script.skill, x: position.x, y: position.y, floor: this.model.floor,
+        level: level.name, held: this.heldCount(item.itemType) }
+    ];
+    this.lastRun = this.lastStuckRun = undefined;
+  }
+
+  pendingDrops() {
+    const drops = this.drops;
+    const pending = drops.filter(drop => this.heldCount(drop.type) < (drop.held || 1));
+
+    if (pending.length !== drops.length)
+      this.drops = pending;
+    return pending;
+  }
+
   findDroppedWeapon(finds, drop) {
     const distance = entry => {
       const position = entry.object && entry.object.position;
@@ -112,48 +159,76 @@ export default class Scavenger {
     return null;
   }
 
-  // Combat is over: whoever is alive goes and gets back the weapons it dropped. A weapon that
-  // could not be found, or that somebody took before we got there, is tried again a few seconds
-  // later, three attempts in all.
-  recoverDrops() {
+  get isFetching() {
+    return this.fetching === true && !this.model.actionQueue.isEmpty();
+  }
+
+  onCombatEnded() {
     const drops = this.drops;
 
-    if (!this.enabled || !this.model.isAlive() || drops.length === 0 || level.combat)
-      return ;
-    this.model.setVariable("droppedWeapons", "[]");
+    if (drops.length > 0)
+      this.drops = drops.map(drop => Object.assign({}, drop,
+        // A drop we already tried to recover dates back from an earlier fight
+        { attempts: 0, old: drop.old || drop.attempts !== undefined }));
+    if (this.recoverDrops())
+      this.model.tasks.addUniqueTask("recoverDroppedWeapons", RECOVERY_RETRY_DELAY, 0); // 0: until we stop it
+  }
+
+  recoverDrops() {
+    if (!this.enabled || !this.model.isAlive())
+      return false;
+    const drops = this.pendingDrops();
+
+    if (!drops.some(drop => (drop.attempts || 0) < MAX_RECOVERY_ATTEMPTS))
+      return false;
+    if (level.combat || this.isFetching)
+      return true;
     const finds = this.model.findLootInRange(Math.max(this.radius, 12), false);
+    const trips = [];
 
-    for (const drop of drops) {
-      const find = this.findDroppedWeapon(finds, drop);
+    this.drops = drops.map(drop => {
+      const attempts = drop.attempts || 0;
 
+      if (attempts >= MAX_RECOVERY_ATTEMPTS)
+        return drop;
+      let find = this.findDroppedWeapon(finds, drop);
+
+      // Long after the fact, we only take back our own weapon, not whatever looks like it
+      if (find && drop.old && !(find.item.itemType === drop.type && this.isWhereDropped(find, drop)))
+        find = null;
       if (find) {
         finds.splice(finds.indexOf(find), 1);
-        this.scheduleRecovery(find, drop);
-      } else
-        this.retryDrop(drop);
+        trips.push(find);
+      } else if (attempts + 1 >= MAX_RECOVERY_ATTEMPTS)
+        console.log(this.combat.logPrefix, "giving up on recovering", drop.type, "for now");
+      // The player is not walked around again and again: one trip, then it is up to them
+      if (find && this.script.recoversOnce)
+        return null;
+      return Object.assign({}, drop, { attempts: attempts + 1 });
+    }).filter(drop => drop);
+    if (trips.length > 0) {
+      this.model.actionQueue.reset();
+      trips.forEach(find => this.scheduleRecovery(find));
+      this.fetching = true;
+      this.model.actionQueue.start();
     }
+    return true;
   }
 
-  retryDrop(drop) {
-    const attempts = (drop.attempts || 0) + 1;
-
-    if (attempts >= MAX_RECOVERY_ATTEMPTS) {
-      console.log(this.combat.logPrefix, "gave up on recovering", drop.type);
-      return ;
-    }
-    this.model.setVariable("droppedWeapons", JSON.stringify(this.drops.concat([Object.assign({}, drop, { attempts })])));
-    this.model.tasks.addUniqueTask("recoverDroppedWeapons", RECOVERY_RETRY_DELAY, 1);
-  }
-
-  hasItem(item) {
+  equipInFreeHoof(item) {
     const inventory = this.model.inventory;
+    // An empty hoof still holds the "virtual" unarmed attack
+    const slot = USE_SLOTS.find(name => {
+      const equipped = inventory.getEquippedItem(name);
 
-    return ["use-1", "use-2"].some(slot => inventory.getEquippedItem(slot) === item)
-        || inventory.count(item.itemType) > 0;
+      return !equipped || equipped.isVirtual;
+    });
+
+    if (slot && this.equipment.canEquip(item))
+      inventory.equipItem(item, slot);
   }
 
-  // `entry` is what the engine found (findLootInRange), as returned by findDroppedWeapon
-  scheduleRecovery(entry, drop) {
+  scheduleRecovery(entry) {
     const item = entry.item;
     const actions = this.model.actionQueue;
     const model = this.model;
@@ -165,19 +240,13 @@ export default class Scavenger {
       actions.pushReach(entry.object);
     actions.pushScript(() => {
       claims.delete(item);
-      model.takeLoot(item, from);
-      if (!this.hasItem(item))
-        this.retryDrop(drop); // somebody was faster, or it could not be reached
-      else {
-        // Out of combat nobody swaps weapons: put it back in a free hand
-        const slot = ["use-1", "use-2"].find(name => !model.inventory.getEquippedItem(name));
-
-        if (slot)
-          model.inventory.equipItem(item, slot);
-      }
+      this.fetching = false;
+      // Out of combat nobody swaps weapons: put it back in a free hoof
+      if (model.takeLoot(item, from))
+        this.equipInFreeHoof(item);
+      this.pendingDrops();
       return true;
     });
-    actions.start();
   }
 
   scheduleTrip({entry, item}) {

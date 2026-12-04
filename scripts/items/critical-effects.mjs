@@ -19,7 +19,7 @@ function disarm(target, weapon = null) {
     droppedWeapons.push(weapon2);
   for (let i = 0 ; i < maxDrop && i < droppedWeapons.length ; ++i) {
     weapon = droppedWeapons[i];
-    target.script?.scavenger?.rememberDrop(weapon);
+    target.script?.scavenger?.onItemDropped(weapon);
     target.inventory.unequipItem(weapon);
     target.inventory.dropItem(weapon);
   }

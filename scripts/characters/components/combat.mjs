@@ -77,12 +77,11 @@ export class CombatComponent extends SkillTargetComponent {
 
   onCombatEnded() {
     incidents.onCombatEnded();
-    this.recoverDroppedWeapons();
+    this.scavenger.onCombatEnded();
   }
 
-  // Also the callback of the retry task (see Scavenger.retryDrop)
   recoverDroppedWeapons() {
-    this.scavenger.recoverDrops();
+    return this.scavenger.recoverDrops();
   }
 
   onFell() {
