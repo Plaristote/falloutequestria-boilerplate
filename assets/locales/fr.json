@@ -1,6 +1,7 @@
 {
     "timeOfDay": "{{hour}}h{{minute}}",
     "bubbles": {
+        "shop-intruder": "Hé ! T'as rien à faire là-dedans ! Gardes !",
         "chase-from-bar": "Éh, sors de mon bar !",
         "chase-from-kitchen": "Sors de ma cuisine !",
         "fear-reaction-1": "À l'aide ! Gardes !",

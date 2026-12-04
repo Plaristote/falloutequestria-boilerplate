@@ -18,6 +18,13 @@ export class AutoClosingDoor extends Door {
     }
   }
 
+  onToggle(opened) {
+    if (opened)
+      this.model.tasks.addUniqueTask(autocloseMethod, autocloseDelay, 1);
+    else
+      this.model.tasks.removeTask(autocloseMethod);
+  }
+
   onUse() {
     if (this.model.tasks.hasTask(autocloseMethod))
       this.model.tasks.removeTask(autocloseMethod);

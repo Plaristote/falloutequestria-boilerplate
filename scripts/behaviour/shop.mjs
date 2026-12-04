@@ -215,13 +215,13 @@ export class Shop {
     else
       incidents.onTheft(user, this, "success");
     if (watched) {
-      this.triggerShopliftReaction();
+      this.triggerShopliftReaction(user);
       return false;
     }
     return true;
   }
 
-  triggerShopliftReaction() {
+  triggerShopliftReaction(user) {
     let i = this.stealAttemptCount;
 
     this.stealAttemptCount = i + 1;
