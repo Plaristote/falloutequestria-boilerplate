@@ -33,7 +33,7 @@ export class MercenaryRiotComponent {
 
   searchForNextCombatTarget() {
     if (this.ongoingRiot) {
-      const slaves = level.find("slaves.*");
+      const slaves = level.find("slaves.*").filter(slave => slave.isAlive());
 
       if (slaves.length) {
         const it = Math.floor(Math.random() * slaves.length);

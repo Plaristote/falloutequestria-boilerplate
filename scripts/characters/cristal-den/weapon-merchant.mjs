@@ -47,6 +47,7 @@ export class WeaponMerchant extends ShopOwner {
   }
 
   onIntruderDetected(character) {
+    level.addTextBubble(this.model, i18n.t("bubbles.shop-intruder"), 3500, "red");
     callGuards(this.shop.script.guards, character, AlarmLevel.Arrest);
   }
 
@@ -54,7 +55,7 @@ export class WeaponMerchant extends ShopOwner {
     if (character === game.player && isInsidePrivateZone(this.shop, character)) {
       this.onIntruderDetected(character);
     } else {
-      super.onCharacterDetected();
+      super.onCharacterDetected(character);
     }
   }
 

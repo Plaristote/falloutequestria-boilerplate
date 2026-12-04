@@ -1,6 +1,8 @@
 {
     "dialogs": {
         "stable103/overmare-end-scene": {
+            "seclusion-mention-scouts": "We don't have to throw the door wide open. The doctor and I talked about training scouts, to fetch what the Stable needs.",
+            "safety-concern/scouts": "<p>Yes… she came to me about it. A few ponies who can patch a wound, fire a gun, and come back.</p><p>I haven't said no. But scouts bring the outside back with them. Tell me why that wouldn't be the end of us.</p>",
             "accept-to-give-pipbuck": "Oh. Well, I have nothing to hide.",
             "advocate-for-opening-stable": "Is it really so bad ? We can't remain secluded forever.",
             "arguing-adapt": "They'll adapt. Have some faith.",

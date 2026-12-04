@@ -1,6 +1,8 @@
 {
     "dialogs": {
         "hillburrow/barkeep": {
+            "wait-for-water-carrier": "Je vais l'attendre ici.",
+            "water-carrier-back": "Merci. J'ai autre chose à te demander.",
             "about-npc": "Je suis {{npc}}. Rien de spécial à dire sur moi, je prépare des boissons et je veille à ce que les habitants de Hillburrow soient heureux et bien hydratés ! Et toi, qui es-tu ?",
             "about-water-carrier": "Mighty Hobo ? Bah, reste dans le coin, et tu finira par le croiser. D'habitude, il vient boire un coup après son travail, vers 18h.",
             "ask-about-drinks": "Qu'avez-vous à la pression ?",

@@ -1,5 +1,11 @@
 {
     "answers": {
+        "seclusion-mention-scouts": {
+            "availableHook": "canMentionScouts",
+            "hook": "onScoutsMentioned",
+            "state": "safety-concern/scouts",
+            "text": "seclusion-mention-scouts"
+        },
         "accept-to-give-pipbuck": {
             "state": "entry/taking-pipbuck",
             "text": "accept-to-give-pipbuck"
@@ -225,6 +231,16 @@
     },
     "entryPoint": "entry/base",
     "states": {
+        "safety-concern/scouts": {
+            "answers": [
+                "arguing-sentinel",
+                "arguing-protector",
+                "arguing-friendships",
+                "arguing-adapt"
+            ],
+            "mood": "dubious",
+            "text": "safety-concern/scouts"
+        },
         "entry/about-rathian-captivity": {
             "answers": [
             ],
@@ -411,6 +427,7 @@
             "answers": [
                 "seclusion-speech-retort",
                 "seclusion-repair-retort",
+                "seclusion-mention-scouts",
                 "seclusion-ask-how"
             ],
             "hook": "onSeclusion",

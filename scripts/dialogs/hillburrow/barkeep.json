@@ -1,5 +1,14 @@
 {
     "answers": {
+        "wait-for-water-carrier": {
+            "availableHook": "canWaitForWaterCarrier",
+            "hook": "waitForWaterCarrier",
+            "text": "wait-for-water-carrier"
+        },
+        "water-carrier-back": {
+            "state": "entry",
+            "text": "water-carrier-back"
+        },
         "": {
         },
         "ask-about-drinks": {
@@ -13,6 +22,7 @@
         },
         "ask-about-water-carrier": {
             "availableHook": "canAskAboutWaterCarrier",
+            "state": "about-water-carrier",
             "text": "ask-about-water-carrier"
         },
         "exit": {
@@ -77,6 +87,8 @@
         },
         "about-water-carrier": {
             "answers": [
+                "wait-for-water-carrier",
+                "water-carrier-back"
             ],
             "mood": "smile",
             "text": "about-water-carrier"

@@ -16,12 +16,15 @@ export default class extends Inn {
       const characterSheets = [1, 2, 3].map(i => `thornhoof/refugees/refugee#${i}`);
       const script = "thornhoof/refugees/refugee";
       const freeRoom = this.rentedRoomNumber || this.roomCount;
+      const minPerRoom = 3;
+      const maxPerRoom = 5;
       let count = 0;
 
       for (let number = 1 ; number <= this.roomCount ; ++number) {
         if (number === freeRoom)
           continue ;
         const room = this.getRoomByNumber(number);
+        const perRoom = Math.floor(Math.random() * (maxPerRoom - minPerRoom + 1)) + minPerRoom;
 
         for (let i = 0 ; i < perRoom ; ++i) {
           const sheet = characterSheets[count % characterSheets.length];

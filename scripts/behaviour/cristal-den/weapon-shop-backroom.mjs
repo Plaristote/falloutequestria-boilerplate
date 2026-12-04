@@ -9,7 +9,7 @@ export default class {
 
   onZoneEntered(object) {
     if (object === game.player && this.owner && this.owner.fieldOfView.isDetected(object)) {
-      this.owner.script.onIntruderDetected();
+      this.owner.script.onIntruderDetected(object);
     }
   }
 }

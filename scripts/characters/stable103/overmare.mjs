@@ -3,7 +3,10 @@ import {CharacterBehaviour} from "../character.mjs";
 class Character extends CharacterBehaviour {
   constructor(model) {
     super(model);
-    this.dialog = "stable103-overmare";
+  }
+
+  get dialog() {
+    return level.script.awaitsOvermareConfrontation ? "stable103/overmare-end-scene" : "stable103-overmare";
   }
 
   onDied() {
@@ -16,6 +19,11 @@ class Character extends CharacterBehaviour {
   }
 
   onCharacterDetected(character) {
+    if (level.script.awaitsOvermareConfrontation) {
+      if (character == game.player && !level.combat)
+        level.initializeDialog(this.model, this.dialog);
+      return ;
+    }
     const rathian = game.getCharacter("rathian");
 
     if (character == rathian || (character == game.player && game.playerParty.containsCharacter(rathian)))

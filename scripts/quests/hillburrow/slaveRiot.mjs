@@ -174,14 +174,15 @@ export class SlaveRiot extends QuestHelper {
   }
 
   startRiot() {
-    const weaponInventory = game.getCharacter("hillburrow/rainy-purple").inventory;
-    const slaves = level.find("slaves.*");
-    const guards = level.findGroup("guards").find(c => c.type == "Character");
+    const weaponInventory = game.getCharacter("hillburrow/rainy-purple")?.inventory;
+    const slaves = level.find("slaves.*").filter(slave => slave.isAlive());
+    const guards = level.findGroup("guards").find(c => c.type == "Character" && c.isAlive());
 
     slaves.forEach(slave => {
       slave.script.seekAndDestroy.enable();
       slave.tasks.removeTask("runRoutine");
-      equipItem(weaponInventory, slave);
+      if (weaponInventory)
+        equipItem(weaponInventory, slave);
     });
     this.model.setVariable("riotStarted", 1);
     level.setVariable("riotStarted", 1);

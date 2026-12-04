@@ -6,6 +6,7 @@ class Dialog {
     this.trust = game.dataEngine.getReputation("stable-103") >= 250 ? 1 : 0;
     this.talkedAboutSeclusion = false;
     level.setVariable("endGameOnExit", 1);
+    level.setVariable("overmareConfronted", 1);
   }
 
   get rathian() {
@@ -60,6 +61,15 @@ class Dialog {
       this.increaseTrust();
     }
     return text;
+  }
+
+  canMentionScouts() {
+    return game.hasVariable("stableScoutsSuggested") && !this.mentionedScouts;
+  }
+
+  onScoutsMentioned() {
+    this.mentionedScouts = true;
+    this.increaseTrust();
   }
 
   onSeclusion() {

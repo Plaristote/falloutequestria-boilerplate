@@ -68,6 +68,10 @@ class Dialog {
     this.introductionAnswer = "introductionQuestWorrying";
   }
 
+  onScoutsSuggested() {
+    game.setVariable("stableScoutsSuggested", 1);
+  }
+
   onMainQuestNotDone() {
     this.introductionAnswer = "introductionQuestNotDone";
   }

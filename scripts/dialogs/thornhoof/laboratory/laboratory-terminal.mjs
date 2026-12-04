@@ -1,6 +1,7 @@
 import {skillCheck} from "../../../cmap/helpers/checks.mjs";
 import {requireQuest, QuestFlags} from "../../../quests/helpers.mjs";
 import {SentinelOutcome} from "../../../characters/rathian/flags.mjs";
+import {States as RathianStates} from "../../../characters/rathian/thornhoof-laboratory-quest.mjs";
 
 class Dialog {
   constructor(dialog) {
@@ -48,9 +49,15 @@ class Dialog {
     return true;
   }
 
+  // Unless he was talked out of it, Rathian takes Sentinel for himself
+  onRathianIntervenes() {
+    if (!this.rathianConvinced())
+      game.getCharacter("rathian").script.state = RathianStates.ClaimSentinel;
+  }
+
   attemptSelfImprint() {
     if (this.rathianOpposes("imprint-player")) {
-      this.sentinelQuest.setVariable("sentinelOutcome", SentinelOutcome.AppliedToPlayer);
+      this.onRathianIntervenes();
       return "sentinel-lookup/rathian-intervenes";
     }
 
@@ -71,7 +78,7 @@ class Dialog {
 
   attemptDestroySentinel() {
     if (this.rathianOpposes("destroy")) {
-      this.sentinelQuest.setVariable("sentinelOutcome", SentinelOutcome.Destroyed);
+      this.onRathianIntervenes();
       return "sentinel-lookup/rathian-intervenes";
     }
 

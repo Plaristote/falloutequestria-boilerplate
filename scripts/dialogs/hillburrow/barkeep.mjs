@@ -1,5 +1,7 @@
 import {BarkeepHelper} from "../barkeep.mjs";
 import {isPlayerLookingForWaterCarrier} from "../../quests/cristal-den/bibins-sabotage-delivery.mjs";
+import {saboteurShouldDisappear} from "../../quests/hillburrow/sabotage.mjs";
+import {shouldMurdererDisappear} from "../../quests/hillburrow/oldSheriffMurder.mjs";
 
 class Dialog extends BarkeepHelper {
   constructor(dialog) {
@@ -18,6 +20,25 @@ class Dialog extends BarkeepHelper {
 
   canAskAboutWaterCarrier() {
     return isPlayerLookingForWaterCarrier();
+  }
+
+  canWaitForWaterCarrier() {
+    const waterCarrier = game.getCharacter("hillburrow/water-carrier");
+
+    return !!waterCarrier && waterCarrier.isAlive()
+        && !saboteurShouldDisappear() && !shouldMurdererDisappear()
+        && !level.findObject("water-carrier");
+  }
+
+  waitForWaterCarrier() {
+    // He comes by for a drink after work
+    const drinkTime = { from: { hour: 18, minute: 0 }, to: { hour: 21, minute: 0 } };
+    const arrive = () => { level.script.refreshWaterCarrier(); };
+
+    if (game.timeManager.isWithinRange(drinkTime))
+      arrive();
+    else
+      game.asyncAdvanceToHour(18, 0, arrive);
   }
 
   canAskAboutSheriffMurder() {

@@ -39,6 +39,11 @@ export default class extends LevelBase {
     return level.hasVariable("endGameOnExit") || this.rathianQuest?.isObjectiveCrossedOff("dealWithRathian");
   }
 
+  // The player got past the guards, and has yet to face the Overmare
+  get awaitsOvermareConfrontation() {
+    return level.hasVariable("guardsIntimidated") && !level.hasVariable("overmareConfronted");
+  }
+
   get overmare() {
     return level.findObject("overmare");
   }
@@ -78,7 +83,8 @@ export default class extends LevelBase {
     level.setVariable("endGameOnExit", 1);
     this.exitZoneEnabled = false;
     this.initializeEndGameRathian();
-    this.initializePreEndGameScene();
+    if (!level.hasVariable("guardsIntimidated"))
+      this.initializePreEndGameScene();
   }
 
   initializeEndGameRathian() {

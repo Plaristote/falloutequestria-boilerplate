@@ -155,6 +155,7 @@
         "scoutSuggested": {
             "answers": [
             ],
+            "hook": "onScoutsSuggested",
             "text": "scoutSuggested"
         }
     }

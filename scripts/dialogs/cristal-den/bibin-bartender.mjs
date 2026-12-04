@@ -1,5 +1,6 @@
 import {BarkeepHelper} from "../barkeep.mjs";
-import {requireQuest} from "../../quests/helpers.mjs";
+import {requireQuest, QuestFlags} from "../../quests/helpers.mjs";
+import {shouldWarnBibinWantsToSeePlayer} from "../../quests/cristal-den/bibins-meeting.mjs";
 
 class Dialog extends BarkeepHelper {
   constructor(dialog) {
@@ -11,7 +12,11 @@ class Dialog extends BarkeepHelper {
   }
 
   onSpeakAboutMeetingBibin() {
-    requireQuest("cristal-den/bibins-meeting");
+    if (shouldWarnBibinWantsToSeePlayer()) {
+      requireQuest("cristal-den/bibins-meeting", QuestFlags.NormalQuest);
+      return { text: this.dialog.tr("about-place/bibin-meeting-invited"), mood: "smile" };
+    }
+    requireQuest("cristal-den/bibins-meeting", QuestFlags.NormalQuest);
   }
 }
 

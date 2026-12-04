@@ -1,6 +1,8 @@
 {
   "dialogs": {
     "stable103/overmare-end-scene": {
+      "seclusion-mention-scouts": "On n'est pas obligés d'ouvrir grand la porte. Le docteur et moi, on a parlé de former des éclaireurs pour aller chercher ce dont l'Étable a besoin.",
+      "safety-concern/scouts": "<p>Oui… elle est venue m'en parler. Quelques poneys capables de soigner une blessure, de tirer, et de revenir.</p><p>Je n'ai pas dit non. Mais des éclaireurs ramènent le monde extérieur avec eux. Dis-moi pourquoi ce ne serait pas notre perte.</p>",
       "accept-to-give-pipbuck": "Oh. Eh bien, je n'ai rien à cacher.",
       "advocate-for-opening-stable": "Est-ce vraiment si grave ? Nous ne pouvons pas rester isolés éternellement.",
       "arguing-adapt": "Ils s'adapteront. Ayez confiance.",
