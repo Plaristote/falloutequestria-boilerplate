@@ -1,4 +1,5 @@
 import DialogHelper from "../helpers.mjs";
+import {isLaurieDead} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
 export default class extends DialogHelper {
   get caravanQuest() {
@@ -18,6 +19,10 @@ export default class extends DialogHelper {
     return "entry";
   }
 
+  isLaurieDead() {
+    return isLaurieDead();
+  }
+
   giveCaravanQuest() {
     game.dataEngine.addReputation("thornhoof", 25);
     game.quests.addQuest("thornhoof/caravan");
@@ -29,8 +34,8 @@ export default class extends DialogHelper {
   }
 
   get successEntryLauriePart() {
-    if (game.getCharacter("cristal-den/caravan-leader").isAlive())
-      return this.dialog.t("success-entry+laurie");
+    if (!this.isLaurieDead())
+      return this.dialog.t("caravan-arrival/success-entry+laurie");
     return "";
   }
 
@@ -39,7 +44,7 @@ export default class extends DialogHelper {
   }
 
   get canClaimCaravanReward() {
-    return !this.caravanScript.script.playerReceivedReward;
+    return !this.caravanQuest.script.playerReceivedReward;
   }
 
   get canNegociateCaravanReward() {

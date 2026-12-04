@@ -1,6 +1,9 @@
 {
     "dialogs": {
         "thornhoof/silvertide": {
+            "entry-liked": "Well, look at that… the hero of Thornhoof in the flesh.<br>\nGood to see you around. Something in particular bring you here ?",
+            "tell-laurie-dead": "About Laurie… she's dead.",
+            "meeting/laurie-dead": "Laurie… ?<br><br>\n<i>She stays silent for a while.</i><br><br>\nCan't catch a break these days, can we ? She was one of the good ones.<br><br>\nIt doesn't change what we need. You'll have to sell the project to Fargo, the boss of the caravaneers. He's kind of a prick, but you may be able to reason with him. He's nothing if not reasonable. Get us that convoy.",
             "accept-caravan-quest": "Alright. I'll do it.",
             "ask-about-caravan": "The caravaneers ?",
             "ask-whats-going-on": "What's the situation ?",

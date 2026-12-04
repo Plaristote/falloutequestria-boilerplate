@@ -1,6 +1,8 @@
 {
     "dialogs": {
         "thornhoof/silvertide": {
+            "tell-laurie-dead": "À propos de Laurie… elle est morte.",
+            "meeting/laurie-dead": "Laurie… ?<br><br>\n<i>Elle reste silencieuse un moment.</i><br><br>\nPas une minute de répis dans ce monde de merde, hein ? C'était quelqu'un de bien. Merde.<br><br>\nBien, ça ne change rien à la situation. Tu va juste devoir vendre le projet à Fargo, le patron des caravaniers. C'est un connard, mais tu pourra surement le raisonner. C'est un connard raisonnable. Ramène-nous ce convoi.",
             "accept-caravan-quest": "Très bien. Je le ferais.",
             "ask-about-caravan": "Les caravaniers ?",
             "ask-whats-going-on": "Quelle est la situation ?",

@@ -26,7 +26,7 @@
         },
         "caravan-ask-about-compensation": {
             "availableHook": "canClaimAdvanceOnCaravan",
-            "state": "caravan-arrival/outro",
+            "state": "caravan-arrival/refund",
             "text": "caravan-ask-about-compensation"
         },
         "caravan-ask-reward": {
@@ -69,6 +69,10 @@
             "state": "caravan-arrival/failure-justify-success",
             "text": "justify-failure-lie-success"
         },
+        "laurie-dead-leave": {
+            "availableHook": "isLaurieDead",
+            "text": "leave"
+        },
         "not-a-hero-accept": {
             "state": "meeting/quest-accepted",
             "text": "not-a-hero-accept"
@@ -86,6 +90,11 @@
         "say-im-not-a-hero": {
             "state": "meeting/not-a-hero",
             "text": "say-im-not-a-hero"
+        },
+        "tell-laurie-dead": {
+            "availableHook": "isLaurieDead",
+            "state": "meeting/laurie-dead",
+            "text": "tell-laurie-dead"
         },
         "tell-breaking-siege-risky": {
             "state": "meeting/about-risks",
@@ -207,7 +216,7 @@
                 "ask-whats-in-it-for-player",
                 "reject-caravan-quest"
             ],
-            "hook": "cocky",
+            "mood": "cocky",
             "text": "meeting/about-risks"
         },
         "meeting/about-situation": {
@@ -249,8 +258,16 @@
             "mood": "cocky",
             "text": "meeting/not-a-hero"
         },
+        "meeting/laurie-dead": {
+            "answers": [
+            ],
+            "mood": "sad",
+            "text": "meeting/laurie-dead"
+        },
         "meeting/quest-accepted": {
             "answers": [
+                "tell-laurie-dead",
+                "laurie-dead-leave"
             ],
             "hook": "giveCaravanQuest",
             "mood": "smile",
