@@ -88,6 +88,7 @@
         "spellbook": "Sorts"
     },
     "messages": {
+        "no-visible-enemy": "Aucun ennemi en vue.",
         "use-skill-does-nothing": "Tu utilise {{skillName}} sur {{target}}. Ça ne fait rien.",
         "spellcast-exhausted": "Tu as lancé trop de sorts. Tu as besoin de repos.",
         "spellcast-success": "{{character}} a utilisé le sort {{spell}}.",

@@ -60,6 +60,7 @@
         "spellbook": "Spellbook"
     },
     "messages": {
+        "no-visible-enemy": "No enemy in sight.",
         "buff-wear-off": "{{character}} is no longer {{buff}}.",
         "discovered-secret-entrance": "You notice a hidden hatch.",
         "tunnel-hatch-pushed": "You push the heavy shelf off the hatch and climb out of the tunnel.",
