@@ -9,6 +9,8 @@ export default class extends LevelBase {
     super.onLoaded();
     if (this.storedSilvertide?.script?.shouldBeAtThornhoofEntrance)
       game.uniqueCharacterStorage.loadCharacterToCurrentLevel("thornhoof/silvertide", 26, 7, 0);
+    if (game.hasVariable("refugeesHousedInInn"))
+      level.findGroup("inn").script.hostRefugees();
   }
 
   get caravanQuest() {

@@ -35,15 +35,26 @@ class Dialog {
     return game.quests.getQuest("thornhoof/refugeesFight");
   }
 
-  housingDebateStart() {
-    this.housingDebatePreviousState = this.previousState;
+  // TODO: The housing debate is an aside of the crystals quest introduction. Maybe introduce other ways to bring up this point.
+  housingDebateExit() {
+    return "crystals-quest/intro/part2";
   }
 
-  housingDebateEnd() {
-    switch (this.housingDebatePreviousState) {
-      case "crystals-quest/quest-intro":
-        return "crystals-quest/intro/part2";
+  canSolveRefugeeHousingProblem() {
+    return !game.hasVariable("refugeesHousedInInn");
+  }
+
+  solveHousingRefugeesProblem() {
+    if (this.canSolveRefugeeHousingProblem()) {
+      game.setVariable("refugeesHousedInInn", 1);
+      game.dataEngine.addReputation("thornhoof-refugees", 20);
+      game.dataEngine.addReputation("thornhoof", -5);
     }
+  }
+
+  negociatedReward() {
+    this.crystalsQuestUnitReward = this.crystalsQuest.script.negociatedCrystalReward;
+    return { textKey: "crystals-quest/intro/reward-negociated" };
   }
 
   canTalkAboutCrystalsQuest() {
@@ -131,6 +142,8 @@ class Dialog {
     if (this.crystalsQuestReward > 0)
       game.player.inventory.addItemOfType("bottlecaps", this.crystalsQuestReward);
     this.crystalsQuest.completeObjective("report-leaf");
+    if (this.dialog.stateReference === "crystals-quest/report-shaman-convinced/closing")
+      return { textKey: "crystals-quest/report-shaman-convinced/closing" };
   }
 
   get crystalsQuestReward() {

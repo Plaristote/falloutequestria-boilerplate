@@ -1,6 +1,7 @@
 {
     "dialogs": {
         "thornhoof/leaf": {
+            "crystals-quest/intro/housing-solutions": "Les citadins ont besoin de la taverne, ils seraient furieux de la voir fermer pour faire de la place aux réfugiés. Avec le siège, l'auberge n'a évidemment pas beaucoup de clients. Elle n'a pas assez de place pour tout le monde, mais je suppose qu'elle pourrait au moins accueillir les familles avec des enfants. Merci pour la suggestion, je vais voir ce que je peux faire.",
             "ask-about-crystals-quest": "À propos des réfugiés et de leurs cristaux…",
             "ask-about-fighting-quest": "À propos des réfugiés fugitifs…",
             "ask-about-shadow-quest": "À propos des incidents que je devais investiguer…",
@@ -22,7 +23,8 @@
             "crystals-quest/intro/housing-tensios-2": "Je comprends ton point de vue. Cependant, mon premier objectif n'est pas d'incarner la plus immaculée des morales. Il s'agit plutôt de garder cette ville sûre et en ordre. Cela me demande de faire des compromis, parfois même avec mes propres valeurs. Tu peux me juger tant que tu veux, mais il y a une raison pour laquelle je suis celui qui porte ces responsabilités, tandis que tu es celui qui vagabonde dans les terres désolées.",
             "crystals-quest/intro/part2": "Donc. Nous avons besoin des cristaux pour tenir le siège. Nous avons déjà requis des réfugiés qu'ils nous remettent leurs cristaux. Cependant, parmi les citadins, une rumeur circule voulant que les réfugiés n'auraient pas assez partagés. Certains d'entre eux ont été vus portant des cristaux, ou les utilisant pour le troc.",
             "crystals-quest/intro/part3": "Je voudrais que vous parliez aux réfugiés, afin d'avoir le fin mot de cette histoire. S'il est vrai que les réfugiés n'ont pas contribués leurs cristaux, alors je souhaite que vous les convinquiez de le faire.\n<br>\nPensez-vous pouvoir accomplir cette tâche ?",
-            "crystals-quest/intro/reward-negociated": "Très bien. Je peux aller jusqu'à {{crystalsQuestCanNegociateReward}} par cristal. J'espère que ce sera suffisant.",
+            "crystals-quest/intro/reward-negociated": "Très bien. Je peux aller jusqu'à {{crystalsQuestUnitReward}} par cristal. J'espère que ce sera suffisant.",
+            "crystals-quest/prompt": "Oui ? Du nouveau au sujet des cristaux des réfugiés ?",
             "crystals-quest/quest-intro": "Voilà le problème. Les armes et les défenses de la ville fonctionnent grâce à une énergie particulières: des cristaux chargés. Nous achetions autrefois ces cristaux à la ville de Basalburg, cependant… leur ville a été rasée, et nous hébergeons dorénavant les réfugiés survivants.",
             "crystals-quest/report-compromise/entry": "Hm. Ce n'est pas ce que j'espérais. Les armes et la défense de la ville passent avant tout. Mais… si c'est le prix pour garder la paix entre nos murs, alors je peux me satisfaire de cette solution.",
             "crystals-quest/report-player-convinced/about-crystal-magic": "Des rituels de soin ? Allons. Ce ne sont que des superstitions. Ce sont les licornes qui invoquent la magie, pas des pierres prétenduement chargées d'énergies spirituelles. Ce n'est pas bien sérieux. Sablairain fait face à une menace concrète.",

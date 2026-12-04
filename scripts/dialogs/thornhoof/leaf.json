@@ -285,7 +285,6 @@
                 "housing-solution",
                 "housing-press"
             ],
-            "hook": "housingDebateStart",
             "mood": "dubious",
             "text": "crystals-quest/intro/housing"
         },
@@ -354,7 +353,7 @@
                 "prompt-leave"
             ],
             "mood": "smile",
-            "text": "shadow-quest/prompt"
+            "text": "crystals-quest/prompt"
         },
         "crystals-quest/quest-intro": {
             "answers": [
