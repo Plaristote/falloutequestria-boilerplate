@@ -26,9 +26,9 @@ export default class extends LevelBase {
   }
 
   loadCaravanIntoCity() {
-    if (this.caravanQuest.script.caravanInProgress)
-      this.caravanQuest.completeObjective("lead-caravan");
     super.loadCaravanIntoCity();
+    if (this.caravanQuest?.script.caravanInProgress)
+      this.caravanQuest.completeObjective("lead-caravan");
   }
 
   onZoneEntered(zoneName, character) {

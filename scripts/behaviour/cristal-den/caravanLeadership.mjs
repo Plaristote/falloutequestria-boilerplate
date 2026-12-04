@@ -30,7 +30,7 @@ function isLivingCaravanMaster(object) {
   return object.objectName.indexOf(caravanMasterName) == 0 && object.isAlive();
 }
 
-function createCaravanLeader() {
+function createCaravanLeader(count) {
   const character = level.factory().generateCharacter(`${caravanMasterName}#${count}`, replacementSheet);
 
   character.setScript(replacementSheet);
@@ -45,7 +45,7 @@ export function replaceDeadCaravanLeader() {
       return onCaravanLeaderDied();
     if (game.timeManager.getTimestamp() - diedAt >= replacementDelay) {
       const count = game.getVariable("caravanMasterCount", 0) + 1;
-      const character = createCaravanLeader();
+      const character = createCaravanLeader(count);
 
       level.setCharacterPosition(character, 17, 26, 0);
       game.setVariable("caravanMasterCount", count);

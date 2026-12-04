@@ -234,7 +234,19 @@ export default class CaravanProcess {
     this.loadCaravanParty();
   }
 
+  removeWaitingCaravanLeader() {
+    const leader = level.findObject("caravan-leader");
+    const wagon = level.findObject("caravan#1");
+
+    if (this.isSubclass || !leader || leader === this.defaultCaravanLeader || this.party?.find(leader))
+      return ;
+    level.deleteObject(leader);
+    if (wagon)
+      level.deleteObject(wagon);
+  }
+
   onExitingLevel() {
+    this.removeWaitingCaravanLeader();
     if (this.withCaravanLeader)
       game.uniqueCharacterStorage.detachCharacter(this.defaultCaravanLeader);
     if (this.party)

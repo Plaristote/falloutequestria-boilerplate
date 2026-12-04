@@ -13,7 +13,12 @@ function importCaravaners() {
 }
 
 export class CristalDenEntrance extends LevelBase {
+  get isCaravanLeaderHome() {
+    return true;
+  }
+
   onLoaded() {
+    super.onLoaded();
     importCaravaners();
   }
 }
