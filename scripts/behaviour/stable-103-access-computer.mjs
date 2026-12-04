@@ -19,6 +19,7 @@ export class Stable103AccessComputer {
   }
 
   onUse() {
+    this.model.tasks.removeTask("initializeDoor");
     if (this.isEnabled())
       this.toggleDoor(true);
     else
