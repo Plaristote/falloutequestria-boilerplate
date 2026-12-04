@@ -23,7 +23,7 @@ function extractCrystalsFromRefugees(max = 999) {
 
   refugees.forEach(refugee => {
     if (max > count)
-      count = extractCrystalsFromCharacter(refugee, max - count);
+      count += extractCrystalsFromCharacter(refugee, max - count);
   });
   return count;
 }
@@ -98,7 +98,11 @@ export default class extends QuestHelper {
   }
 
   get crystalReward() {
-    return parseInt(this.model.getVariable("crystalReward", 25));
+    return parseInt(this.model.getVariable("crystalReward", 1000));
+  }
+
+  get negociatedCrystalReward() {
+    return 1250;
   }
 
   set crystalReward(value) {

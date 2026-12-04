@@ -53,7 +53,7 @@ export default class extends QuestHelper {
       if (success)
         this.model.completed = true;
       else
-        this.mdoel.failed = true;
+        this.model.failed = true;
       break ;
     }
   }
@@ -76,13 +76,13 @@ export default class extends QuestHelper {
       total += 150;
     if (this.model.hasVariable("foundScrollLogs"))
       total += 250;
-    if (this.capsReward > 500)
+    if (this.capsReward > 5000)
       total += 150;
     return total;
   }
 
   get capsReward() {
-    return this.model.getVariable("reward", 500);
+    return this.model.getVariable("reward", 5000);
   }
 
   set capsReward(value) {

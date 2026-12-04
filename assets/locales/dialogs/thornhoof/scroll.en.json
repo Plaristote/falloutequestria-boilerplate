@@ -59,7 +59,7 @@
             "officeMeeting/lab-quest/intro-explain-maos": "Have you heard of Twilight Sparkle ? Blablablabla.",
             "officeMeeting/lab-quest/intro-extra": "There's something else I need you to do down there. There's a computer, in the laboratory's control room. I want you to plug this holodisk in it. It's very important.",
             "officeMeeting/lab-quest/intro-reward": "Of course. I expected no less. I will pay you {{labQuestPayment}} caps, upon receiving the battery.",
-            "officeMeeting/lab-quest/intro-reward-bonus": "Yes, that's reasonable.<br><br>\n<i>Vellum Scroll gives you {{labQuestUpfrontPayment}} caps.</i>",
+            "officeMeeting/lab-quest/intro-reward-bonus": "Yes, that's reasonable. In fact, let's make it {{labQuestBarterTotal}} caps all told, advance included.<br><br>\n<i>Vellum Scroll gives you {{labQuestUpfrontPayment}} caps.</i>",
             "officeMeeting/lab-quest/report/device-given-to-rangers": "To… to the Steel Rangers ? The Steel Rangers ?! <br>\nDammit, what could possibly motivate you to do something that stupid ? Is it about money ? Or were you just trying to fuck with us ? How are the crystal wastelands supposed to rise again, if every promising piece of technology ends up locked up in this bunker full of hoarding lunatics ?",
             "officeMeeting/lab-quest/report/done": "I knew I could count on you. This town will be forever thankful to you.",
             "officeMeeting/lab-quest/report/done-half": "Well. You failed this town, but at the very least, you didn't fail me. I take what I can get. Thank you.",

@@ -120,6 +120,10 @@ class Dialog {
     return 300;
   }
 
+  get labQuestBarterTotal() {
+    return 10000;
+  }
+
   get labQuestPayment() {
     return this.labQuest.script.capsReward;
   }
@@ -129,6 +133,7 @@ class Dialog {
   }
 
   labQuestBarterReward() {
+    this.labQuest.script.capsReward = this.labQuestBarterTotal - this.labQuestUpfrontPayment;
     game.player.inventory.addItemOfType("bottlecaps", this.labQuestUpfrontPayment);
   }
 
@@ -152,7 +157,7 @@ class Dialog {
   }
 
   labQuestCanReport() {
-    return this.labQuest.inProgress;
+    return !this.labQuest.hidden && this.labQuest.inProgress;
   }
 
   labQuestCanGiveDevice() {

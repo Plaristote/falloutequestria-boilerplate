@@ -59,7 +59,7 @@
             "officeMeeting/lab-quest/intro-explain-maos": "As-tu entendu parler de Twilight Sparkle ?",
             "officeMeeting/lab-quest/intro-extra": "Il y a autre chose que je voudrais que tu fasse, lorsque tu sera là-bas. Il y a un ordinateur, dans la salle de contrôle du laboratoire. Je veux que tu y insère cet holodisque. C'est très important.",
             "officeMeeting/lab-quest/intro-reward": "Bien sûr. Je n'en attendais pas moins. Je vous paierai {{labQuestPayment}} capsules, dès que je posséderai la batterie.",
-            "officeMeeting/lab-quest/intro-reward-bonus": "Oui, ça me semble raisonnable.<br><br>\n<i>Vellum Scroll te donne {{labQuestUpfrontPayment}} capsules.</i>",
+            "officeMeeting/lab-quest/intro-reward-bonus": "Oui, ça me semble raisonnable. Disons même {{labQuestBarterTotal}} capsules en tout, avance comprise.<br><br>\n<i>Vellum Scroll te donne {{labQuestUpfrontPayment}} capsules.</i>",
             "officeMeeting/lab-quest/report/device-given-to-rangers": "Aux… aux Steel Rangers ? Aux Steel Rangers ?! <br>\nBon sang, mais qu'est-ce qui t'es passé par la tête ? C'est du pognon que tu voulais ? Où juste nous laisser dans la merde ? Comment les terres désolées sont censées se développer si tous les prospectives de progrès se retrouvent enfermer dans le bunker de ces lunatiques ?",
             "officeMeeting/lab-quest/report/done": "Je savais que je pouvais compter sur toi. Cette ville te doit beaucoup.",
             "officeMeeting/lab-quest/report/done-half": "Bien. Tu as trahis notre ville, mais tu m'as quand même rendu un service personnel. Je sais me montrer reconnaissant. Merci.",
