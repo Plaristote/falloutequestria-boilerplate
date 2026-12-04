@@ -1,4 +1,4 @@
-import {spellCast, spellSuccessRate} from "./base.mjs";
+import {spellCast, spellSuccessRate, isLivingCharacter, refuseTarget} from "./base.mjs";
 
 const difficulty = 2;
 const buffName = "frost-armor";
@@ -8,27 +8,26 @@ export const targetMode = 1;
 export const actionPointCost = 3;
 
 export function getUseSuccessRate(user, target) {
-  // Always applies to the caster, TODO maybe frost armor should also be able to target others ?
-  return user.getBuff(buffName) ? 0 : spellSuccessRate(difficulty, user);
+  if (!isLivingCharacter(target) || target.getBuff(buffName))
+    return 0;
+  return spellSuccessRate(difficulty, user);
 }
 
-export function use(character) {
-  const buff = character.getBuff(buffName);
-
-  if (buff) {
-    game.appendToConsole(i18n.t("messages.invalid-target"));
-    return false;
-  }
-  return spellCast(difficulty, character, triggerUse.bind(null, character));
+export function use(character, target = character) {
+  if (!isLivingCharacter(target) || target.getBuff(buffName))
+    return refuseTarget(character);
+  return spellCast(difficulty, character, triggerUse, "frost-armor");
 }
 
-export function triggerUse(character) {
-  const buff = character.getBuff(buffName);
+export function triggerUse(character, target = character) {
+  const buff = target.getBuff(buffName);
+  const message = "messages." + (target == character ? "spellcast-success" : "spellcast-success-on");
 
   if (!buff) {
-    character.addBuff(buffName);
-    game.appendToConsole(i18n.t("messages.spellcast-success", {
+    target.addBuff(buffName);
+    game.appendToConsole(i18n.t(message, {
       character: character.displayName,
+      target: target.displayName,
       spell: i18n.t(`cmap.buffs.${buffName}`)
     }));
   }

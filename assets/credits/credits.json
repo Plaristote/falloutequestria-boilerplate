@@ -80,5 +80,21 @@
       "assets/audio/worldmap/SkyBolt - Summer Wind.mp3"
     ],
     "consent": true
+  },
+  {
+    "name": "Flare: Empyrean Campaign",
+    "category": "audio",
+    "url": "https://github.com/flareteam/flare-game",
+    "license": "Creative Commons Attribution-ShareAlike 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "details": "Spell sounds: frost armor, heal, polymorph, teleport."
+  },
+  {
+    "name": "Battle for Wesnoth",
+    "category": "audio",
+    "url": "https://github.com/wesnoth/wesnoth",
+    "license": "GNU General Public License, version 2",
+    "licenseUrl": "https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+    "details": "Spell sounds: arcane bolt, arcane missile, sleep and failed cast"
   }
 ]

@@ -8,12 +8,21 @@ const missileCount = 3;
 export const targetMode = 0;
 export const actionPointCost = 5;
 
-function pickTargets(character) {
-  const visible = character.fieldOfView.getEnemies().filter(enemy => character.hasLineOfSight(enemy));
-  const targets = [];
+function missileCountBonus(character) {
+  const skill = character.statistics.spellcasting;
+  const tier = Math.max(0, Math.floor((skill - 100) / 10));
 
-  while (targets.length < missileCount && visible.length > 0) {
-    const index = Math.floor(getValueFromRange(0, visible.length - 1));
+  return tier;
+}
+
+function pickTargets(character) {
+  character.fieldOfView.detectCharacters();
+  const visible = character.fieldOfView.getEnemies().filter(enemy => enemy.isAlive() && character.hasLineOfSight(enemy));
+  const targets = [];
+  const count   = missileCount + missileCountBonus(character);
+
+  while (targets.length < count && visible.length > 0) {
+    const index = getValueFromRange(0, visible.length) - 1;
 
     targets.push(visible.splice(index, 1)[0]);
   }
@@ -22,25 +31,29 @@ function pickTargets(character) {
 
 export function use(character) {
   const targets = pickTargets(character);
+
+  if (targets.length === 0) {
+    if (character === game.player)
+      game.appendToConsole(i18n.t("messages.no-visible-enemy"));
+    return false;
+  }
+
   const result = spellCast(difficulty, character, {
     success: triggerUse.bind(null, character, targets),
     criticalFailure: criticalFailure.bind(null, character)
-  });
+  }, "arcane-missile");
 
-  result.steps.push(...targets.map(target => getBoltAnimationStep(character, target)));
+  if (result.success)
+    result.steps.push(targets.map(target => getBoltAnimationStep(character, target)));
   return result;
 }
 
 export function triggerUse(character, targets) {
-  if (targets.length === 0) {
-    game.appendToConsole(i18n.t("messages.invalid-target"));
-    return true;
-  }
   game.appendToConsole(i18n.t("messages.spellcast-success", {
     character: character.displayName,
-    spell: i18n.t("spells.arcane-missiles")
+    spell: i18n.t("spells.arcane-missile")
   }));
-  targets.forEach(target => dealDamageTo(character, target, "arcane-missiles"));
+  targets.forEach(target => dealDamageTo(character, target, "arcane-missile"));
   return true;
 }
 

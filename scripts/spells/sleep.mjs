@@ -1,4 +1,4 @@
-import {isLivingCharacter, refuseTarget} from "./base.mjs";
+import {isLivingCharacter, refuseTarget, soundStep} from "./base.mjs";
 
 export const targetMode = 1;
 
@@ -10,7 +10,14 @@ export function getUseSuccessRate(user, target) {
 }
 
 export function use(character, target) {
-  return isLivingCharacter(target) || refuseTarget(character);
+  if (!isLivingCharacter(target))
+    return refuseTarget(character);
+  return {
+    steps: [
+      { type: "Animation", animation: "use", object: character },
+      soundStep(character, "sleep")
+    ]
+  };
 }
 
 export function triggerUse(character, target) {

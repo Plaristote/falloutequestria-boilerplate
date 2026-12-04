@@ -20,7 +20,7 @@ export function use(character, x, y) {
       game.appendToConsole(i18n.t("messages.out-of-range"));
     return false;
   }
-  return spellCast(difficulty, character, triggerUse);
+  return spellCast(difficulty, character, triggerUse, "teleport");
 }
 
 export function triggerUse(character, x, y) {

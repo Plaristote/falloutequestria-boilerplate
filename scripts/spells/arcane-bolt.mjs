@@ -1,4 +1,4 @@
-import {spellCast, spellSuccessRate, isLivingCharacter, refuseTarget} from "./base.mjs";
+import {spellCast, spellSuccessRate, soundStep, isLivingCharacter, refuseTarget} from "./base.mjs";
 import {getMagicDamage, dealMagicDamage, criticalFailureSelfDamage} from "./helpers/magic.mjs";
 
 const difficulty = 1;
@@ -20,12 +20,16 @@ export function use(character, target) {
     return {
       steps: [
         { type: "Animation", animation: "use", object: character },
+        soundStep(character, "arcane-bolt"),
         getBoltAnimationStep(character, target)
       ]
     };
   }
   return {
-    steps: [{ type: "Animation", animation: "damaged", object: character }],
+    steps: [
+      { type: "Animation", animation: "damaged", object: character },
+      soundStep(character, "failure")
+    ],
     callback: result.callback
   };
 }

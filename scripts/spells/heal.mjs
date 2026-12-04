@@ -15,7 +15,7 @@ export function use(character, target) {
     criticalSuccess: criticalSuccess.bind(null, character, target),
     criticalFailure: criticalFailure.bind(null, character),
     success: triggerUse.bind(null, character, target),
-  });
+  }, "heal");
 }
 
 export function getUseSuccessRate(user, target) {

@@ -26,7 +26,8 @@ export function use(character) {
   return spellCast(
     difficulty[buff.name],
     character,
-    triggerUse
+    triggerUse,
+    "purification"
   );
 }
 

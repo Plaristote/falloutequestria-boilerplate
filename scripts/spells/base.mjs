@@ -100,14 +100,17 @@ export function isLivingCharacter(object) {
   return object.getObjectType() === "Character" && object.isAlive();
 }
 
-// To be returned by `use` when the spell can't be cast on the chosen target
 export function refuseTarget(character) {
   if (character === game.player)
     game.appendToConsole(i18n.t("messages.invalid-target"));
   return false;
 }
 
-export function spellCast(difficulty, character, callbacks) {
+export function soundStep(character, name) {
+  return { type: "Sound", sound: `spells/${name}`, object: character };
+}
+
+export function spellCast(difficulty, character, callbacks, sound) {
   const malus = exhaustion(character);
   let callback;
   let success = false;
@@ -128,9 +131,11 @@ export function spellCast(difficulty, character, callbacks) {
     criticalSuccess: function() { callback = callbacks.criticalSuccess || callbacks.success; },
     criticalFailure: function() { callback = callbacks.criticalFailure; }
   });
-  return {
-    steps: [{ type: "Animation", animation: "use", object: character }],
-    callback,
-    success
-  };
+  const steps = [{ type: "Animation", animation: "use", object: character }];
+
+  if (!success)
+    steps.push(soundStep(character, "failure"));
+  else if (sound)
+    steps.push(soundStep(character, sound));
+  return { steps, callback, success };
 }
