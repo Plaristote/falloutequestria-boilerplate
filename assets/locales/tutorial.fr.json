@@ -42,6 +42,13 @@
       "worldmap": {
         "travel": "Carte du monde",
         "exit-zones": "Zones de sortie"
+      },
+      "noise": {
+        "noise": "Bruit et témoins"
+      },
+      "reputation": {
+        "reputation": "Réputation",
+        "heat": "Recherche"
       }
     }
   }

@@ -42,6 +42,13 @@
       "worldmap": {
         "travel": "World map",
         "exit-zones": "Exit zones"
+      },
+      "noise": {
+        "noise": "Noise and witnesses"
+      },
+      "reputation": {
+        "reputation": "Reputation",
+        "heat": "Heat"
       }
     }
   }
