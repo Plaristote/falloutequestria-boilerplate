@@ -1,12 +1,12 @@
 import {ShopShelf, refillDelay} from "./shopShelf.mjs";
 
 const skillbookDropRates = {
-  "spell-book-medicine":       0.05, // value 190
-  "spell-book-outdoorsman":    0.08, // value 125
-  "spell-book-repair":         0.03, // value 275
-  "spell-book-science":        0.02, // value 500
-  "spell-book-smallGuns":      0.03, // value 250
-  "spell-book-spellcasting":   0.01  // value 340
+  "skill-book-medicine":       0.05, // value 190
+  "skill-book-outdoorsman":    0.08, // value 125
+  "skill-book-repair":         0.03, // value 275
+  "skill-book-science":        0.02, // value 500
+  "skill-book-smallGuns":      0.03, // value 250
+  "skill-book-spellcasting":   0.01  // value 340
 };
 
 export class SpellbookShelf extends ShopShelf {
