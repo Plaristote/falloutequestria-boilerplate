@@ -1,0 +1,10 @@
+{
+    "dialogs": {
+        "thornhoof/weapon-merchant": {
+            "bye": "Nothing, bye.",
+            "entry": "{{npc}}'s the name. Don't let it fool you: my guns are anything but tiny. What do you need ?",
+            "startTrade": "I'm looking for weapons and ammo.",
+            "trade": "With the Herd at our doors, I can't be too picky about customers. Have a look."
+        }
+    }
+}

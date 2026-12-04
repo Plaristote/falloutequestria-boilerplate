@@ -1,0 +1,10 @@
+{
+    "dialogs": {
+        "thornhoof/weapon-merchant": {
+            "bye": "Rien, à plus !",
+            "entry": "Moi, c'est {{npc}}. Ne te fie pas au nom : mes flingues n'ont rien de minuscule. Qu'est-ce qu'il te faut ?",
+            "startTrade": "J'ai besoin d'armes et de munitions.",
+            "trade": "Avec le Troupeau à nos portes, je ne vais pas faire la difficile sur la clientèle. Regarde donc."
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "answers": {
+        "bye": {
+            "text": "bye"
+        },
+        "startTrade": {
+            "state": "trade",
+            "text": "startTrade"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "answers": [
+                "startTrade",
+                "bye"
+            ],
+            "text": "entry"
+        },
+        "trade": {
+            "answers": [
+            ],
+            "hook": "barter",
+            "mood": "smile",
+            "text": "trade"
+        }
+    }
+}
