@@ -1,7 +1,7 @@
 import DialogHelper from "./helpers.mjs";
 
 const DISTANCE_SETTINGS = ["close", "medium", "far"];
-const SUPPORT_STYLES    = ["fire-support", "suppressing-fire"];
+const SUPPORT_STYLES    = ["fire-support", "suppressing-fire", "finisher"];
 const TARGET_ATTITUDES  = ["tactician", "predator", "opportunist"];
 
 export default class CompanionDialog extends DialogHelper {

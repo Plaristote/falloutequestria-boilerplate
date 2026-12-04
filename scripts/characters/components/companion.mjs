@@ -59,13 +59,15 @@ export class CompanionCharacter extends CharacterBehaviour {
     this.party.removeCharacter(this.model);
   }
 
-  onPartyJoined() {
+  onPartyJoined(party) {
+    super.onPartyJoined(party);
     this.rememberHome();
     this.model.attacksOnSight = false;
     this.playerStalking();
   }
 
-  onPartyLeft() {
+  onPartyLeft(party) {
+    super.onPartyLeft(party);
     this.model.attacksOnSight = true;
     this.model.tasks.removeTask("playerStalking");
   }
@@ -99,7 +101,8 @@ export class CompanionCharacter extends CharacterBehaviour {
       const distanceSetting = this.model.getVariable("stalkingSetting", "medium");
 
       this.model.tasks.addTask("playerStalking", 3000 + Math.random() * 7000);
-      this.followPlayer(StalkingDistances[distanceSetting]);
+      if (!this.scavenger.isFetching)
+        this.followPlayer(StalkingDistances[distanceSetting]);
     }
   }
 }

@@ -1,17 +1,10 @@
-import {getCompanionStrategy, DEFAULT_COMPANION_STRATEGY,
-        getCompanionDistance, DEFAULT_COMPANION_DISTANCE} from "./strategies.mjs";
-import {DEFAULT_ATTITUDE} from "../combat/target-attitudes.mjs";
+import {getCompanionDistance, DEFAULT_COMPANION_DISTANCE} from "./strategies.mjs";
 import TargetSelector from "./target-selector.mjs";
-
-function overrideGetter(target, propertyName, getter) {
-  Object.defineProperty(target, propertyName, { get: getter, configurable: true });
-}
 
 export default class CompanionFighterComponent {
   constructor(script) {
     this.model = script.model;
     this.script = script;
-    this._attached = false;
   }
 
   attach() {
