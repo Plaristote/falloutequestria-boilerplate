@@ -85,8 +85,10 @@ export default class extends QuestHelper {
 
     if (currentCase.x >= 16 && currentCase.x <= 18
      && currentCase.y >= 8  && currentCase.y <= 9) {
-      this.model.setVariable("reachedCapital", 1);
-      game.appendToConsole(this.tr("signal-update"));
+      if (!this.model.hasVariable("reachedCapital")) {
+        this.model.setVariable("reachedCapital", 1);
+        game.appendToConsole(this.tr("signal-update"));
+      }
     } else if (currentCase.x >= 13 && currentCase.x <= 30
             && currentCase.y >= 14 && currentCase.y <= 22) {
       if (!this.model.hasVariable("foundSignal")) {

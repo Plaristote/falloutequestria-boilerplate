@@ -28,7 +28,7 @@ function initializeGuardPost(guard) {
   }
 }
 
-class Mercenary extends GuardBehaviour {
+export default class Mercenary extends GuardBehaviour {
   constructor(model) {
     super(model);
     this.guardComponent = new GuardComponent(this);
@@ -108,8 +108,4 @@ class Mercenary extends GuardBehaviour {
     if (this.isNightShifter())
       console.log("GUARD TASK triggered on night shifter");
   }
-}
-
-export function create(model) {
-  return new Mercenary(model);
 }

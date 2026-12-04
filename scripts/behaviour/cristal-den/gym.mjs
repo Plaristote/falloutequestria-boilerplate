@@ -6,7 +6,6 @@ function onChampionTitleAcquired() {
   game.player.statistics.togglePerk("boxingChampion", true);
 }
 
-// Prize for beating boxer-1 ... boxer-4. The last one is the title fight.
 const fightPrizes = [150, 250, 400, 800];
 
 export class Gym {
@@ -106,12 +105,10 @@ export class Gym {
     this.model.setVariable("winCount", value);
   }
 
-  // Every boxer of the gym, dead or alive: the title is won by getting through all of them.
   get boxerCount() {
     return this.model.find("boxer-*").length;
   }
 
-  // The title is awarded once, when the player is done with the last boxer.
   checkChampionTitle() {
     if (this.model.hasVariable("championTitleAwarded"))
       return ;

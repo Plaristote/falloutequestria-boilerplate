@@ -1,4 +1,5 @@
 import {QuestHelper} from "../helpers.mjs";
+import {isLaurieDead} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
 export default class extends QuestHelper {
   initialize() {
@@ -22,7 +23,9 @@ export default class extends QuestHelper {
       text += "<br><br>";
     }
     if (this.model.isObjectiveCompleted("convince-laurie")) {
-      text += this.model.tr("description-laurie-convinced");
+      text += this.model.tr(this.model.hasVariable("convincedReplacement")
+        ? "description-leader-convinced"
+        : "description-laurie-convinced");
       text += "<br><br>";
     }
     if (this.model.isObjectiveCompleted("steel-rangers-shipment") || this.model.isObjectiveCompleted("lead-caravan")) {
@@ -50,9 +53,19 @@ export default class extends QuestHelper {
     return text;
   }
 
+  get caravanLeaderObjectiveLabel() {
+    return this.tr(isLaurieDead() ? "convince-caravan-leader" : "convince-laurie");
+  }
+
+  refreshCaravanLeaderObjective() {
+    if (this.model.hasObjective("convince-laurie") && !this.model.isObjectiveCompleted("convince-laurie"))
+      this.model.addObjective("convince-laurie", this.caravanLeaderObjectiveLabel);
+  }
+
   onCaravanFailure() {
     if (this.caravanInProgress) {
       this.model.unsetVariable("started");
+      this.model.unsetVariable("goldenHerdAmbush");
       this.model.failed = true;
     }
   }
@@ -89,7 +102,7 @@ export default class extends QuestHelper {
     switch (name) {
     case "convince-narbi-fargo":
     case "convince-laurie":
-      this.model.addObjective("convince-laurie", this.tr("convince-laurie"));
+      this.model.addObjective("convince-laurie", this.caravanLeaderObjectiveLabel);
       break ;
     case "lead-caravan":
       this.model.addObjective("report", this.tr("report-to-silvertide"));

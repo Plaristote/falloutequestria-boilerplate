@@ -8,6 +8,10 @@ function gaveUpSentinel(model) {
 }
 
 export default class Rathian extends CompanionCharacter {
+  get canSplitUp() {
+    return false;
+  }
+
   get freeTrade() {
     return false;
   }
