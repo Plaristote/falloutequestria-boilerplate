@@ -81,6 +81,6 @@ export function recoverStolenGoods() {
     });
   });
   if (recovered > 0)
-    game.appendToConsole(i18n.t("incidents.effects.stolen-recovered"));
+    game.log({ category: "alert", text: i18n.t("incidents.effects.stolen-recovered") });
   return recovered;
 }

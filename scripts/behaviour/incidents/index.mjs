@@ -607,7 +607,7 @@ export function serveSentence(jail) {
   (jail?.pardonedFactions || []).forEach(faction => factions.add(faction));
   factions.forEach(faction => {
     if (pardon(faction))
-      game.appendToConsole(i18n.t("incidents.effects.pardoned", { faction: factionLabel(faction) }));
+      game.log({ category: "alert", text: i18n.t("incidents.effects.pardoned", { faction: factionLabel(faction) }) });
   });
 }
 
@@ -631,6 +631,6 @@ function announce(incident, reason, witnesses, faction, reputation, heat, effect
   } else if (!faction) {
     key += "-no-faction";
   }
-  game.appendToConsole(i18n.t(key, params));
-  effects.forEach(effect => game.appendToConsole(i18n.t(`incidents.effects.${effect}`, params)));
+  game.log({ category: "alert", text: i18n.t(key, params) });
+  effects.forEach(effect => game.log({ category: "alert", text: i18n.t(`incidents.effects.${effect}`, params) }));
 }
