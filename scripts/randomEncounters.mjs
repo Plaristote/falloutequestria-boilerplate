@@ -3,6 +3,7 @@ import {skillCheck} from "./cmap/helpers/checks.mjs";
 import OutdoorsCheck from "./worldmap/outdoorsCheck.mjs";
 import {generateHostileEncounter} from "./worldmap/hostileEncounters.mjs";
 import {generateEncounterLevel} from "./worldmap/encounterLevels.mjs";
+import goldenHerdWarParty from "./worldmap/goldenHerdWarParty.mjs";
 import {onSpecialEncounterOccured, availableSpecialEncounters} from "./worldmap/specialEncounters.mjs";
 
 const RandomEncounterChart = {
@@ -82,7 +83,7 @@ export class RandomEncounterComponent {
   hostileEncounterProbabilities() {
     const zones = game.worldmap.getCurrentZones();
     if (zones.indexOf("golden-horde-siege") >= 0)
-      return [3200, 5000];
+      return [3200, 6800];
     else if (zones.indexOf("capital-surroundings") >= 0)
       return [3200, 4500];
     return [3200, 4000];
@@ -92,7 +93,7 @@ export class RandomEncounterComponent {
     const zones = game.worldmap.getCurrentZones();
     let hours = 12;
     if (zones.indexOf("golden-horde-siege") >= 0)
-      hours = 5;
+      hours = 3;
     else if (zones.indexOf("capital-surroundings") >= 0)
       hours = 8;
     return 60 * 60 * hours;
@@ -155,5 +156,33 @@ export class RandomEncounterComponent {
       });
     }
     return true;
+  }
+}
+
+export class RandomEncounterComponentWithQuestsEvents extends RandomEncounterComponent {
+  outdoorsTick(minutes) {
+    if (game.getVariable("enable-encounters") == true && this.shouldForceGoldenHerdEncounter())
+      return this.triggerGoldenHerdEncounter();
+    return super.outdoorsTick(minutes);
+  }
+
+  shouldForceGoldenHerdEncounter() {
+    return !game.hasVariable("goldenHerdSiegeContact")
+        && !game.worldmap.getCurrentCity()
+        && game.worldmap.getCurrentZones().indexOf("golden-horde-siege") >= 0;
+  }
+
+  triggerGoldenHerdEncounter() {
+    const parties = [goldenHerdWarParty(6)];
+    const avoidable = new OutdoorsCheck(game.playerParty, parties);
+
+    game.setVariable("goldenHerdSiegeContact", 1);
+    game.setVariable("lastHostileEncounter", game.timeManager.getTimestamp());
+    avoidable.run();
+    game.randomEncounters.prepareEncounter(generateEncounterLevel(), {
+      "optional": avoidable.success,
+      "title":    encounterTitleForParties(parties),
+      "parties":  parties
+    });
   }
 }

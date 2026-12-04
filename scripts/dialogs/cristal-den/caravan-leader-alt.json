@@ -1,0 +1,233 @@
+{
+    "answers": {
+        "caravan-start": {
+            "hook": "startCaravan",
+            "text": "caravan-start"
+        },
+        "caravan-cancel": {
+            "text": "caravan-cancel"
+        },
+        "expedition-start": {
+            "availableHook": "canStartExpeditionToday",
+            "hook": "startExpedition",
+            "text": "expedition-start"
+        },
+        "expedition-cancel": {
+            "text": "expedition-cancel"
+        },
+        "expedition-continue": {
+            "hook": "continueExpedition",
+            "text": "expedition-continue"
+        },
+        "expedition-camp": {
+            "hook": "campBeforeContinuing",
+            "text": "expedition-camp"
+        },
+        "expedition-retreat": {
+            "availableHook": "canRetreatFromExpedition",
+            "hook": "retreatFromExpedition",
+            "text": "expedition-retreat"
+        },
+        "expedition-in-progress-exit": {
+            "text": "expedition-in-progress-exit"
+        },
+        "expedition-debrief-perception": {
+            "availableHook": "canNoticeGhoulsFledFromShadowPony",
+            "state": "expedition-debrief-confirmed",
+            "text": "expedition-debrief-perception"
+        },
+        "expedition-debrief-generic": {
+            "state": "expedition-debrief-noticed",
+            "text": "expedition-debrief-generic"
+        },
+        "thornhoof-caravan-go-now": {
+            "hook": "thornhoofCaravanGoNow",
+            "text": "thornhoof-caravan-go-now"
+        },
+        "thornhoof-caravan-go-later": {
+            "text": "thornhoof-caravan-go-later"
+        },
+        "talk-about-thornhoof-caravan": {
+            "availableHook": "thornhoofCaravanCanBringUp",
+            "hook": "onThornhoofCaravan",
+            "text": "talk-about-thornhoof-caravan"
+        },
+        "ask-join-caravan": {
+            "availableHook": "canJoinCaravan",
+            "hook": "onJoinCaravan",
+            "text": "ask-join-caravan"
+        },
+        "ask-join-expedition": {
+            "availableHook": "canJoinExpedition",
+            "hook": "onJoinExpedition",
+            "text": "ask-join-expedition"
+        },
+        "ask-about-ghoul-hunt-aftermath": {
+            "availableHook": "hasPendingExpeditionDebrief",
+            "state": "expedition-debrief",
+            "text": "ask-about-ghoul-hunt-aftermath"
+        },
+        "tell-laurie-ghoul-threat-resolved": {
+            "availableHook": "canReportGhoulThreatResolved",
+            "state": "expedition-threat-resolved",
+            "text": "tell-laurie-ghoul-threat-resolved"
+        },
+        "about-joining": {
+            "state": "about-joining-answer",
+            "text": "about-joining",
+            "availableHook": "!canJoinCaravan"
+        },
+        "entry-exit": {
+            "text": "entry-exit"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "join-caravan": {
+            "answers": [
+                "caravan-start",
+                "caravan-cancel"
+            ],
+            "text": "join-caravan"
+        },
+        "caravan-later": {
+            "answers": [],
+            "text": "caravan-later"
+        },
+        "too-many-failures": {
+            "answers": [],
+            "mood": "angry",
+            "text": "too-many-failures"
+        },
+        "way-back": {
+            "answers": [
+                "caravan-start",
+                "caravan-cancel"
+            ],
+            "text": "way-back"
+        },
+        "reward": {
+            "answers": [],
+            "hook": "giveReward",
+            "mood": "smile",
+            "text": "reward"
+        },
+        "ranaway": {
+            "answers": [],
+            "text": "ranaway"
+        },
+        "ranawayReward": {
+            "answers": [],
+            "text": "ranawayReward"
+        },
+        "wipedout": {
+            "answers": [],
+            "mood": "sad",
+            "text": "wipedout"
+        },
+        "join-expedition": {
+            "answers": [
+                "expedition-start",
+                "expedition-cancel"
+            ],
+            "hook": "onEnterJoinExpedition",
+            "text": "join-expedition"
+        },
+        "too-many-expedition-failures": {
+            "answers": [],
+            "mood": "angry",
+            "text": "too-many-expedition-failures"
+        },
+        "expedition-in-progress": {
+            "answers": [
+                "expedition-continue",
+                "expedition-camp",
+                "expedition-retreat",
+                "expedition-in-progress-exit"
+            ],
+            "hook": "onEnterExpeditionInProgress",
+            "mood": "dubious",
+            "text": "expedition-in-progress"
+        },
+        "expedition-debrief": {
+            "answers": [
+                "expedition-debrief-perception",
+                "expedition-debrief-generic"
+            ],
+            "mood": "dubious",
+            "text": "expedition-debrief"
+        },
+        "expedition-debrief-confirmed": {
+            "answers": [],
+            "hook": "startGhoulExpeditionQuestForReal",
+            "mood": "dubious",
+            "text": "expedition-debrief-confirmed"
+        },
+        "expedition-debrief-noticed": {
+            "answers": [],
+            "hook": "startGhoulExpeditionQuestForReal",
+            "mood": "dubious",
+            "text": "expedition-debrief-noticed"
+        },
+        "expedition-reward": {
+            "answers": [],
+            "hook": "giveExpeditionReward",
+            "mood": "smile",
+            "text": "expedition-reward"
+        },
+        "expedition-ranaway": {
+            "answers": [],
+            "text": "expedition-ranaway"
+        },
+        "expedition-ranawayReward": {
+            "answers": [],
+            "text": "expedition-ranawayReward"
+        },
+        "expedition-wipedout": {
+            "answers": [],
+            "mood": "sad",
+            "text": "expedition-wipedout"
+        },
+        "thornhoof-caravan/accept-approved": {
+            "answers": [
+                "thornhoof-caravan-go-now",
+                "thornhoof-caravan-go-later"
+            ],
+            "hook": "thornhoofCaravanAccepted",
+            "text": "thornhoof-caravan/accept-approved"
+        },
+        "thornhoof-caravan/waiting-to-go": {
+            "answers": [
+                "thornhoof-caravan-go-now",
+                "thornhoof-caravan-go-later"
+            ],
+            "text": "thornhoof-caravan/waiting-to-go"
+        },
+        "entry": {
+            "answers": [
+                "talk-about-thornhoof-caravan",
+                "ask-join-caravan",
+                "ask-join-expedition",
+                "ask-about-ghoul-hunt-aftermath",
+                "tell-laurie-ghoul-threat-resolved",
+                "about-joining",
+                "entry-exit"
+            ],
+            "text": "entry"
+        },
+        "about-joining-answer": {
+            "answers": [],
+            "text": "about-joining-answer"
+        },
+        "expedition-threat-resolved": {
+            "answers": [],
+            "hook": "onReportGhoulThreatResolved",
+            "mood": "smile",
+            "text": "expedition-threat-resolved"
+        },
+        "thornhoof-caravan/need-approval": {
+            "answers": [],
+            "text": "thornhoof-caravan/need-approval"
+        }
+    }
+}

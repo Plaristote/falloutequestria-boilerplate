@@ -1,6 +1,7 @@
 {
   "quests": {
     "cristal-den/ghoulExpedition": {
+      "report-to-caravan-leader": "Talk to the caravan leader",
       "title": "Something in the Dark",
       "description": "The ghouls roaming the desert near the capital ruins aren't just wandering, they're fleeing something. Whatever's chasing them out of the ruins needs to be found, and dealt with.",
       "desc-foundClues": "You found information on the origins of the creature, called a Shadow Pony. They were created in the Umbridge Lab, from remains of King Sombra.",

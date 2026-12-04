@@ -181,6 +181,7 @@
         "thornhoof-caravan/about-escort": {
             "answers": [
             ],
+            "hook": "onEnterAboutEscort",
             "text": "thornhoof-caravan/about-escort"
         },
         "thornhoof-caravan/convinced": {

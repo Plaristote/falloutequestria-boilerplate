@@ -1,4 +1,5 @@
 import {QuestHelper} from "../helpers.mjs";
+import {isLaurieDead, isFargoDead} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
 const monsterCount = 5;
 const clueCount = 4;
@@ -85,9 +86,9 @@ export default class extends QuestHelper {
     }
     if (this.killCount >= monsterCount) {
       objectives.push({
-        label: this.model.tr("report-to-laurie"),
+        label: this.model.tr(isLaurieDead() ? "report-to-caravan-leader" : "report-to-laurie"),
         success: this.model.isObjectiveCompleted("report-to-laurie"),
-        failed: !this.model.isObjectiveCompleted("report-to-laurie") && game.getCharacter("cristal-den/caravan-leader").isAlive()
+        failed: !this.model.isObjectiveCompleted("report-to-laurie") && isLaurieDead() && isFargoDead()
       });
     }
     return objectives;

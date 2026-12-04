@@ -1,4 +1,5 @@
 import {CharacterBehaviour} from "../character.mjs";
+import {caravanMasterName, onCaravanLeaderDied} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
 function caravanForceNextDestination(value) {
   const weekDay = game.timeManager.weekDay;
@@ -24,7 +25,17 @@ export default class extends CharacterBehaviour {
   get dialog() {
     if (game.script.caravan.hasCaravan)
       return null;
-    return "cristal-den/caravan-leader";
+    return this.dialogName;
+  }
+
+  get dialogName() {
+    return "cristal-den/caravan-leader-alt";
+  }
+
+  onDied() {
+    if (this.model.objectName.indexOf(caravanMasterName) == 0)
+      onCaravanLeaderDied();
+    super.onDied();
   }
 
   get nextCaravanDestination() {
@@ -50,6 +61,12 @@ export default class extends CharacterBehaviour {
 
   set nextCaravanDestination(value) {
     caravanForceNextDestination(value);
+  }
+
+  startGhoulHunterExpedition() {
+    game.script.ghoulHunterExpedition.startExpedition(
+      game.worldmap.getCurrentCity().name
+    );
   }
 
   startCaravan() {

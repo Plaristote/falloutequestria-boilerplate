@@ -1,6 +1,8 @@
 {
   "quests": {
     "thornhoof/caravan": {
+      "convince-caravan-leader": "Convaincre le chef caravanier.",
+      "description-leader-convinced": "Tu as ensuite dû trouver une escorte pour la caravane. Laurie disparue, la relève a accepté de la mener, et s'est occupée de réunir une équipe pour toi.",
       "title": "Préparez-vous pour le fauteuil",
       "lead-caravan": "Mène une caravane du Havre Cristallin jusqu'à Thronhoof.",
       "convince-narbi-fargo": "Convaincre Narbi Fargo d'envoyer une caravane.",

@@ -1,6 +1,6 @@
 import ThornhoofCaravanComponent from "./thornhoof-caravan-leader.mjs";
 
-class Dialog extends ThornhoofCaravanComponent {
+export default class extends ThornhoofCaravanComponent {
   constructor(dialog) {
     super(dialog);
     this.dialog = dialog;
@@ -238,8 +238,4 @@ class Dialog extends ThornhoofCaravanComponent {
     }
     return this.dialog.tr("expedition-reward", { pendingReward: rewarded });
   }
-}
-
-export function create(dialog) {
-  return new Dialog(dialog);
 }

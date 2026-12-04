@@ -1,6 +1,8 @@
 {
   "quests": {
     "thornhoof/caravan": {
+      "convince-caravan-leader": "Convince the caravan leader to lead the caravan.",
+      "description-leader-convinced": "You then had to find a team to escort the caravan. With Laurie gone, her replacement accepted to lead it, and took care of rounding up a team for you.",
       "title": "Break the siege of Thornhoof",
       "lead-caravan": "Lead a caravan from Crystal Den to Thornhoof",
       "convince-narbi-fargo": "Convince Narbi Fargo to send a caravan.",

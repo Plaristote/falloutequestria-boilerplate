@@ -1,6 +1,8 @@
 {
     "dialogs": {
         "cristal-den/brian-fargo": {
+            "thornhoof-caravan/about-escort-without-laurie": "Va voir le chef des caravanes à l'entrée de la ville. Il préparera le personnel pour le voyage et vous partirez ensemble.",
+            "work-ghoul-hunter-start-without-laurie": "Va voir le chef des caravanes en poste à l'entrée de la ville. Et essaye de pas crever, là-bas. Les mercenaires parlent, et une recrue morte, c'est mauvais pour les affaires.",
             "about-celestial-device": "Un quoi ? Putain, je sais pas ce que tu cherche, et je m'en tape. Dégage de mon bureau.",
             "about-place": "C'est quoi ce… tu sais pas lire, ou quoi ? Putain, mais dégage d'ici, j'ai pas que ça à foutre ! Allez, sors de là !\t",
             "accept-investigate-unhaus": "Je vais voir ce que je peux trouver.",

@@ -1,4 +1,4 @@
-import {RandomEncounterComponent} from "./randomEncounters.mjs";
+import {RandomEncounterComponentWithQuestsEvents} from "./randomEncounters.mjs";
 import Caravan from "./caravan.mjs";
 import GhoulHunterExpedition from "./behaviour/cristal-den/ghoulHunterExpedition.mjs";
 import SlaveConvoy from "./behaviour/cristal-den/slaveConvoy.mjs";
@@ -15,7 +15,7 @@ function contains(array, faction1, faction2) {
   return array.indexOf(faction1) >= 0 && array.indexOf(faction2) >= 0;
 }
 
-export default class extends RandomEncounterComponent {
+export default class extends RandomEncounterComponentWithQuestsEvents {
   constructor(model) {
     super(model);
     this.caravan = new Caravan;

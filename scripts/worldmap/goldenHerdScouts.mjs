@@ -1,7 +1,7 @@
 import {generateGear} from "../equipments/golden-herd.mjs";
 
 export default function (difficultyRoll) {
-  const count = Math.ceil(Math.random() * (difficultyRoll / 10));
+  const count = Math.max(2, Math.ceil(Math.random() * (difficultyRoll / 10)));
   const list = [];
 
   for (let i = 0 ; i < count ; ++i) {

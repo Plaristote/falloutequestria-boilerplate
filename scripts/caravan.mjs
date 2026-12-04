@@ -1,10 +1,15 @@
 import {isJinxed, getValueFromRange} from "./behaviour/random.mjs";
 import {generateHostileEncounter} from "./worldmap/hostileEncounters.mjs";
+import {isLaurieDead} from "./behaviour/cristal-den/caravanLeadership.mjs";
+import goldenHerdWarParty from "./worldmap/goldenHerdWarParty.mjs";
 import {generateEncounterLevel} from "./worldmap/encounterLevels.mjs";
 import loadCaravansIntoLevel from "./worldmap/caravanEncounterPlacement.mjs";
 import inventoryCaravaneer, {inventoryFighter} from "./equipments/caravaneers.mjs";
 
 const caravanPartyName = "caravan-escort";
+
+const goldenHerdAmbushRatio = 0.9; // TODO should depend on whether the Herd was vainquished or not
+const goldenHerdAmbushSize = 12;
 
 function shouldHaveEncounter() {
   if (!isJinxed(game.player))
@@ -65,7 +70,7 @@ function distanceAtPoint(path, positionIt) {
 }
 
 function findCurrentPathSegment(path, distanceTraveled) {
-  for (let i = 0; i < distanceAtPoint.length - 1; i++) {
+  for (let i = 0; i < path.length - 1; i++) {
     if (distanceTraveled >= distanceAtPoint(path, i) &&
         distanceTraveled <= distanceAtPoint(path, i + 1)) {
       return i;
@@ -100,6 +105,10 @@ function thornhoofPath() {
 export default class CaravanProcess {
   get variableStore() {
     return game;
+  }
+
+  get isSubclass() {
+    return this.variableStore !== game;
   }
 
   get hasCaravan() {
@@ -191,7 +200,6 @@ export default class CaravanProcess {
   startCaravan(fromCity, targetCity) {
     let path = [fromCity, targetCity];
 
-    // Thornhoof Caravan Quest handler for the first of the two caravan steps
     if (fromCity == "steel-ranger-bunker" && targetCity == "thornhoof")
       return this.startCaravanWithPath(path);
 
@@ -239,12 +247,27 @@ export default class CaravanProcess {
       this.onCaravanFailure();
   }
 
+  get thornhoofQuest() {
+    const quest = game.quests.getQuest("thornhoof/caravan");
+    return !this.isSubclass && quest?.script?.caravanInProgress ? quest : null;
+  }
+
+  get pendingGoldenHerdAmbushAt() {
+    const quest = this.thornhoofQuest;
+
+    if (!quest || this.goingTo !== "thornhoof" || quest.hasVariable("goldenHerdAmbush"))
+      return null;
+    return this.duration * goldenHerdAmbushRatio;
+  }
+
   triggerNextStep() {
     const durationLeft = this.duration - this.currentDuration;
     const randomDuration = function() { return Math.random() * (60 * 20); };
     const spareDuration = 60 * 7;
+    const ambushAt = this.pendingGoldenHerdAmbushAt;
     let stepDuration = spareDuration;
-    let withEncounter = false;
+    let goldenHerdAmbush = false;
+    let arrived = false;
 
     console.log("Caravan.triggerNextStep", this.duration, this.currentDuration, game.getVariable("caravanDurationAt", 0), durationLeft);
     while (stepDuration < durationLeft) {
@@ -252,10 +275,22 @@ export default class CaravanProcess {
       if (shouldHaveEncounter())
         break ;
     }
-    this.currentDuration += Math.min(stepDuration, durationLeft);
-    game.asyncAdvanceTime(stepDuration, () => {
+    if (ambushAt !== null && this.currentDuration + stepDuration >= ambushAt) {
+      goldenHerdAmbush = true;
+      stepDuration = Math.max(0, ambushAt - this.currentDuration);
+      this.currentDuration += stepDuration;
+    } else if (stepDuration >= durationLeft) {
+      arrived = true;
+      stepDuration = durationLeft;
+      this.currentDuration = this.duration;
+    } else {
+      this.currentDuration += stepDuration;
+    }
+    game.asyncAdvanceTime(Math.max(1, Math.round(stepDuration)), () => {
       this.updateWorldmapPosition();
-      if (this.currentDuration < durationLeft)
+      if (goldenHerdAmbush)
+        this.onGoldenHerdAmbush();
+      else if (!arrived)
         this.onHostileEncounter();
       else
         this.onDestinationReached();
@@ -308,8 +343,17 @@ export default class CaravanProcess {
   }
 
   onHostileEncounter() {
-    const parties = generateHostileEncounter();
+    this.startCaravanEncounter(generateHostileEncounter());
+  }
 
+  onGoldenHerdAmbush() {
+    this.thornhoofQuest.setVariable("goldenHerdAmbush", 1);
+    this.startCaravanEncounter([goldenHerdWarParty(goldenHerdAmbushSize)], () => {
+      game.diplomacy.setAsEnemy(true, "golden-herd", "cristal-den");
+    });
+  }
+
+  startCaravanEncounter(parties, onReady) {
     game.randomEncounters.startEncounter(generateEncounterLevel(), {
       title: "caravan-attack",
       parties: parties,
@@ -317,6 +361,8 @@ export default class CaravanProcess {
         level.insertPartyIntoZone(this.party, "encounter-zone-2");
         if (this.caravanCount > 0)
           loadCaravansIntoLevel(this.caravanCount);
+        if (onReady)
+          onReady();
       }
     });
   }
@@ -347,12 +393,18 @@ export default class CaravanProcess {
   }
 
   get withCaravanLeader() {
+    if (isLaurieDead())
+      return false;
     if (game.quests.getQuest("thornhoof/caravan")?.script?.caravanInProgress)
       return true;
     return this.variableStore.getVariable("withCaravanLeader", 0) == 1;
   }
 
   get escortMembersCount() {
+    if (this.goingTo == "thornhoof" || this.goingTo == "seel-range-bunker") {
+      if (this.thornhoofQuest?.isObjectiveCompleted("convince-narbi-fargo"))
+        return 6;
+    }
     return 4;
   }
 
@@ -368,7 +420,7 @@ export default class CaravanProcess {
         character = level.factory().generateCharacter("caravan-leader", "cristal-den/caravan-leader-alt");
         character.setScript("cristal-den/caravan-leader-alt");
       } else {
-        return { "sheet": "cristal-den/caravan-leader-alt", "inventory": inventoryFighter }
+        return { "sheet": "cristal-den/caravan-leader-alt", "script": "cristal-den/caravan-leader-alt.mjs", "inventory": inventoryFighter }
       }
     }
     return character || this.defaultCaravanLeader;

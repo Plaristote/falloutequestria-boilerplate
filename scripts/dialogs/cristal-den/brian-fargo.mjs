@@ -1,5 +1,6 @@
 import {skillCheck} from "../../cmap/helpers/checks.mjs";
 import {requireQuest, QuestFlags} from "../../quests/helpers.mjs";
+import {isLaurieDead} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
 class Dialog {
   constructor(dialog) {
@@ -78,6 +79,8 @@ class Dialog {
 
   onAcceptedGhoulHunterWork() {
     game.setVariable("fargo-ghoul-hunter-on", 1);
+    if (isLaurieDead())
+      return {textKey: "work-ghoul-hunter-start-without-laurie"};
   }
 
   getChangelingQuest() {
@@ -95,6 +98,10 @@ class Dialog {
 
   hasFoundUnhausSecretButNotToldFargo() {
     return this.hasFoundChangelingHive() && !game.getVariable("toldFargoAboutChangelings");
+  }
+
+  revealUnhaus() {
+    game.worldmap.revealCity("unhaus");
   }
 
   acceptInvestigateUnhausQuest() {
@@ -120,6 +127,11 @@ class Dialog {
     }
     // TODO changeling detection spell quest ?
     //requireQuest("cristal-den/changelingDetectionSpell");
+  }
+
+  onEnterAboutEscort() {
+    if (isLaurieDead())
+      return {textKey: "thornhoof-caravan/about-escort-without-laurie", mood: "sad"};
   }
 
   hasThornhoofCaravanQuest() {

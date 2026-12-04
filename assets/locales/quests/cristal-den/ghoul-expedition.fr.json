@@ -1,6 +1,7 @@
 {
   "quests": {
     "cristal-den/ghoulExpedition": {
+      "report-to-caravan-leader": "Parler au chef caravanier",
       "title": "Tapis dans la pénombre",
       "description": "Les goules férales qui rôdent autour de la capitale ne sont pas juste en train de rôder, elles fuient quelque chose. Quelque soit les créatures qui les chassent hors des ruines, elles doivent être éliminées.",
       "desc-foundClues": "Tu as trouvé des informations sur l'origine des créatures, appelées Poneys des Ombres, et crées dans le laboratoire Ombrage à partir des restes du Roi Sombra.",

@@ -5,4 +5,9 @@ export class BrianFargo extends CharacterBehaviour {
     super(model);
     this.dialog = "cristal-den/brian-fargo";
   }
+
+  onDied() {
+    game.setVariable("brianFargoDead", 1);
+    super.onDied();
+  }
 }

@@ -1,6 +1,8 @@
 {
     "dialogs": {
         "cristal-den/brian-fargo": {
+            "thornhoof-caravan/about-escort-without-laurie": "Go see the leader in post at the entrance of town. They'll prepare a caravan.",
+            "work-ghoul-hunter-start-without-laurie": "Go see whoever's managing the caravans at the entrance of town. And try not to die out there. Mercs talk, and a dead recruit is bad for business.",
             "about-celestial-device": "A fuckin what ? Look, I don't know what you want, and I don't care. Get out of my office.",
             "about-place": "What the… you don't know where you are ? Do you even know how to read ? Get the fuck out of here ! Go !",
             "accept-investigate-unhaus": "I'll look into it.",
