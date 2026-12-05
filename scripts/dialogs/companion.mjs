@@ -335,8 +335,10 @@ export default class CompanionDialog extends DialogHelper {
         return this.equipItemsForSlot(slot, this.tr("companion.equip-no-ammo", { item: i18n.t(`items.${item.displayName}`) }));
     }
     inventory.equipItem(item, slot);
-    if (typeof item.script.onReloaded == "function")
-      item.script.onReloaded();
+    const equipped = inventory.getEquippedItem(slot);
+
+    if (equipped && typeof equipped.script.onReloaded == "function")
+      equipped.script.onReloaded();
     return this.entryDialog();
   }
 }
