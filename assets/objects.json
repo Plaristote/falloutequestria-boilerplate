@@ -6,7 +6,7 @@
         "sprite": "misc",
         "type": "ammo",
         "value": 4,
-        "weight": 0
+        "weight": 0.001
     },
     "40mm-grenade-ammo": {
         "icon": "40mm-grenade-ammo.png",
@@ -15,7 +15,7 @@
         "sprite": "misc",
         "type": "ammo",
         "value": 15,
-        "weight": 1
+        "weight": 0.35
     },
     "5.56-ammo": {
         "icon": "556-ammo.webp",
@@ -24,7 +24,7 @@
         "sprite": "misc",
         "type": "ammo",
         "value": 4,
-        "weight": 0
+        "weight": 0.001
     },
     "9mm-ammo": {
         "icon": "9mm-bullets.png",
@@ -33,7 +33,7 @@
         "sprite": "misc",
         "type": "ammo",
         "value": 3,
-        "weight": 0
+        "weight": 0.001
     },
     "agility-potion": {
         "icon": "healthPotion.webp",
@@ -42,7 +42,7 @@
         "sprite": "health-potion",
         "type": "consommables",
         "value": 1,
-        "weight": 1
+        "weight": 0.05
     },
     "apple-cider": {
         "icon": "apple-cider.png",
@@ -51,7 +51,7 @@
         "sprite": "bottle",
         "type": "consommables",
         "value": 10,
-        "weight": 1
+        "weight": 0.8
     },
     "apple-whiskey": {
         "icon": "apple-whiskey.png",
@@ -60,7 +60,7 @@
         "sprite": "bottle",
         "type": "consommables",
         "value": 25,
-        "weight": 1
+        "weight": 0.8
     },
     "armor-bid-ailments-treatment": {
         "icon": "armor-bid-treatment.png",
@@ -69,11 +69,11 @@
         "sprite": "health-potion",
         "type": "consommables",
         "value": 15,
-        "weight": 1
+        "weight": 0.05
     },
     "assault-rifle": {
         "icon": "assault-rifle.webp",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "assault-rifle.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -96,7 +96,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 45,
-        "weight": 3
+        "weight": 0.4
     },
     "bottlecaps": {
         "icon": "caps.png",
@@ -136,7 +136,7 @@
         "sprite": "misc",
         "type": "keys",
         "value": null,
-        "weight": null
+        "weight": 0
     },
     "celestial-device-blueprints": {
         "icon": "blueprints.png",
@@ -144,7 +144,7 @@
         "sprite": "misc",
         "type": "quests",
         "value": 0,
-        "weight": 1
+        "weight": 0.2
     },
     "celestial-device-mra": {
         "icon": "celestial-device-arm.png",
@@ -170,11 +170,11 @@
         "sprite": "knife",
         "type": "weapon",
         "value": 95,
-        "weight": 1
+        "weight": 0.5
     },
     "combat-shotgun": {
         "icon": "combat-shotgun.webp",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "combat-shotgun.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -200,7 +200,7 @@
     "crystal-companion": {
         "icon": "crystal-charged.webp",
         "isGroupable": true,
-        "sprite": "",
+        "sprite": "misc",
         "type": "quests",
         "value": 10,
         "weight": 2
@@ -234,7 +234,7 @@
     },
     "dynamite": {
         "icon": "dynamite.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "dynamite.mjs",
         "sprite": "dynamite",
         "type": "weapon",
@@ -256,7 +256,7 @@
         "sprite": "misc",
         "type": "ammo",
         "value": 3,
-        "weight": 1
+        "weight": 0.25
     },
     "fixer": {
         "icon": "fixer.webp",
@@ -265,7 +265,7 @@
         "sprite": "health-potion",
         "type": "consommables",
         "value": 90,
-        "weight": 1
+        "weight": 0.05
     },
     "food-bread": {
         "icon": "bread.png",
@@ -274,7 +274,7 @@
         "sprite": "misc",
         "type": "consommables",
         "value": 6,
-        "weight": 1
+        "weight": 0.8
     },
     "food-butter": {
         "icon": "butter.png",
@@ -282,7 +282,7 @@
         "sprite": "misc",
         "type": "misc",
         "value": 10,
-        "weight": 1
+        "weight": 0.5
     },
     "food-croissant": {
         "icon": "croissant.png",
@@ -291,7 +291,7 @@
         "sprite": "misc",
         "type": "consommables",
         "value": 18,
-        "weight": 1
+        "weight": 0.2
     },
     "frag-grenade": {
         "icon": "frag-grenade.png",
@@ -300,7 +300,7 @@
         "sprite": "medikit",
         "type": "weapon",
         "value": 80,
-        "weight": 1
+        "weight": 0.5
     },
     "gemstone": {
         "icon": "gemstones.png",
@@ -309,11 +309,11 @@
         "sprite": "misc",
         "type": "misc",
         "value": 55,
-        "weight": 2
+        "weight": 0.1
     },
     "grenade-launcher": {
         "icon": "grenade-launcher.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "grenade-launcher.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -327,7 +327,7 @@
         "sprite": "health-potion",
         "type": "consommables",
         "value": 75,
-        "weight": 2
+        "weight": 0.05
     },
     "hoof-blades": {
         "icon": "",
@@ -340,7 +340,7 @@
     },
     "hunting-rifle": {
         "icon": "hunting-rifle.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "hunting-rifle.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -349,7 +349,7 @@
     },
     "laser-gun": {
         "icon": "laser-gun.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "lasergun.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -358,7 +358,7 @@
     },
     "laser-rifle": {
         "icon": "laser-rifle.webp",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "laser-rifle.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -367,7 +367,7 @@
     },
     "laser-smg": {
         "icon": "laser-gun.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "laser-smg.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -408,7 +408,7 @@
         "sprite": "health-potion",
         "type": "consommables",
         "value": 100,
-        "weight": 0
+        "weight": 0.05
     },
     "melee-bite": {
         "scriptName": "melee-bite.mjs",
@@ -459,7 +459,7 @@
     },
     "mouthgun": {
         "icon": "littlemacintosh.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "mouthgun.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -473,7 +473,7 @@
         "sprite": "misc",
         "type": "consommables",
         "value": 5,
-        "weight": 0
+        "weight": 0.3
     },
     "ovipostor-todo-list": {
         "icon": "ovipostor-note.png",
@@ -491,7 +491,7 @@
         "sprite": "health-potion",
         "type": "consommables",
         "value": 250,
-        "weight": 1
+        "weight": 0.2
     },
     "pickaxe": {
         "icon": "pickaxe.png",
@@ -504,7 +504,7 @@
     },
     "plasma-rifle": {
         "icon": "plasma-rifle.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "plasma-rifle.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -522,7 +522,7 @@
     },
     "power-hooves": {
         "icon": "powerhooves.png",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "power-hoof.mjs",
         "sprite": "misc",
         "type": "weapon",
@@ -533,7 +533,7 @@
         "icon": "saddle-basic.png",
         "isGroupable": true,
         "scriptName": "powerSaddle.mjs",
-        "sprite": "",
+        "sprite": "misc",
         "type": "armor",
         "value": 500,
         "weight": 25
@@ -547,19 +547,19 @@
         "value": 3750,
         "weight": 12
     },
-    "quest-bibin-outpost-note": {
+    "quest-bibin-herd-letter": {
         "icon": "ovipostor-note.png",
         "isGroupable": false,
-        "scriptName": "quests/bibins-outpost-note.mjs",
+        "scriptName": "quests/bibins-herd-letter.mjs",
         "sprite": "misc",
         "type": "quests",
         "value": 0,
         "weight": 0
     },
-    "quest-bibin-herd-letter": {
+    "quest-bibin-outpost-note": {
         "icon": "ovipostor-note.png",
         "isGroupable": false,
-        "scriptName": "quests/bibins-herd-letter.mjs",
+        "scriptName": "quests/bibins-outpost-note.mjs",
         "sprite": "misc",
         "type": "quests",
         "value": 0,
@@ -580,7 +580,7 @@
         "sprite": "misc",
         "type": "quests",
         "value": 25,
-        "weight": 1
+        "weight": 0.1
     },
     "quest-holodisk-hoarfrost": {
         "icon": "holodisk.webp",
@@ -588,7 +588,7 @@
         "sprite": "misc",
         "type": "quests",
         "value": 25,
-        "weight": 1
+        "weight": 0.1
     },
     "quest-junkville-bandits-cavern-hint": {
         "icon": "quests/junkville-bandits-hint.webp",
@@ -618,7 +618,7 @@
     },
     "ripper": {
         "icon": "ripper.webp",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "ripper.mjs",
         "sprite": "knife",
         "type": "weapon",
@@ -650,7 +650,7 @@
         "sprite": "misc",
         "type": "ammo",
         "value": 5,
-        "weight": 0
+        "weight": 0.001
     },
     "skill-book-medicine": {
         "icon": "firstaid-book.png",
@@ -659,7 +659,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 190,
-        "weight": 3
+        "weight": 0.4
     },
     "skill-book-outdoorsman": {
         "icon": "survival-book.png",
@@ -668,7 +668,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 125,
-        "weight": 3
+        "weight": 0.4
     },
     "skill-book-repair": {
         "icon": "repair-book.png",
@@ -677,7 +677,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 275,
-        "weight": 5
+        "weight": 0.4
     },
     "skill-book-science": {
         "icon": "science-book.webp",
@@ -686,7 +686,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 500,
-        "weight": 5
+        "weight": 0.4
     },
     "skill-book-smallGuns": {
         "icon": "smallguns-book.png",
@@ -695,7 +695,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 250,
-        "weight": 3
+        "weight": 0.4
     },
     "skill-book-spellcasting": {
         "icon": "spellcasting-book.webp",
@@ -704,7 +704,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 340,
-        "weight": 3
+        "weight": 0.4
     },
     "sledgehammer": {
         "icon": "sledgehammer.webp",
@@ -717,7 +717,7 @@
     },
     "sniper-rifle": {
         "icon": "sniper-rifle.webp",
-        "isGroupable": false,
+        "isGroupable": true,
         "scriptName": "sniper-rifle.mjs",
         "sprite": "mouthgun",
         "type": "weapon",
@@ -731,7 +731,7 @@
         "sprite": "bottle",
         "type": "consommables",
         "value": 12,
-        "weight": 1
+        "weight": 0.8
     },
     "spell-book-arcane-bolt": {
         "icon": "spellbook.png",
@@ -740,7 +740,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 150,
-        "weight": 2
+        "weight": 0.4
     },
     "spell-book-arcane-missile": {
         "icon": "spellbook.png",
@@ -749,7 +749,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 850,
-        "weight": 4
+        "weight": 0.4
     },
     "spell-book-frost-armor": {
         "icon": "spellbook.png",
@@ -758,7 +758,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 650,
-        "weight": 2
+        "weight": 0.4
     },
     "spell-book-heal": {
         "icon": "spellbook.png",
@@ -767,7 +767,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 350,
-        "weight": 3
+        "weight": 0.4
     },
     "spell-book-purification": {
         "icon": "spellbook.png",
@@ -776,7 +776,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 150,
-        "weight": 2
+        "weight": 0.4
     },
     "spell-book-sleep": {
         "icon": "spellbook.png",
@@ -785,7 +785,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 1650,
-        "weight": 3
+        "weight": 0.4
     },
     "spell-book-teleport": {
         "icon": "spellbook.png",
@@ -794,7 +794,7 @@
         "sprite": "book",
         "type": "consommables",
         "value": 15000,
-        "weight": 3
+        "weight": 0.4
     },
     "stable-armor": {
         "icon": "stable-suit.png",
@@ -829,7 +829,7 @@
         "sprite": "misc",
         "type": "consommables",
         "value": 8,
-        "weight": 0
+        "weight": 0.5
     },
     "surgeon-coat": {
         "icon": "tuxedo.png",
@@ -840,13 +840,22 @@
         "value": 150,
         "weight": 3
     },
+    "talon-blades": {
+        "icon": "",
+        "isGroupable": true,
+        "scriptName": "talon-blades.mjs",
+        "sprite": "misc",
+        "type": "weapon",
+        "value": 650,
+        "weight": 3
+    },
     "thornhoof-lab-quest-holodisk": {
         "icon": "holodisk.webp",
         "isGroupable": false,
         "sprite": "misc",
         "type": "quests",
         "value": 12,
-        "weight": 1
+        "weight": 0.1
     },
     "thornhoof-laboratory-device": {
         "icon": "mana-battery.webp",
