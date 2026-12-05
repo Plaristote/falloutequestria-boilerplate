@@ -3,7 +3,7 @@ import {skillCheck, skillContest} from "../../cmap/helpers/checks.mjs";
 import {requireQuest, QuestFlags} from "../../quests/helpers.mjs";
 import {
   areCaptorsDead,
-  hasFoundDisappearedPonies
+  scavengerSituation
 } from "../../quests/junkvilleDumpsDisappeared.mjs";
 import {
   startUndergroundBattle,
@@ -136,7 +136,7 @@ export default class Dialog extends Innkeeper {
     const quest = this.junkvilleDumpsDisappeared;
     const res = game.quests.hasQuest("junkvilleDumpsDisappeared") && (quest.inProgress || (!quest.isObjectiveCompleted("report-success")));
     console.log("hasHauntedDumpQuest", res);
-    return res;
+    return res && scavengerSituation() !== "settled";
   }
 
   canReportMissingScavengersInJobs() {
@@ -345,23 +345,37 @@ export default class Dialog extends Innkeeper {
     if (this.hasFreedScavengers()) {
       this.junkvilleDumpsDisappeared.completeObjective("report-success");
       return "scavengers/report-freed";
-    } else if (requireQuest("junkvilleDumpsDisappeared").getVariable("reportedScavengerFound") == 2) {
+    } else if (scavengerSituation() === "ransom" && this.hasToldRandyAboutRansom()) {
       return "scavengers/report-ransom"
     }
     return "scavengers/report";
   }
 
+  hasToldRandyAboutRansom() {
+    const quest = this.junkvilleDumpsDisappeared;
+
+    return quest.hasVariable("randyToldAboutRansom") || quest.hasVariable("ransomApproved");
+  }
+
+  canReportRansom()      { return scavengerSituation() === "ransom"; }
+  canReportNoDemand()    { return scavengerSituation() === "no-demand"; }
+  canReportHostileDogs() { return ["hostile", "released"].includes(scavengerSituation()); }
+  canReportDeaths()      { return scavengerSituation() === "dead"; }
+  canReportAvengedDeaths() { return scavengerSituation() === "dead-avenged"; }
+
+  onReportRansom() {
+    this.reportMissingScavengers();
+    this.junkvilleDumpsDisappeared.setVariable("randyToldAboutRansom", 1);
+  }
+
+  onReportAvengedDeaths() {
+    this.reportMissingScavengers();
+    this.junkvilleDumpsDisappeared.completeObjective("report-success");
+  }
+
   scavengerReport() {
     if (!this.junkvilleDumpsDisappeared.script.heardAboutQuestFromRandy)
       return { textKey: "scavengers/report-alt-surprised", mood: "dubious" };
-  }
-
-  scavengersKnowLocation() {
-    return hasFoundDisappearedPonies();
-  }
-
-  scavengersAllDead() {
-    return this.junkvilleDumpsDisappeared.script.captiveAllDead();
   }
 
   canConvinceToPayRansom() {

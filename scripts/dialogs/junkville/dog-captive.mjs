@@ -25,12 +25,17 @@ class Dialog {
   onSituationExplained() {
     if (!this.hasQuest())
       game.quests.addQuest(questName).setVariable("initBy", "captive");
+    game.quests.getQuest(questName).setVariable("situationExplained", 1);
   }
 
   wasSentByJunkville() {
-    if (!game.quests.hasQuest(questName))
+    if (!this.hasQuest())
       return false;
-    return game.quests.getQuest(questName).getVariable("initBy") == "cook";
+    const quest = game.quests.getQuest(questName);
+    const involvedRandy = quest.getVariable("initBy") == "cook"
+      || quest.script.heardAboutQuestFromRandy
+      || quest.getVariable("reportedScavengerFound") == 2; // 1 means the intendant was told instead
+    return involvedRandy && quest.hasVariable("situationExplained");
   }
 
   wasReleaseAccepted() {

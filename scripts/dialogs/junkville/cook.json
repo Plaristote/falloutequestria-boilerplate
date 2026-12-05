@@ -133,6 +133,7 @@
             "textHook": "dogsBattlePeacemakingLine"
         },
         "dogs-battle-peacemaking-exit": {
+            "hook": "startBattleWithoutPlayer",
             "text": "dogs-battle-peacemaking-exit"
         },
         "dogs-battle-reject": {
@@ -270,10 +271,29 @@
             "text": "scavenger-report-cancel"
         },
         "scavengers-asked-ransom": {
-            "availableHook": "scavengersKnowLocation",
-            "hook": "reportMissingScavengers",
+            "availableHook": "canReportRansom",
+            "hook": "onReportRansom",
             "state": "scavengers/ransom-intro",
             "text": "scavengers-asked-ransom"
+        },
+        "scavengers-find-out-demands": {
+            "text": "scavengers-find-out-demands"
+        },
+        "scavengers-push-for-war": {
+            "state": "scavengers/war-without-demand",
+            "text": "scavengers-push-for-war"
+        },
+        "scavengers-report-hostile": {
+            "availableHook": "canReportHostileDogs",
+            "hook": "reportMissingScavengers",
+            "state": "scavengers/report-hostile",
+            "text": "scavengers-report-hostile"
+        },
+        "scavengers-report-no-demand": {
+            "availableHook": "canReportNoDemand",
+            "hook": "reportMissingScavengers",
+            "state": "scavengers/no-demand",
+            "text": "scavengers-report-no-demand"
         },
         "scavengers-saved-convinced": {
             "availableHook": "hasFreedScavengers",
@@ -282,10 +302,16 @@
             "text": "scavengers-saved-convinced"
         },
         "scavengers-tell-theyre-dead": {
-            "availableHook": "scavengersAllDead",
+            "availableHook": "canReportDeaths",
             "hook": "reportMissingScavengers",
             "state": "scavengers/on-death-report",
             "text": "scavengers-tell-theyre-dead"
+        },
+        "scavengers-tell-theyre-dead-avenged": {
+            "availableHook": "canReportAvengedDeaths",
+            "hook": "onReportAvengedDeaths",
+            "state": "scavengers/on-death-report-avenged",
+            "text": "scavengers-tell-theyre-dead-avenged"
         },
         "step-3-anger": {
             "state": "dogs/negociations/step-3-angered",
@@ -671,11 +697,23 @@
             ],
             "text": "scavengers/convinced-dogs"
         },
+        "scavengers/no-demand": {
+            "answers": [
+                "scavengers-find-out-demands",
+                "scavengers-push-for-war"
+            ],
+            "text": "scavengers/no-demand"
+        },
         "scavengers/on-death-report": {
             "answers": [
                 "to-scavenger-war"
             ],
             "text": "scavengers/on-death-report"
+        },
+        "scavengers/on-death-report-avenged": {
+            "answers": [
+            ],
+            "text": "scavengers/on-death-report-avenged"
         },
         "scavengers/on-ransom-give-up": {
             "answers": [
@@ -716,7 +754,10 @@
             "answers": [
                 "scavengers-saved-convinced",
                 "scavengers-asked-ransom",
+                "scavengers-report-no-demand",
+                "scavengers-report-hostile",
                 "scavengers-tell-theyre-dead",
+                "scavengers-tell-theyre-dead-avenged",
                 "scavenger-report-cancel"
             ],
             "hook": "scavengerReport",
@@ -730,12 +771,24 @@
             "hook": "hauntedDumpOnReport",
             "text": "scavengers/report-freed-with-dead"
         },
+        "scavengers/report-hostile": {
+            "answers": [
+                "to-scavenger-war"
+            ],
+            "text": "scavengers/report-hostile"
+        },
         "scavengers/report-ransom": {
             "answers": [
                 "scavenger-ransom-more-time",
                 "scavenger-ransom-give-up"
             ],
             "text": "scavengers/report-ransom"
+        },
+        "scavengers/war-without-demand": {
+            "answers": [
+                "to-scavenger-war"
+            ],
+            "text": "scavengers/war-without-demand"
         },
         "town-index": {
             "answers": [

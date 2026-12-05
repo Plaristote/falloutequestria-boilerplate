@@ -46,6 +46,41 @@ export function areCaptorsDead() {
   return game.hasVariable("junkvilleDogsWipedOut");
 }
 
+export function areDogsHostile() {
+  return game.diplomacy.areEnemies("player", "diamond-dogs");
+}
+
+/*
+- "freed":        the scavengers made it home
+- "dead":         they all died, their captors are still around
+- "dead-avenged": they all died, and so did their captors
+- "unknown":      the player hasn't found them
+- "settled":      the captors are dead: the scavengers only need to be told to leave
+- "hostile":      still held, and the player and the pack are enemies
+- "released":     the pack agreed to let them go, but they are still down there
+- "ransom":       still held, the pack has asked for supplies
+- "no-demand":    still held, the player hasn't heard what the pack wants
+*/
+export function scavengerSituation() {
+  const quest = getQuest();
+
+  if (!quest)
+    return "unknown";
+  if (quest.isObjectiveCompleted("save-captives"))
+    return "freed";
+  if (quest.script.captiveAllDead())
+    return areCaptorsDead() ? "dead-avenged" : "dead";
+  if (!quest.script.captiveFound())
+    return "unknown";
+  if (areCaptorsDead())
+    return "settled";
+  if (areDogsHostile())
+    return "hostile";
+  if (captiveReleaseAuthorized())
+    return "released";
+  return quest.script.ransomActive ? "ransom" : "no-demand";
+}
+
 export function enableScavengerRansom(mode) {
   getQuest().setVariable("ransom", mode);
 }
@@ -57,6 +92,7 @@ export function skipScavengerRansom() {
 export function dogsExpectingSupplies() {
   const quest = getQuest();
   return quest
+      && !areDogsHostile()
       && quest.hasVariable("ransom")
       && !quest.isObjectiveCompleted("bring-ransom")
       && !quest.hasVariable("reportedHealedDogs");
@@ -92,7 +128,11 @@ export class JunkvilleDumpsDisappeared extends QuestHelper {
   }
 
   get ransomActive() {
-    return this.model.getVariable("ransom", 0) == "normal" && !this.ransomSkipped;
+    return this.model.getVariable("ransom", 0) == "normal" && !this.ransomSkipped && !this.ransomCancelled;
+  }
+
+  get ransomCancelled() {
+    return !this.ransomResolved && (areDogsHostile() || areCaptorsDead());
   }
 
   get ransomSkipped() {
@@ -157,7 +197,7 @@ export class JunkvilleDumpsDisappeared extends QuestHelper {
       text += `<p>${this.model.tr("desc-initby-dogs")}</p>`;
       break ;
     }
-    if (this.suppliesRequested && !this.ransomResolved) {
+    if (this.suppliesRequested && !this.ransomResolved && !this.ransomCancelled) {
       text += `<p>${this.model.tr("desc-ransom")}</p>`;
     }
     if (this.model.isObjectiveCompleted("healWoundedDogs")) {
@@ -187,7 +227,7 @@ export class JunkvilleDumpsDisappeared extends QuestHelper {
         objectives.push({
           label: this.tr("heal-wounded-dogs"), success: true
         });
-      } else if (this.suppliesRequested && !this.ransomResolved) {
+      } else if (this.suppliesRequested && !this.ransomResolved && !this.ransomCancelled) {
         objectives.push({
           label: this.tr("bring-ransom"),
           success: this.captiveAlive() && this.model.isObjectiveCompleted("bring-ransom"),
