@@ -42,24 +42,28 @@ export class LevelBase {
   }
 
   appendSceneManager(sceneManager) {
-    this.scenes.push(sceneManager);
+    if (this.scenes.indexOf(sceneManager) < 0)
+      this.scenes.push(sceneManager);
     level.tasks.addUniqueTask("sceneTick", 1789, 0);
   }
 
   removeSceneManager(sceneManager) {
-    this.scenes.splice(this.scenes.indexOf(sceneManager));
+    const index = this.scenes.indexOf(sceneManager);
+
+    if (index >= 0)
+      this.scenes.splice(index, 1);
     if (this.scenes.length === 0)
       level.tasks.removeTask("sceneTick");
   }
 
   sceneTick() {
-    this.scenes.forEach(sceneManager => {
+    this.scenes.slice().forEach(sceneManager => {
       sceneManager.onSceneTick();
     });
   }
 
   onExit() {
-    this.scenes.forEach(sceneManager => {
+    this.scenes.slice().forEach(sceneManager => {
       sceneManager.onLevelExit();
     });
   }
