@@ -1,5 +1,5 @@
 const defaultAgilityModifier = 1;
-const defaultDamageResistanceModifier = 20;
+const defaultDamageResistanceModifier = 25;
 const duration = 90*1000;
 
 class FrostArmor {
