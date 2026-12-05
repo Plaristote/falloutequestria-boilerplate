@@ -27,7 +27,7 @@ export function randomCheck(threshold, handlers, roller = null) {
 }
 
 export function randomCheckByOutcomes(handlers, roller = null) {
-  const thresholds = Object.keys(handlers.outcomes).map(i => parseInt(i)).sort((a, b) => a - b);
+  const thresholds = Object.keys(handlers.outcomes).map(Number).sort((a, b) => a - b);
   const successHandlers = handlers.outcomes;
   const failureThreshold = Math.max(...thresholds);
 
