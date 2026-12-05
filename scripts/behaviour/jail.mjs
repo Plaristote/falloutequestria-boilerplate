@@ -62,7 +62,7 @@ export default class Jail {
       sentence.cell = Math.floor(Math.random() * this.cells.length);
       this.model.tasks.removeTask("sentenceEnded");
       this.model.tasks.addUniqueTask("sentenceEnded", minutes * 60 * 1000, 1);
-      game.appendToConsole(i18n.t("messages.jail-sentence", { duration: Math.max(1, Math.ceil(minutes / (24 * 60))) }));
+      game.log({ category: "alert", text: i18n.t("messages.jail-sentence", { duration: Math.max(1, Math.ceil(minutes / (24 * 60))) }) });
     }
     game.setVariable(sentenceKey, JSON.stringify(sentence));
     this.sendToCell(level.player, this.cells[sentence.cell]);
@@ -90,6 +90,6 @@ export default class Jail {
     }
     game.unsetVariable(sentenceKey);
     serveSentence({ pardonedFactions: level.script?.faction ? [level.script.faction] : [] });
-    game.appendToConsole(i18n.t("messages.jail-sentence-over"));
+    game.log({ category: "alert", text: i18n.t("messages.jail-sentence-over") });
   }
 }
