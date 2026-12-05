@@ -24,7 +24,7 @@ export function weaponSuccessRate(weapon, target, position, defenderArmorClass) 
 
   if (weapon.isRangedWeapon()) {
     const distance          = target.getDistance(position.x, position.y);
-    const aggravatingFactor = 12 - weapon.getUserPerception();
+    const aggravatingFactor = (12 - weapon.getUserPerception()) * (weapon.distancePenaltyMultiplier ?? 1);
     const vision            = level.getVisionQuality(target.position.x, target.position.y, position.x, position.y);
 
     baseToHit -= aggravatingFactor * Math.max(0, distance - 1);
@@ -109,7 +109,7 @@ export class WeaponBehaviour extends ItemBehaviour {
 
   triggerMissUse(target) {
     return {
-      steps: this.getUseAnimation(target),
+      steps: this.getAnimationSteps(target),
       callback: this.onMissed.bind(this, target)
     }
   }
@@ -117,7 +117,7 @@ export class WeaponBehaviour extends ItemBehaviour {
   triggerDodgeUse(target) {
     return {
       steps: [
-        ...this.getUseAnimation(target),
+        ...this.getAnimationSteps(target),
         {
           type: "Animation",
           animation: "dodge",
@@ -130,7 +130,7 @@ export class WeaponBehaviour extends ItemBehaviour {
 
   triggerCriticalFailure(target) {
     return {
-      steps: this.getUseAnimation(target),
+      steps: this.getAnimationSteps(target),
       callback: () => {
         // A fumbled attack is loud whatever the sneak skill of the one who fumbled it
         incidents.reportNoise(this.user, this.user.position, this.noiseRange, { ignoreSkill: true });

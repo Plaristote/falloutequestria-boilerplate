@@ -47,8 +47,7 @@ export class Gun extends Weapon {
       const amount = Math.min(requiredAmmo, availableAmmo);
       
       this.user.inventory.removeItemOfType(this.ammoType, amount);
-      this.model.ammo += amount;
-      this.model.useMode = "shoot";
+      Gun.prototype.loadAmmo.call(this, amount);
       game.sounds.play("reload");
       return true;
     }
@@ -60,6 +59,24 @@ export class Gun extends Weapon {
     return false;
   }
 
+  // Reloading a stack of weapons loads one of them, which leaves the stack
+  loadAmmo(amount) {
+    const inventory = this.user.inventory;
+    const model = this.model;
+
+    if (model.quantity > 1) {
+      const weapon = model.split(1);
+
+      model.remove(1);
+      weapon.ammo = amount;
+      weapon.useMode = this.useModes[0];
+      inventory.addItem(weapon);
+    } else {
+      model.ammo += amount;
+      model.useMode = this.useModes[0];
+    }
+  }
+
   onUnloaded() {
     const amount = this.model.ammo;
 
@@ -67,6 +84,7 @@ export class Gun extends Weapon {
       this.model.ammo = 0;
       this.user.inventory.addItemOfType(this.ammoType, amount);
       game.sounds.play("reload");
+      this.user.inventory.regroup(this.model);
     }
     else
       game.sounds.play("out-of-ammo");

@@ -87,6 +87,7 @@ export default class Sledgehammer extends WeaponBehaviour {
         },
         failure: () => {
           game.log(this.getAttackReport(target, "dodge"));
+          this.playDodgeSound(target);
         }
       });
     }

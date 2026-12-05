@@ -6,6 +6,10 @@ export default class Rifle extends Gun {
     this.ammoType = "9mm-ammo";
   }
 
+  get distancePenaltyMultiplier() {
+    return 0.56;
+  }
+
   getActionPointCost() {
     if (this.model.useMode == "shoot")
       return 5;

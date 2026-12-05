@@ -22,6 +22,10 @@ export default class SniperRifle extends Rifle {
     return [35, 45];
   }
 
+  get distancePenaltyMultiplier() {
+    return 0.35;
+  }
+
   getRange() {
     return 30;
   }

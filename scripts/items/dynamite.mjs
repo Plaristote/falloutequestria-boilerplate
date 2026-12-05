@@ -26,9 +26,6 @@ export class Dynamite extends ThrowableBehaviour {
     return this.model.useMode != "use";
   }
 
-  // The character the explosion is attributed to: whoever lit the fuse, or last threw the stick.
-  // Only a path is stored, so that it survives saving and loading. Null when unknown (trap, world event),
-  // or when the character is not in the current level anymore.
   get armedBy() {
     const path = this.model.getVariable("armed-by");
 
@@ -60,7 +57,9 @@ export class Dynamite extends ThrowableBehaviour {
   }
 
   isGroupable(other, defaultValue) {
-    return this.model.tasks.hasTask("triggered") ? false : defaultValue;
+    const lit = item => item && item.tasks.hasTask("triggered");
+
+    return lit(this.model) || lit(other) ? false : defaultValue;
   }
 
   useOn(target) {
@@ -75,7 +74,7 @@ export class Dynamite extends ThrowableBehaviour {
   }
 
   useAt(x, y) {
-    this.setArmedBy(this.user); // a stick thrown while lit is the thrower's doing
+    this.setArmedBy(this.user);
     return super.useAt(x, y);
   }
 
