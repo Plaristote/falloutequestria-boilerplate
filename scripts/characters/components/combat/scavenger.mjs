@@ -242,11 +242,16 @@ export default class Scavenger {
     if (entry.pathCost > 0)
       actions.pushReach(entry.object);
     actions.pushScript(() => {
+      const itemType = item.itemType;
+
       claims.delete(item);
       this.fetching = false;
       // Out of combat nobody swaps weapons: put it back in a free hoof
-      if (model.takeLoot(item, from))
-        this.equipInFreeHoof(item);
+      if (model.takeLoot(item, from)) {
+        this.equipInFreeHoof(model.inventory.contains(item)
+          ? item
+          : model.inventory.findOne(other => other.itemType === itemType && !other.ammo));
+      }
       this.pendingDrops();
       return true;
     });
