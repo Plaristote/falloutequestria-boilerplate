@@ -1,6 +1,7 @@
 {
     "dialogs": {
         "cristal-den/caravan-leader-alt": {
+            "banned-by-fargo": "Pas possible. Ordre de Fargo : tu ne pars plus avec nos caravanes. Peut-être qu'il t'en veut encore d'être revenu tandis que Laurie est restée la-bas. Peut-être même qu'on t'en veut tous un peu encore.",
             "entry": "C'est pour la caravane ? Fais vite.",
             "entry-exit": "Je ne fais que passer. Salut.",
             "about-joining": "Comment je fais pour rejoindre la caravane ?",

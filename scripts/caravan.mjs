@@ -328,20 +328,22 @@ export default class CaravanProcess {
   }
 
   onDestinationReached() {
-    if (game.worldmap.discoveredCities.indexOf(this.goingTo) < 0)
-      game.worldmap.discoveredCities.push(this.goingTo);
-    game.script.loadCaravanIntoCity = this.goingTo != "cristal-den";
-    game.switchToCity(this.goingTo);
+    const destination = this.goingTo;
+    const disbands    = !this.thornhoofCaravan || destination == "thornhoof";
+    const withReward  = !this.thornhoofCaravan && this.paysCaravanReward;
+
+    if (game.worldmap.discoveredCities.indexOf(destination) < 0)
+      game.worldmap.discoveredCities.push(destination);
+    game.script.loadCaravanIntoCity = destination != "cristal-den";
+    game.switchToCity(destination);
     this.announceArrival();
     this.goingTo = null;
-    if (game.quests.getQuest("thornhoof/caravan")?.script?.caravanInProgress)
-      return ;
-    if (this.paysCaravanReward)
+    if (withReward)
       this.pendingReward += 200; // TODO should vary depending on destination
-    this.deleteCaravanParty();
+    if (disbands)
+      this.deleteCaravanParty();
   }
 
-  // Experience + congratulation message. Overridden by escorts that aren't caravans (patrols).
   announceArrival() {
     game.playerParty.addExperience(this.xpReward);
     game.appendToConsole(i18n.t("messages.caravan-completed", {
@@ -413,10 +415,8 @@ export default class CaravanProcess {
   }
 
   get escortMembersCount() {
-    if (this.goingTo == "thornhoof" || this.goingTo == "seel-range-bunker") {
-      if (this.thornhoofQuest?.isObjectiveCompleted("convince-narbi-fargo"))
-        return 6;
-    }
+    if (this.thornhoofQuest)
+      return this.thornhoofQuest.isObjectiveCompleted("convince-narbi-fargo") ? 6 : 4;
     return 4;
   }
 

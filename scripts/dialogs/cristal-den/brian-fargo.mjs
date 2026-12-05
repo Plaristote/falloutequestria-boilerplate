@@ -1,10 +1,77 @@
 import {skillCheck} from "../../cmap/helpers/checks.mjs";
 import {requireQuest, QuestFlags} from "../../quests/helpers.mjs";
-import {isLaurieDead} from "../../behaviour/cristal-den/caravanLeadership.mjs";
+import {isLaurieDead, getFargoGrudge, setFargoGrudge} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
 class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
+  }
+
+  getEntryPoint() {
+    switch (getFargoGrudge()) {
+    case "pending":
+      return "laurie/entry";
+    case "refused":
+      return "laurie/refused";
+    }
+  }
+
+  onLaurieConfrontation() {
+    const quest = game.quests.getQuest("thornhoof/caravan");
+
+    setFargoGrudge("refused");
+    if (!quest?.isObjectiveCompleted("convince-narbi-fargo"))
+      return {textKey: "laurie/entry-unapproved"};
+  }
+
+  onLaurieForgiven() {
+    setFargoGrudge("forgiven");
+  }
+
+  laurieTest(skill) {
+    return skillCheck(game.player, skill, {dice: 100, target: 125});
+  }
+
+  laurieAccountTest() {
+    if (!this.laurieTest("speech"))
+      return "laurie/thrown-out";
+  }
+
+  laurieOddsTest() {
+    if (!this.laurieTest("survival"))
+      return "laurie/thrown-out";
+  }
+
+  laurieBarterTest() {
+    if (!this.laurieTest("barter"))
+      return "laurie/thrown-out";
+  }
+
+  lauriePromiseTest() {
+    if (!this.laurieTest("speech"))
+      return "laurie/thrown-out";
+  }
+
+  laurieShieldTest() {
+    if (game.player.statistics.strength + game.player.statistics.endurance < 14)
+      return "laurie/thrown-out";
+  }
+
+  get laurieCompensation() {
+    return 2500;
+  }
+
+  canPayLaurieCompensation() {
+    return game.player.inventory.count("bottlecaps") >= this.laurieCompensation;
+  }
+
+  payLaurieCompensation() {
+    game.player.inventory.removeItemOfType("bottlecaps", this.laurieCompensation);
+    this.dialog.npc.inventory.addItemOfType("bottlecaps", this.laurieCompensation);
+  }
+
+  deliveredLaurieCaravan() {
+    return !!game.quests.getQuest("thornhoof/caravan")?.isObjectiveCompleted("lead-caravan");
   }
 
   onAcceptedCaravanWork() {

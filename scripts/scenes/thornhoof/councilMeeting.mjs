@@ -7,7 +7,7 @@ const turns = [
   { line: "#4-beryl",       parts: 2, speaker: "thornhoof-beryl",  target: "hoarfrost", color: "beige" },
   { line: "#5-leaf",        parts: 2, speaker: "thornhoof-leaf",   target: "thornhoof-beryl", color: "beige" },
   { line: "#6-varka",       parts: 4, speaker: "thornhoof-varka",  towards: { x: 36, y: 6 }, color: "lightgreen" },
-  { line: "#7-scroll",      parts: 2, speaker: "thornhoof-scroll", target: "thornhoof-varka" },
+  { line: "#7-scroll",      parts: 3, speaker: "thornhoof-scroll", target: "thornhoof-varka" },
   { line: "#8-varka",       parts: 2, speaker: "thornhoof-varka",  target: "thornhoof-scroll", color: "lightgreen" },
   { line: "#9-hoarfrost",   parts: 3, speaker: "hoarfrost",        target: "thornhoof-scroll", color: "beige" },
   { line: "#10-beryl",      parts: 2, speaker: "thornhoof-beryl",  target: "hoarfrost", color: "yellow" },

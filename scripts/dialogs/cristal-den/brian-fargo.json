@@ -51,6 +51,53 @@
             "state": "work-investigator-not-convinced",
             "text": "give-up-convince-fargo-changelings"
         },
+        "laurie-account": {
+            "hook": "laurieAccountTest",
+            "state": "laurie/compensation",
+            "text": "laurie-account"
+        },
+        "laurie-delivered": {
+            "availableHook": "deliveredLaurieCaravan",
+            "state": "laurie/forgiven",
+            "text": "laurie-delivered"
+        },
+        "laurie-excuse": {
+            "state": "laurie/thrown-out",
+            "text": "laurie-excuse"
+        },
+        "laurie-grief": {
+            "state": "laurie/grief",
+            "text": "laurie-grief"
+        },
+        "laurie-leave": {
+            "state": "laurie/walked-out",
+            "text": "laurie-leave"
+        },
+        "laurie-odds": {
+            "hook": "laurieOddsTest",
+            "state": "laurie/compensation",
+            "text": "laurie-odds"
+        },
+        "laurie-pay": {
+            "availableHook": "canPayLaurieCompensation",
+            "hook": "payLaurieCompensation",
+            "state": "laurie/trust",
+            "text": "laurie-pay"
+        },
+        "laurie-promise": {
+            "hook": "lauriePromiseTest",
+            "state": "laurie/forgiven",
+            "text": "laurie-promise"
+        },
+        "laurie-replaceable": {
+            "state": "laurie/thrown-out",
+            "text": "laurie-replaceable"
+        },
+        "laurie-shield": {
+            "hook": "laurieShieldTest",
+            "state": "laurie/forgiven",
+            "text": "laurie-shield"
+        },
         "reject-investigate-unhaus": {
             "availableHook": "canAcceptInvestigateUnhaus",
             "state": "work-investigator-rejected",
@@ -177,6 +224,68 @@
             ],
             "mood": "angry",
             "text": "entry"
+        },
+        "laurie/compensation": {
+            "answers": [
+                "laurie-pay",
+                "laurie-grief",
+                "laurie-leave"
+            ],
+            "mood": "dubious",
+            "text": "laurie/compensation"
+        },
+        "laurie/entry": {
+            "answers": [
+                "laurie-account",
+                "laurie-odds",
+                "laurie-excuse",
+                "laurie-leave"
+            ],
+            "hook": "onLaurieConfrontation",
+            "mood": "angry",
+            "text": "laurie/entry"
+        },
+        "laurie/forgiven": {
+            "answers": [
+            ],
+            "hook": "onLaurieForgiven",
+            "mood": "angry",
+            "text": "laurie/forgiven"
+        },
+        "laurie/grief": {
+            "answers": [
+            ],
+            "mood": "angry",
+            "text": "laurie/grief"
+        },
+        "laurie/refused": {
+            "answers": [
+            ],
+            "mood": "angry",
+            "text": "laurie/refused"
+        },
+        "laurie/thrown-out": {
+            "answers": [
+            ],
+            "mood": "angry",
+            "text": "laurie/thrown-out"
+        },
+        "laurie/trust": {
+            "answers": [
+                "laurie-delivered",
+                "laurie-promise",
+                "laurie-shield",
+                "laurie-replaceable",
+                "laurie-leave"
+            ],
+            "mood": "angry",
+            "text": "laurie/trust"
+        },
+        "laurie/walked-out": {
+            "answers": [
+            ],
+            "mood": "angry",
+            "text": "laurie/walked-out"
         },
         "thornhoof-caravan/about-escort": {
             "answers": [

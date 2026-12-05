@@ -1,6 +1,7 @@
 {
     "dialogs": {
         "cristal-den/caravan-leader-alt": {
+            "banned-by-fargo": "No can do. Fargo's orders: you don't ride with our caravans anymore. I guess he still resents you for coming back while Laurie stayed there. Maybe we all do.",
             "entry": "Caravan business ? Make it quick.",
             "entry-exit": "Just passing by. Bye.",
             "about-joining": "How do I join the caravan ?",

@@ -21,9 +21,21 @@ export function onCaravanLeaderDied() {
 }
 
 export function onLaurieDied() {
+  const thornhoofCaravan = game.quests.getQuest("thornhoof/caravan")?.script;
+
   game.setVariable("laurieDead", 1);
   onCaravanLeaderDied();
-  game.quests.getQuest("thornhoof/caravan")?.script?.refreshCaravanLeaderObjective();
+  if (thornhoofCaravan?.caravanInProgress)
+    setFargoGrudge("pending");
+  thornhoofCaravan?.refreshCaravanLeaderObjective();
+}
+
+export function getFargoGrudge() {
+  return game.getVariable("fargoLaurieGrudge", null);
+}
+
+export function setFargoGrudge(value) {
+  game.setVariable("fargoLaurieGrudge", value);
 }
 
 function isLivingCaravanMaster(object) {
