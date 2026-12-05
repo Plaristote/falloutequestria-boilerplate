@@ -62,18 +62,17 @@ export class VendettaScene extends SceneManager {
     guards.forEach(guard => { guard.lookAt(this.rainyPurple); });
     actions.pushSpeak(this.line("start"), 5000, "red");
     actions.pushWait(3);
-    actions.pushScript(this.guardReaction.bind(this));
-    actions.start();
+    this.playActions(this.rainyPurple, () => this.guardReaction());
   }
 
   guardReaction() {
-    const guards = getDoorGuards();
-    const actions = guards[0].actionQueue;
+    const guard = getDoorGuards()[0];
 
-    actions.pushSpeak(this.line("guardReaction"), 5000, "yellow");
-    actions.pushWait(3);
-    actions.pushScript(this.battleCry.bind(this));
-    actions.start();
+    if (!guard)
+      return this.battleCry();
+    guard.actionQueue.pushSpeak(this.line("guardReaction"), 5000, "yellow");
+    guard.actionQueue.pushWait(3);
+    this.playActions(guard, () => this.battleCry());
   }
 
   battleCry() {
@@ -82,8 +81,7 @@ export class VendettaScene extends SceneManager {
     this.rainyPurple.movementMode = "running";
     actions.pushSpeak(this.line("battleCry"), 5000, "red");
     actions.pushWait(3);
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.rainyPurple);
   }
 
   startWithoutGuards() {
@@ -91,8 +89,7 @@ export class VendettaScene extends SceneManager {
 
     actions.pushSpeak(this.line("noGuards"), 5000, "white");
     actions.pushWait(3);
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.rainyPurple);
   }
 
   fight() {

@@ -62,8 +62,7 @@ export class BacktrackCaptureScene extends SceneManager {
     actions.pushWait(5);
     actions.pushSpeak(this.line("custody-2"), 6000, "white");
     actions.pushWait(6);
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.guardLeader);
   }
 
   backtrackReaction() {
@@ -73,11 +72,7 @@ export class BacktrackCaptureScene extends SceneManager {
     actions.pushLookAt(game.player);
     actions.pushSpeak(this.line("backtrack-reaction"), 7000, "yellow");
     actions.pushWait(7);
-    actions.pushScript({
-      onTrigger: this.triggerNextStep.bind(this),
-      onCancel: this.triggerNextStep.bind(this)
-    });
-    actions.start();
+    this.playActions(this.backtrack);
   }
 
   escortBacktrack() {
@@ -87,8 +82,7 @@ export class BacktrackCaptureScene extends SceneManager {
     actions.pushSpeak(this.line("escort"), 3000, "white");
     actions.pushReach(this.backtrack);
     actions.pushWait(3);
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.guardLeader);
   }
 
   resolveCapture() {

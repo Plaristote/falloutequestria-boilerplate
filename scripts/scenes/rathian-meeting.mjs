@@ -46,8 +46,7 @@ export class MeetingScene extends SceneManager {
     actionQueue.pushWait(8);
     actionQueue.pushSpeak(this.line("startAmbush#3"), 8000, "lightgreen");
     actionQueue.pushWait(8);
-    actionQueue.pushScript(this.triggerNextStep.bind(this));
-    actionQueue.start();
+    this.playActions(this.banditLeader);
   }
 
   rathianArrival() {
@@ -58,8 +57,7 @@ export class MeetingScene extends SceneManager {
     level.cameraFocusRequired(rathian);
     actionQueue.pushSpeak(this.line("rathianArrival"), 5000, "yellow");
     actionQueue.pushMovement(35, 21);
-    actionQueue.pushScript(this.triggerNextStep.bind(this));
-    actionQueue.start();
+    this.playActions(rathian);
   }
 
   leaderReaction() {
@@ -67,8 +65,7 @@ export class MeetingScene extends SceneManager {
     level.cameraFocusRequired(this.banditLeader);
     actionQueue.pushSpeak(this.line("leaderReaction"), 6000, "red");
     actionQueue.pushWait(6);
-    actionQueue.pushScript(this.triggerNextStep.bind(this));
-    actionQueue.start();
+    this.playActions(this.banditLeader);
   }
 
   rathianResponds() {
@@ -77,8 +74,7 @@ export class MeetingScene extends SceneManager {
     level.cameraFocusRequired(rathian);
     actionQueue.pushSpeak(this.line("rathianResponds"), 8000, "yellow");
     actionQueue.pushWait(8);
-    actionQueue.pushScript(this.triggerNextStep.bind(this));
-    actionQueue.start();
+    this.playActions(rathian);
   }
 
   leaderReaction2() {
@@ -88,8 +84,7 @@ export class MeetingScene extends SceneManager {
     actionQueue.pushWait(7);
     actionQueue.pushSpeak(this.line("leaderReaction2#2"), 7000, "red");
     actionQueue.pushWait(7);
-    actionQueue.pushScript(this.triggerNextStep.bind(this));
-    actionQueue.start();
+    this.playActions(this.banditLeader);
   }
 
   onCombatTurn(character)          { this.triggerCombat(); }

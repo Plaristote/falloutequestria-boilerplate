@@ -30,15 +30,13 @@ export class HelpfulRescueScene extends SceneManager {
   }
 
   lineState(character, target, line, duration) {
-    const callback = this.triggerNextStep.bind(this);
-    return function() {
+    return () => {
       const actionQueue = character.actionQueue;
       if (target)
         character.lookAt(target);
       actionQueue.pushSpeak(line, duration);
       actionQueue.pushWait(duration / 1000);
-      actionQueue.pushScript(callback);
-      actionQueue.start();
+      this.playActions(character);
     };
   }
 
@@ -47,7 +45,7 @@ export class HelpfulRescueScene extends SceneManager {
     const callback = this.triggerNextStep.bind(this);
     actionQueue.pushReach(this.son);
     actionQueue.pushAnimation("use");
-    actionQueue.pushScript(() => {
+    this.playActions(this.dad, () => {
       this.son.setVariable("slint-crafted", 1);
       game.playerParty.addCharacter(this.son);
       game.asyncAdvanceTime(10, callback);
@@ -57,8 +55,7 @@ export class HelpfulRescueScene extends SceneManager {
   momReachesSon() {
     const actionQueue = this.mom.actionQueue;
     actionQueue.pushReach(this.son);
-    actionQueue.pushScript(this.triggerNextStep.bind(this));
-    actionQueue.start();
+    this.playActions(this.mom);
     this.dad.lookAt(this.son);
   }
 
@@ -66,13 +63,13 @@ export class HelpfulRescueScene extends SceneManager {
     const actionQueue = this.mom.actionQueue;
     actionQueue.pushWait(2);
     actionQueue.pushReach(game.player, 2);
-    actionQueue.pushScript(() => {
+    // Follows a player who walks away, but doesn't insist if there's no way to them
+    this.playActions(this.mom, () => {
       if (this.mom.getDistance(game.player) > 4)
         this.momReachesPlayer();
       else
         this.triggerNextStep();
-    });
-    actionQueue.start();
+    }, () => this.triggerNextStep());
   }
 
   finalize() {

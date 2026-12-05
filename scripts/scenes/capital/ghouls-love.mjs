@@ -51,12 +51,8 @@ export default class extends SceneManager {
   }
 
   approach() {
-    const actions = this.confessor.actionQueue;
-    const nextStep = this.triggerNextStep.bind(this);
-
-    actions.pushReach(this.beloved);
-    actions.pushScript({ onTrigger: nextStep, onCancel: nextStep });
-    actions.start();
+    this.confessor.actionQueue.pushReach(this.beloved);
+    this.playActions(this.confessor);
   }
 
   speak(who, name) {

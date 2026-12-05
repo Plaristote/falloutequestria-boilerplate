@@ -66,38 +66,30 @@ export class WaterCarrierInterrogationScene extends SceneManager {
     actions.pushLookAt(this.waterCarrier);
     actions.pushSpeak(this.line("introduction"), 8000, "yellow");
     actions.pushWait(5);
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.potiokBoss);
   }
 
   intimidation() {
     console.log("INTIMIDATION STEP STARTED");
+    const hit = () => {
+      if (this.waterCarrier.statistics.hitPoints < 20)
+        this.waterCarrier.statistics.hitPoints += 10;
+      this.waterCarrier.takeDamage(10, null);
+    };
+
     this.intimidationWith(this.guardA);
-    this.intimidationWith(this.guardB, this.triggerNextStep.bind(this));
+    this.guardA.actionQueue.pushScript(hit);
+    this.guardA.actionQueue.start();
+    // The scene follows the second guard
+    this.intimidationWith(this.guardB);
+    this.playActions(this.guardB,
+      () => { hit(); this.triggerNextStep(); },
+      () => this.triggerNextStep());
   }
 
-  intimidationWith(guard, callback) {
-    const actions = guard.actionQueue;
-    const self = this;
-
-    console.log("intiidationWith", guard)
-    actions.pushReach(this.waterCarrier);
-    actions.pushInteraction(this.waterCarrier, "use");
-    actions.pushScript({
-      onTrigger: function() {
-        if (self.waterCarrier.statistics.hitPoints < 20)
-          self.waterCarrier.statistics.hitPoints += 10;
-        self.waterCarrier.takeDamage(10, null);
-        if (callback)
-          callback();
-      },
-      onCancel: function() {
-        console.log("Intimidation failed, state is", self.state);
-        if (self.state === 2)
-          self.intimidationWith(guard);
-      }
-    });
-    actions.start();
+  intimidationWith(guard) {
+    guard.actionQueue.pushReach(this.waterCarrier);
+    guard.actionQueue.pushInteraction(this.waterCarrier, "use");
   }
 
   interrogation() {
@@ -108,8 +100,7 @@ export class WaterCarrierInterrogationScene extends SceneManager {
     actions.pushWait(1);
     actions.pushSpeak(this.line("interrogation"), 8000, "red");
     actions.pushWait(5);
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.potiokBoss);
   }
 
   confession() {
@@ -118,13 +109,11 @@ export class WaterCarrierInterrogationScene extends SceneManager {
     this.waterCarrier.lookAt(this.potiokBoss);
     actions.pushSpeak(this.line("confession"), 8000, "lightgreen");
     actions.pushWait(5);
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.waterCarrier);
   }
 
   murder() {
     const actions = this.potiokBoss.actionQueue;
-    const self = this;
 
     if (!this.murderLineSaid) {
       this.murderLineSaid = true;
@@ -134,14 +123,10 @@ export class WaterCarrierInterrogationScene extends SceneManager {
     actions.pushReach(this.waterCarrier);
     actions.pushWait(1);
     actions.pushSpeak(this.line("murder-B"), 4000, "red");
-    actions.pushScript({
-      onTrigger: function() {
-        self.waterCarrier.takeDamage(self.waterCarrier.statistics.hitPoints + 1, null);
-        self.triggerNextStep();
-      },
-      onCancel: function() { self.murder(); }
+    this.playActions(this.potiokBoss, () => {
+      this.waterCarrier.takeDamage(this.waterCarrier.statistics.hitPoints + 1, null);
+      this.triggerNextStep();
     });
-    actions.start();
   }
 
   orderBodyDisposal() {
@@ -150,8 +135,7 @@ export class WaterCarrierInterrogationScene extends SceneManager {
     actions.pushMovement(24, 32);
     actions.pushLookAt(this.guardA);
     actions.pushSpeak(this.line("orderBodyDisposal"), 8000, "yellow");
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.potiokBoss);
   }
 
   disposeOfBody() {

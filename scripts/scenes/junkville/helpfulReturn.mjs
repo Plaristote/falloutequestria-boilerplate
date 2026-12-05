@@ -72,8 +72,7 @@ export class HelpfulReturnScene extends SceneManager {
     this.son.tasks.removeTask("followPlayer");
     game.playerParty.removeCharacter(this.son);
     actionQueue.pushReach(this.mom, 2);
-    actionQueue.pushScript(this.triggerNextStep.bind(this));
-    actionQueue.start();
+    this.playActions(this.son);
   }
 
   finalize() {
