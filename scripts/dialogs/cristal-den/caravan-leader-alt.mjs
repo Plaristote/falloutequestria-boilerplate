@@ -1,8 +1,13 @@
 import Dialog from "./caravan-leader.mjs";
+import {getFargoGrudge} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
-// Bare-bones version of Laurie's dialog, for generic caravan leaders:
-// caravan trips, ghoul expeditions and the Thornhoof caravan.
-class ReplacementDialog extends Dialog {
+export default class ReplacementDialog extends Dialog {
+  onJoinCaravan() {
+    if (getFargoGrudge() === "refused")
+      return "banned-by-fargo";
+    return super.onJoinCaravan();
+  }
+
   onThornhoofCaravan() {
     return this.thornhoofWasValidatedByFargo()
       ? "thornhoof-caravan/accept-approved"
@@ -13,8 +18,4 @@ class ReplacementDialog extends Dialog {
     this.thornhoofCaravan.setVariable("convincedReplacement", 1);
     super.thornhoofCaravanAccepted();
   }
-}
-
-export function create(dialog) {
-  return new ReplacementDialog(dialog);
 }

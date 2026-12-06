@@ -83,6 +83,7 @@
     },
     "entryPoint": "entry",
     "states": {
+        "banned-by-fargo": {"answers": [], "mood": "neutral", "text": "banned-by-fargo"},
         "join-caravan": {
             "answers": [
                 "caravan-start",
