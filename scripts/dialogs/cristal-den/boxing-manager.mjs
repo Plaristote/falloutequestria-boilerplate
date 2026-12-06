@@ -67,9 +67,14 @@ class Dialog {
   }
 
   bets() {
-    const fighters = this.gym.script.nextNpcFighters;
-    const self = this;
+    let fighters = this.gym.script.nextNpcFighters;
 
+    if (fighters[0] == null || fighters[1] == null)
+      fighters = this.gym.script.scheduleNpcMatch();
+    return this.betsResponse(fighters);
+  }
+
+  betsResponse(fighters) {
     return {
       text: this.dialog.t("bets", { name1: fighters[0].displayName, name2: fighters[1].displayName }),
       answers: [

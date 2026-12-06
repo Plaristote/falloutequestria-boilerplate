@@ -2,11 +2,13 @@ import {RoutineComponent} from "../routine.mjs";
 import {onCatchBibinAttention} from "../../quests/cristal-den/bibins-meeting.mjs";
 
 function onChampionTitleAcquired() {
-  onCatchBibinAttention();
+  onCatchBibinAttention("champion");
+  level.script.sendBibinMessenger?.();
   game.player.statistics.togglePerk("boxingChampion", true);
 }
 
 const fightPrizes = [150, 250, 400, 800];
+const betWinningsToCatchBibinAttention = 2000;
 
 export class Gym {
   constructor(model) {
@@ -177,13 +179,12 @@ export class Gym {
 
   scheduleNpcMatch() {
     let candidates = this.boxers;
+    const combattants = [];
 
     if (this.routineComponent.getCurrentRoutineName() == "stopMatches")
       return ;
     console.log("Start match triggered", this.combatOngoing, candidates.length > 2);
     if (!this.combatOngoing && candidates.length > 2) {
-      const combattants = [];
-
       while (combattants.length < 2) {
         const i = Math.floor(Math.random() * candidates.length);
         combattants.push(candidates[i]);
@@ -192,6 +193,7 @@ export class Gym {
       this.nextNpcFighters = combattants;
       this.model.tasks.addUniqueTask("startNpcCombat", 30000, 1);
     }
+    return combattants;
   }
 
   stashPlayerInventory() {
@@ -374,6 +376,19 @@ export class Gym {
     if (this.model.getVariable("betSolved", 1) == 0) {
       this.model.setVariable("betWon", this.combatWinner.path == this.model.getVariable("betOn"))
       this.model.setVariable("betSolved", 1);
+      this.recordBetResult();
+    }
+  }
+
+  recordBetResult() {
+    const amount = this.model.getVariable("betAmount", 0);
+    const total = this.model.getVariable("betNetWinnings", 0)
+                + (this.model.getVariable("betWon", 0) == 1 ? amount : -amount);
+
+    this.model.setVariable("betNetWinnings", total);
+    if (total > betWinningsToCatchBibinAttention) {
+      onCatchBibinAttention("bets");
+      level.script.sendBibinMessenger?.();
     }
   }
 
