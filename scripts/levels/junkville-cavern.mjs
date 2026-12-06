@@ -1,4 +1,5 @@
 import {getValueFromRange} from "../behaviour/random.mjs";
+import {LevelBase} from "./base.mjs";
 import {AcidZoneEffect} from "./components/acidZoneEffect.mjs";
 import {HelpfulRescueScene} from "../scenes/junkville/helpfulRescue.mjs";
 import {
@@ -25,8 +26,9 @@ class SelectiveAcidZoneEffect extends AcidZoneEffect {
   }
 }
 
-export default class JunkvilleCavern {
+export default class JunkvilleCavern extends LevelBase {
   constructor(model) {
+    super();
     this.model = model;
     this.acidZone = new SelectiveAcidZoneEffect(this, {
       zone: level.tilemap.getZone("acid-zone"),
