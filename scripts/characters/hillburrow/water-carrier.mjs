@@ -30,7 +30,9 @@ export const waterCarrierLeavePositions = {
 
 function scheduleNextStep() {
   this.model.actionQueue.pushWait(10);
-  this.model.actionQueue.pushScript(() => { this.currentTaskStep++; });
+  this.model.actionQueue.pushScript({
+    onTrigger: () => { this.currentTaskStep++; }
+  });
 }
 
 function scheduleReachCaseStep(x, y, range) {
