@@ -24,33 +24,34 @@ class Scene extends SceneManager {
     const actions = this.victim.actionQueue;
     actions.pushSpeak(i18n.t("dialogs.unhaus/ovipostor.scene-victim-line"), 3500);
     actions.pushWait(2);
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.victim);
   }
 
   takeAppearence() {
     const actions = this.changeling.actionQueue;
     actions.pushSpeak(i18n.t("dialogs.unhaus/ovipostor.scene-line"), 5000);
     actions.pushWait(1);
-    actions.pushScript(() => {
+    this.playActions(this.changeling, () => {
       this.changeling.script.changelingImitate(this.victim);
       this.triggerNextStep();
     });
-    actions.start();
   }
 
   performMurder() {
     const actions = this.changeling.actionQueue;
+    const kill = () => {
+      if (this.victim.isAlive())
+        this.victim.takeSanctionedDamage(this.victim.statistics.hitPoints, this.changeling);
+    };
     actions.pushWait(1);
     actions.pushAnimation("use");
     actions.pushWait(1);
-    actions.pushScript(() => {
-      this.victim.takeSanctionedDamage(this.victim.statistics.hitPoints, this.changeling);
-    });
+    actions.pushScript(kill);
     actions.pushWait(2);
     actions.pushLookAt(game.player);
-    actions.pushScript(this.triggerNextStep.bind(this));
-    actions.start();
+    this.playActions(this.changeling,
+      () => this.triggerNextStep(),
+      () => { kill(); this.triggerNextStep(); });
   }
 
   finalize() {
