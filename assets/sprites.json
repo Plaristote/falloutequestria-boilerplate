@@ -1335,7 +1335,7 @@
             "height": 66,
             "offsetX": 0,
             "offsetY": 0,
-            "repeat": false,
+            "repeat": true,
             "source": "wall-decoration/cristal-den/bibins.png",
             "width": 67
         },
@@ -1739,6 +1739,42 @@
             "offsetX": 0,
             "offsetY": 684,
             "repeat": false,
+            "width": 124
+        },
+        "running-down": {
+            "frameCount": 3,
+            "frameInterval": 200,
+            "height": 62,
+            "offsetX": 124,
+            "offsetY": 0,
+            "repeat": true,
+            "width": 124
+        },
+        "running-left": {
+            "frameCount": 4,
+            "frameInterval": 200,
+            "height": 62,
+            "offsetX": 124,
+            "offsetY": 62,
+            "repeat": true,
+            "width": 124
+        },
+        "running-right": {
+            "frameCount": 4,
+            "frameInterval": 200,
+            "height": 62,
+            "offsetX": 124,
+            "offsetY": 124,
+            "repeat": true,
+            "width": 124
+        },
+        "running-up": {
+            "frameCount": 3,
+            "frameInterval": 200,
+            "height": 62,
+            "offsetX": 124,
+            "offsetY": 186,
+            "repeat": true,
             "width": 124
         },
         "use-down": {
@@ -2267,6 +2303,42 @@
             "offsetX": 0,
             "offsetY": 451,
             "repeat": false,
+            "width": 85
+        },
+        "running-down": {
+            "frameCount": 3,
+            "frameInterval": 200,
+            "height": 41,
+            "offsetX": 0,
+            "offsetY": 0,
+            "repeat": true,
+            "width": 85
+        },
+        "running-left": {
+            "frameCount": 3,
+            "frameInterval": 200,
+            "height": 41,
+            "offsetX": 0,
+            "offsetY": 41,
+            "repeat": true,
+            "width": 85
+        },
+        "running-right": {
+            "frameCount": 3,
+            "frameInterval": 200,
+            "height": 41,
+            "offsetX": 0,
+            "offsetY": 82,
+            "repeat": true,
+            "width": 85
+        },
+        "running-up": {
+            "frameCount": 3,
+            "frameInterval": 200,
+            "height": 41,
+            "offsetX": 0,
+            "offsetY": 123,
+            "repeat": true,
             "width": 85
         },
         "use-down": {
@@ -5181,6 +5253,42 @@
             "repeat": false,
             "width": 98
         },
+        "running-down": {
+            "frameCount": 8,
+            "frameInterval": 220,
+            "height": 112,
+            "offsetX": 729,
+            "offsetY": 224,
+            "repeat": true,
+            "width": 80
+        },
+        "running-left": {
+            "frameCount": 8,
+            "frameInterval": 220,
+            "height": 112,
+            "offsetX": 729,
+            "offsetY": 336,
+            "repeat": true,
+            "width": 80
+        },
+        "running-right": {
+            "frameCount": 8,
+            "frameInterval": 220,
+            "height": 112,
+            "offsetX": 729,
+            "offsetY": 112,
+            "repeat": true,
+            "width": 80
+        },
+        "running-up": {
+            "frameCount": 8,
+            "frameInterval": 220,
+            "height": 112,
+            "offsetX": 729,
+            "offsetY": 0,
+            "repeat": true,
+            "width": 80
+        },
         "use-down": {
             "frameCount": 12,
             "frameInterval": 150,
@@ -5246,7 +5354,7 @@
         },
         "walking-up": {
             "frameCount": 8,
-            "frameInterval": 160,
+            "frameInterval": 275,
             "height": 112,
             "offsetX": 729,
             "offsetY": 0,
@@ -6242,6 +6350,44 @@
             "offsetX": 0,
             "offsetY": 0,
             "repeat": false,
+            "width": 40
+        },
+        "running-down": {
+            "frameCount": 3,
+            "frameInterval": 120,
+            "height": 40,
+            "offsetX": 0,
+            "offsetY": 0,
+            "repeat": true,
+            "width": 40
+        },
+        "running-left": {
+            "frameCount": 3,
+            "frameInterval": 120,
+            "height": 40,
+            "offsetX": 0,
+            "offsetY": 40,
+            "repeat": true,
+            "source": "critters/rats.png",
+            "width": 40
+        },
+        "running-right": {
+            "frameCount": 3,
+            "frameInterval": 120,
+            "height": 40,
+            "offsetX": 0,
+            "offsetY": 120,
+            "repeat": true,
+            "source": "critters/rats.png",
+            "width": 40
+        },
+        "running-up": {
+            "frameCount": 3,
+            "frameInterval": 120,
+            "height": 40,
+            "offsetX": 0,
+            "offsetY": 80,
+            "repeat": true,
             "width": 40
         },
         "use-down": {
@@ -7780,6 +7926,42 @@
             "repeat": false,
             "width": 86
         },
+        "running-down": {
+            "frameCount": 7,
+            "frameInterval": 80,
+            "height": 47,
+            "offsetX": 650,
+            "offsetY": 97,
+            "repeat": true,
+            "width": 59
+        },
+        "running-left": {
+            "frameCount": 7,
+            "frameInterval": 80,
+            "height": 47,
+            "offsetX": 650,
+            "offsetY": 195,
+            "repeat": true,
+            "width": 59
+        },
+        "running-right": {
+            "frameCount": 7,
+            "frameInterval": 80,
+            "height": 47,
+            "offsetX": 650,
+            "offsetY": 52,
+            "repeat": true,
+            "width": 59
+        },
+        "running-up": {
+            "frameCount": 7,
+            "frameInterval": 80,
+            "height": 47,
+            "offsetX": 650,
+            "offsetY": 240,
+            "repeat": true,
+            "width": 59
+        },
         "walking-down": {
             "frameCount": 7,
             "frameInterval": 100,
@@ -8003,6 +8185,42 @@
             "repeat": false,
             "width": 128
         },
+        "running-down": {
+            "frameCount": 3,
+            "frameInterval": 120,
+            "height": 66,
+            "offsetX": 0,
+            "offsetY": 0,
+            "repeat": true,
+            "width": 128
+        },
+        "running-left": {
+            "frameCount": 3,
+            "frameInterval": 120,
+            "height": 66,
+            "offsetX": 0,
+            "offsetY": 134,
+            "repeat": true,
+            "width": 128
+        },
+        "running-right": {
+            "frameCount": 3,
+            "frameInterval": 120,
+            "height": 66,
+            "offsetX": 0,
+            "offsetY": 67,
+            "repeat": true,
+            "width": 128
+        },
+        "running-up": {
+            "frameCount": 3,
+            "frameInterval": 120,
+            "height": 66,
+            "offsetX": 0,
+            "offsetY": 201,
+            "repeat": true,
+            "width": 128
+        },
         "slip-down": {
             "frameCount": 6,
             "frameInterval": 140,
@@ -8072,7 +8290,7 @@
             "height": 66,
             "offsetX": 0,
             "offsetY": 201,
-            "repeat": false,
+            "repeat": true,
             "width": 128
         }
     },
