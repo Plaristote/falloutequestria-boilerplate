@@ -43,6 +43,7 @@ export default class JunkvilleCavern extends LevelBase {
   onLoaded() {
     if (helpfulHasDisappeared()) this.prepareHelpful();
     if (findHelpfulRescueRouteState() === 1) this.prepareHelpfulRescue();
+    else if (level.hasVariable("scene-helpful-rescue")) this.scene = new HelpfulRescueScene(this);
     if (this.liveBandits.length > 0) {
       game.diplomacy.setAsEnemy(true, "player", "cavern-bandits");
       game.diplomacy.setAsEnemy(true, "junkville", "cavern-bandits");

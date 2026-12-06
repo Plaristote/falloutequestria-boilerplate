@@ -7,7 +7,8 @@ export class HelpfulRescueScene extends SceneManager {
     this.mom = game.getCharacter("junkville-copain-mom");
     this.dad = game.getCharacter("junkville-copain-dad");
     this.son = game.getCharacter("helpful-copain");
-    this.son.setAnimation("dead");
+    if (!this.son.hasVariable("slint-crafted"))
+      this.son.setAnimation("dead");
   }
 
   get actors() {

@@ -86,6 +86,8 @@ class Level extends LevelBase {
   onLoaded() {
     this.helpfulReturnScene = new HelpfulReturnScene(this);
     super.onLoaded();
+    if (level.hasVariable("scene-negociation-assembly"))
+      this.negociationScene;
     level.tasks.addUniqueTask("assemblyChatter", 3500, 0);
     this.prepareRathian();
     this.prepareCook();
