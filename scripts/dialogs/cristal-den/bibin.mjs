@@ -1,6 +1,8 @@
 import {QuestHelper, QuestFlags, requireQuest} from "../../quests/helpers.mjs";
 import {skillContest} from "../../cmap/helpers/checks.mjs";
 import * as Potioks from "../../quests/cristal-den/potioks.mjs";
+import {noticedForBets} from "../../quests/cristal-den/bibins-meeting.mjs";
+import {AlarmLevel} from "../../characters/components/alarm.mjs";
 import {allPotiokTargetsDead} from "../../quests/cristal-den/bibins-potiok-assassination.mjs";
 
 class Dialog {
@@ -16,7 +18,7 @@ class Dialog {
       this.meetingQuest.hidden = false;
       this.meetingQuest.completed = true;
       if (this.meetingQuest.isObjectiveCompleted("catchBibinAttention"))
-        return "entry/caught-attention";
+        return noticedForBets() ? "entry/caught-attention-bets" : "entry/caught-attention";
       return "entry/intruding";
     }
   }
@@ -31,6 +33,34 @@ class Dialog {
     actions.reset();
     actions.pushReach(game.player);
     actions.start();
+  }
+
+  onRefuseJob() {
+    if (!noticedForBets())
+      return ; // The answer leads where it usually does
+    if (this.warnedAboutRefusal)
+      return "bets/execution";
+    this.warnedAboutRefusal = true;
+    return "bets/refusal-warning";
+  }
+
+  onReconsiderJob() {
+    if (this.canStartSecondQuest())
+      return "enforcers/intro";
+    if (this.canStartThirdQuest())
+      return "pinnedHerd/intro";
+    if (this.canStartFourthQuest())
+      return "potiokAssassination/intro";
+    return "sabotage/intro";
+  }
+
+  executePlayer() {
+    this.callGuards();
+    level.find("hostel.guards.**.*").forEach(guard => {
+      if (guard.isAlive())
+        guard.script.receiveAlarmSignal(game.player.position.x, game.player.position.y,
+                                        game.player.floor, game.player, AlarmLevel.ShootOnSight);
+    });
   }
 
   isSaboteurDead() {

@@ -1,6 +1,11 @@
 {
     "dialogs": {
         "cristal-den/bibin": {
+            "entry/caught-attention-bets": "Ah, voilà mon poney chanceux ! Je t'attendais. Tu paries, tu gagnes, tu paries encore, tu gagnes encore… Mon trésorier est au bord des larmes. Personne n'a autant de veine chez moi sans que je n'aie envie de le rencontrer.",
+            "bets/refusal-warning": "<p>Non ? Attends, que je comprenne bien. Tu viens chez moi, tu repars avec <i>mes</i> capsules, avec une chance qu'aucun poney honnête n'a jamais eue… et tu te refuses à moi ?</p><p>Tu me dois quelque chose. Réfléchis bien à ce que tu vas dire.</p>",
+            "bets/execution": "<p>Donc t'es un voleur <i>et</i> un ingrat. Voyons jusqu'où ta chance va te mener.</p><p>Gardes ! Tuez-moi ça !</p>",
+            "bets-reconsider": "D'accord, d'accord. Reparle-moi de ce boulot.",
+            "bets-refuse-again": "J'ai gagné ces capsules à la loyale. C'est toujours non.",
             "about-herd-ask-betrayal": "Alors ton baratin sur la démocratie, tout ça, c'était des conneries ?",
             "about-herd-ask-people-fate": "Qu'est-ce qui arrivera aux gens d'ici ?",
             "about-herd-ask-takeover": "Tu prépare un renversement.",
@@ -62,7 +67,7 @@
             "enforcers/intro": "<p>Oh oui. Je crois que t'es prêt à rentrer dans le dur.  Cette fois, on  va mettre fin à l'oppression du Havre Cristallin sur nous autres. Les barbouzes de cette ville ne barbouzeront plus rien.</p>\n<p>Je veux que tu entre dans leur station de \"police\", dans le centre ville. Au sous-sol, il y a un dépôt d'armement. Trouve un moyen d'y entrer, et fais-moi péter tout ça.",
             "enforcers/report": "<p>Ouais. J'ai entendu le feu d'artifice d'ici. Bon travail, mon pote. Tiens, voilà ta récompense.</p>\n<p><i>Il te tends {{enforcersReward}} capsules.</i></p>",
             "entry-exit": "Rien, ciao !",
-            "entry/caught-attention": "Ah, te voilà enfin ! Tu m'as fait attendre. Tout le monde parle de toi, en ce moment. Je voulais voir la légende en personne !",
+            "entry/caught-attention": "Ah, te voilà enfin ! Je t'attendais. Les bas-fonds se sont trouvés un nouveau champion, et tout le monde ne parle que de ça. Je voulais voir le poney en chair et en os !",
             "entry/default": "Yo. Ca gaze ? De quoi t'as besoin ?",
             "entry/introduction": "Moi, c'est Bibin. Détenteur de ce lieu et leader du bidonville du Havre Cristallin.",
             "entry/intruder/intro": "En voilà, un talent intéressant. Ok, t'as toute mon attention. Est-ce que tu voudrais bosser pour moi ? Je pense pouvoir te trouver du travail.",

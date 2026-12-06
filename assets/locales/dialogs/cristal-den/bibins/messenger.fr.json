@@ -1,0 +1,14 @@
+{
+    "dialogs": {
+        "cristal-den/bibins/messenger": {
+            "entry": "Hé, champion ! Attends. Bibin veut te voir.",
+            "entry-bets": "Hé, toi. Ouais, toi, le chanceux. Bibin veut te voir.",
+            "why": "La banlieue a un nouveau champion. Bibin aime connaître les poneys qui cognent comme ça.",
+            "why-bets": "Tu repars de la table des paris avec un paquet de capsules. Les capsules de Bibin. Il a remarqué.",
+            "where": "Dans son bureau, à l'étage. Son garde du corps te laissera passer. Ne le fais pas attendre.",
+            "ask-why": "Qu'est-ce qu'il me veut ?",
+            "ask-where": "Où est-ce que je le trouve ?",
+            "exit": "D'accord."
+        }
+    }
+}

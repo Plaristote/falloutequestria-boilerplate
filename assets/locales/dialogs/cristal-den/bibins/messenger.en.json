@@ -1,0 +1,14 @@
+{
+    "dialogs": {
+        "cristal-den/bibins/messenger": {
+            "entry": "Hey, champ ! Wait up. Bibin wants to see you.",
+            "entry-bets": "Hey, you. Yeah, you, the lucky one. Bibin wants to see you.",
+            "why": "You're the slums new champion. Of course Bibin would want a chance to have a talk.",
+            "why-bets": "He noticed your... uncanny money-making abilities. But you seem like a reasonable and capable poney. He only wants to talk.",
+            "where": "His office is upstairs. His bodyguard will let you through. Don't make him wait.",
+            "ask-why": "What does he want with me ?",
+            "ask-where": "Where do I find him ?",
+            "exit": "Alright."
+        }
+    }
+}

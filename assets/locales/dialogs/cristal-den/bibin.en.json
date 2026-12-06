@@ -1,6 +1,11 @@
 {
     "dialogs": {
         "cristal-den/bibin": {
+            "entry/caught-attention-bets": "Ah, there's my lucky pony ! I've been expecting you. You bet, you win, you bet again, you win again… My bookmaker is close to tears. Nopony's that lucky in my house without me wanting to meet them.",
+            "bets/refusal-warning": "<p>No ? Let me get this straight. You come into my house, you walk off with <i>my</i> caps, with a luck no honest pony ever had… and now you won't lift a hoof for me ?</p><p>You owe me, pal. Think very carefully about your next words.</p>",
+            "bets/execution": "<p>So you're a thief <i>and</i> an ingrate. Let's see how far that luck of yours goes.</p><p>Guards ! Kill this one !</p>",
+            "bets-reconsider": "Alright, alright. Tell me about that job again.",
+            "bets-refuse-again": "I won those caps fair and square. The answer is still no.",
             "about-herd-ask-betrayal": "All that talk about democracy, freeing the slums… that was bullshit then ?",
             "about-herd-ask-people-fate": "What happens to the people here ?",
             "about-herd-ask-takeover": "You're preparing a takeover.",
@@ -62,7 +67,7 @@
             "enforcers/intro": "<p>Oh yeah. I think you're ready for something more serious. A bit more involved. Today we're putting an end to the oppression in the Crystal Den. The town's enforcers will enforce no more.</p>\n<p>I want you to get inside the \"police\" station, in the town's center. Down in the basement, there's a weapon stash. Find a way to get inside, and blow it up.",
             "enforcers/report": "<p>Tartarus, YES ! We could see the fireworks from over here ! Good job, pal ! Here's your reward, you earned it.</p>\n<p><i>He gives you {{enforcersReward}} caps.</i></p>",
             "entry-exit": "Nothing, bye !",
-            "entry/caught-attention": "Ah, you're finally there ! I've been expecting you. Everypony's been talking about you lately. I want to know what the fuss is all about !",
+            "entry/caught-attention": "Ah, you're finally there ! I've been expecting you. The slums have got themselves a new champion, and everypony's been talking about it. I want to know what the fuss is all about !",
             "entry/default": "Hey. What's up ? Anything you need from me ?",
             "entry/introduction": "I'm Bibin. Owner of this place and benevolant leader of the Cristal Den slums.",
             "entry/intruder/intro": "Interesking skill you have. Alright, you've got my attention. Would you like to work for me ? I think I might be able to put you to good use.",

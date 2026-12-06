@@ -14,9 +14,28 @@ export function shouldWarnBibinWantsToSeePlayer() {
      && !quest.isObjectiveCompleted("talkToBibin");
 }
 
-export function onCatchBibinAttention() {
+// ["champion", "bets"]
+export function onCatchBibinAttention(reason = "champion") {
   const quest = requireQuest(questName, QuestFlags.HiddenQuest);
+
+  if (quest.isObjectiveCompleted("catchBibinAttention") || quest.completed || quest.failed)
+    return ;
+  quest.setVariable("noticedFor", reason);
   quest.completeObjective("catchBibinAttention");
+}
+
+export function noticedForBets() {
+  return game.quests.getQuest(questName)?.getVariable("noticedFor", "champion") === "bets";
+}
+
+export function shouldSendBibinMessenger() {
+  const quest = game.quests.getQuest(questName);
+
+  return !!quest && !quest.hasVariable("invitationDelivered") && shouldWarnBibinWantsToSeePlayer();
+}
+
+export function onBibinInvitationDelivered() {
+  requireQuest(questName, QuestFlags.NormalQuest).setVariable("invitationDelivered", 1);
 }
 
 export class BibinsMeeting extends QuestHelper {

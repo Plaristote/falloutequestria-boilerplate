@@ -1,0 +1,41 @@
+{
+    "answers": {
+        "ask-why": {
+            "state": "why",
+            "text": "ask-why"
+        },
+        "ask-where": {
+            "state": "where",
+            "text": "ask-where"
+        },
+        "exit": {
+            "text": "exit"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "answers": [
+                "ask-why",
+                "ask-where",
+                "exit"
+            ],
+            "hook": "invitation",
+            "text": "entry"
+        },
+        "why": {
+            "answers": [
+                "ask-where",
+                "exit"
+            ],
+            "hook": "reason",
+            "text": "why"
+        },
+        "where": {
+            "answers": [
+                "exit"
+            ],
+            "text": "where"
+        }
+    }
+}

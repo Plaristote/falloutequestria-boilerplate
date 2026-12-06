@@ -1,5 +1,13 @@
 {
     "answers": {
+        "bets-reconsider": {
+            "hook": "onReconsiderJob",
+            "text": "bets-reconsider"
+        },
+        "bets-refuse-again": {
+            "state": "bets/execution",
+            "text": "bets-refuse-again"
+        },
         "about-herd-ask-betrayal": {
             "state": "about-herd/about-cristal-den/on-betrayal",
             "text": "about-herd-ask-betrayal"
@@ -131,6 +139,7 @@
             "text": "enforcers-ask-about-payment"
         },
         "enforcers-reject-job": {
+            "hook": "onRefuseJob",
             "text": "sabotage-reject-job"
         },
         "enforcers-trigger-report": {
@@ -190,6 +199,7 @@
             "text": "necessary-action-bullshit-join"
         },
         "necessary-action-bullshit-neutral": {
+            "hook": "onRefuseJob",
             "state": "job-refusal",
             "text": "necessary-action-bullshit-neutral"
         },
@@ -219,14 +229,17 @@
             "text": "potiokAssassination/accept-enthusiast"
         },
         "potiokAssassination/reject-fight": {
+            "hook": "onRefuseJob",
             "state": "potiokAssassination/rejected",
             "text": "potiokAssassination/reject-fight"
         },
         "potiokAssassination/reject-preacefully": {
+            "hook": "onRefuseJob",
             "state": "potiokAssassination/rejected",
             "text": "potiokAssassination/reject-preacefully"
         },
         "refuse-to-work": {
+            "hook": "onRefuseJob",
             "state": "job-refusal",
             "text": "refuse-to-work"
         },
@@ -256,6 +269,7 @@
             "text": "rescue-failed-justify"
         },
         "rescue-reject-job": {
+            "hook": "onRefuseJob",
             "text": "sabotage-reject-job"
         },
         "rescue-report-exit": {
@@ -285,6 +299,7 @@
             "text": "sabotage-ask-suitcase-contents"
         },
         "sabotage-reject-job": {
+            "hook": "onRefuseJob",
             "text": "sabotage-reject-job"
         },
         "sabotage-report-ask-reward": {
@@ -361,6 +376,28 @@
     },
     "entryPoint": "entry/default",
     "states": {
+        "entry/caught-attention-bets": {
+            "answers": [
+                "caught-attention-ask-who",
+                "caught-attention-answer-surprised"
+            ],
+            "mood": "cocky",
+            "text": "entry/caught-attention-bets"
+        },
+        "bets/refusal-warning": {
+            "answers": [
+                "bets-reconsider",
+                "bets-refuse-again"
+            ],
+            "mood": "angry",
+            "text": "bets/refusal-warning"
+        },
+        "bets/execution": {
+            "answers": [],
+            "hook": "executePlayer",
+            "mood": "angry",
+            "text": "bets/execution"
+        },
         "about-herd/about-cristal-den/asked-when": {
             "answers": [
                 "about-herd-to-exit"
