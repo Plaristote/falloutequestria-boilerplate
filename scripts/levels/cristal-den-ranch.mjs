@@ -8,6 +8,20 @@ export const RanchAccess = {
 };
 
 export default class extends LevelBase {
+  get faction() {
+    return "potioks";
+  }
+
+  get guards() {
+    const guards = [];
+    const doorGuard = level.findObject("ranch.door-guard");
+    const bunkerGuard = level.findObject("bunker.guard#1");
+
+    if (doorGuard) guards.push(doorGuard);
+    if (bunkerGuard) guards.push(bunkerGuard);
+    return guards;
+  }
+
   get ranchAccess() {
     return level.getVariable("access", RanchAccess.None);
   }
