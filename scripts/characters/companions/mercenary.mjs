@@ -7,6 +7,12 @@ export default class Sheriff extends CompanionCharacter {
     this.fallbackFaction = "ash-aven";
   }
 
+  get cityRemarks() {
+    return {
+      "cristal-den": "companion-remarks.mercenary.cristal-den"
+    };
+  }
+
   get home() {
     return {
       level: "capital-theater",

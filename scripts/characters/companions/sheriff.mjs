@@ -7,6 +7,12 @@ export default class Sheriff extends CompanionCharacter {
     this.fallbackFaction = "hillburrow";
   }
 
+  get cityRemarks() {
+    return {
+      "capital": "companion-remarks.sheriff.capital"
+    };
+  }
+
   get home() {
     return {
       level: "hillburrow-entrance",
