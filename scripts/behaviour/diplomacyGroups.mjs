@@ -1,5 +1,5 @@
 export const DiplomacyGroups = [
-  { when: "cristal-den", hostileTo: ["potioks", "cristal-den-slavers", "cristal-den-slaves", "cristal-den-brothel"] },
+  { when: "cristal-den", hostileTo: ["potioks", "cristal-den-guard", "bibins-band", "cristal-den-slavers", "cristal-den-slaves", "cristal-den-brothel"] },
   { when: "potioks",     hostileTo: ["hillburrow-potioks"] },
   { when: "hillburrow",  hostileTo: ["hillburrow-potioks"] }
 ];
