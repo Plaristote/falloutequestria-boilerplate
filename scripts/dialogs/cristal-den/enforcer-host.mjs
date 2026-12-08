@@ -1,10 +1,7 @@
+import Helper from "../helpers.mjs";
 import {areDenSlaversDead} from "../../characters/cristal-den/slavers/denSlaversDead.mjs";
 
-class Dialog {
-  constructor(dialog) {
-    this.dialog = dialog;
-  }
-
+export default class extends Helper {
   onAskAboutTrouble() {
     if (areDenSlaversDead() && this.askAboutPlaceUseDenSlaverIntro())
       return "on-trouble-slavers-wiped-out";
@@ -20,8 +17,4 @@ class Dialog {
     }
     return false;
   }
-}
-
-export function create(dialog) {
-  return new Dialog(dialog);
 }

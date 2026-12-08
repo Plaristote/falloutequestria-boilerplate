@@ -4,6 +4,10 @@ import {requireQuest} from "../quests/helpers.mjs";
 const faction = "stabletech-facility";
 
 export class JunkvilleStabletechFacility extends LevelBase {
+  get exteriorAmbiance() {
+    return "dirty-lab";
+  }
+
   initialize() {
     game.diplomacy.addFaction(faction);
     this.setSecurityEnabled(true);

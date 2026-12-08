@@ -1,8 +1,9 @@
+import Helper from "../helpers.mjs";
 import HealerComponent from "../healer.mjs";
 
-class Dialog {
+export default class extends Helper {
   constructor(dialog) {
-    this.dialog = dialog;
+    super(dialog);
     this.healer = new HealerComponent(this);
     this.healer.makeCashPromptText = function(target, cost) {
       if (target === game.playerParty)

@@ -4,6 +4,10 @@ import {saboteurShouldDisappear} from "../quests/hillburrow/sabotage.mjs";
 import {shouldMurdererDisappear} from "../quests/hillburrow/oldSheriffMurder.mjs";
 
 export class Hillburrow extends LevelBase {
+  get interiorAmbiance() {
+    return "crafty-interior";
+  }
+
   initialize() {
     level.tasks.addUniqueTask("refreshWaterCarrier", 60000, 0);
   }

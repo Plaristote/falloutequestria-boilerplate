@@ -1,8 +1,6 @@
-class Dialog {
-  constructor(dialog) {
-    this.dialog = dialog;
-  }
+import Helper from "../helpers.mjs";
 
+class Dialog extends Helper {
   get gym() {
     return this.dialog.npc.parent;
   }

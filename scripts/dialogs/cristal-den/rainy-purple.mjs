@@ -1,9 +1,4 @@
-class Dialog {
-  constructor(dialog) {
-    this.dialog = dialog;
-  }
-}
+import Helper from "../helpers.mjs";
 
-export function create(dialog) {
-  return new Dialog(dialog);
+export default class extends Helper {
 }

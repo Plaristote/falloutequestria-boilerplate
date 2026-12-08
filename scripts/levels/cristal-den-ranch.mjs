@@ -7,9 +7,19 @@ export const RanchAccess = {
   MatriarchOffice: 3
 };
 
+const BunkerFloor = 2;
+
 export default class extends LevelBase {
   get faction() {
     return "potioks";
+  }
+
+  get interiorAmbiance() {
+    return "crafty-interior";
+  }
+
+  dialogAmbiance(npc, roof) {
+    return npc.floor === BunkerFloor ? "potiok-bunker" : super.dialogAmbiance(npc, roof);
   }
 
   get guards() {

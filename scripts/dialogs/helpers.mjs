@@ -1,21 +1,8 @@
 import {skillCheck, skillContest} from "../cmap/helpers/checks.mjs";
 
-export function ambianceForNpc(npc) {
-  const levelScript = typeof level !== "undefined" ? level.script : null;
-
-  if (levelScript && levelScript.ambiance) {
-    if (typeof levelScript.ambiance == "function")
-      return levelScript.ambiance(this.dialog.npc);
-    else
-      return levelScript.ambiance;
-  }
-  return "wasteland";
-}
-
 export default class DialogHelper {
   constructor(dialog) {
     this.dialog = dialog;
-    this.dialog.ambiance = ambianceForNpc(this.dialog.npc);
     //this.updateMood();
   }
 

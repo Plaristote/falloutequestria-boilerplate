@@ -1,12 +1,9 @@
+import Helper from "../helpers.mjs";
 import {skillCheck} from "../../cmap/helpers/checks.mjs";
 import {requireQuest, QuestFlags} from "../../quests/helpers.mjs";
 import {isLaurieDead, getFargoGrudge, setFargoGrudge} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
-class Dialog {
-  constructor(dialog) {
-    this.dialog = dialog;
-  }
-
+export default class extends Helper {
   getEntryPoint() {
     switch (getFargoGrudge()) {
     case "pending":
@@ -242,8 +239,4 @@ class Dialog {
     game.player.inventory.removeItemOfType("bottlecaps", this.thornhoofCaravanCost);
     this.dialog.npc.inventory.addItemOfType("bottlecaps", this.thornhoofCaravanCost);
   }
-}
-
-export function create(dialog) {
-  return new Dialog(dialog);
 }

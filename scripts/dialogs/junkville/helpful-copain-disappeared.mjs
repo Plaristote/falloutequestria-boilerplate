@@ -4,7 +4,7 @@ class Dialog {
   constructor(dialog) {
     this.quest = requireQuest("junkville/findHelpful");
     this.dialog = dialog;
-    this.ambiance = "cavern";
+    this.dialog.ambiance = "cavern";
     game.loadingScreenBackground = "helpful_copain";
   }
 

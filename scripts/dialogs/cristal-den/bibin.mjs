@@ -1,3 +1,4 @@
+import Helper from "../helpers.mjs";
 import {QuestHelper, QuestFlags, requireQuest} from "../../quests/helpers.mjs";
 import {skillContest} from "../../cmap/helpers/checks.mjs";
 import * as Potioks from "../../quests/cristal-den/potioks.mjs";
@@ -5,9 +6,9 @@ import {noticedForBets} from "../../quests/cristal-den/bibins-meeting.mjs";
 import {AlarmLevel} from "../../characters/components/alarm.mjs";
 import {allPotiokTargetsDead} from "../../quests/cristal-den/bibins-potiok-assassination.mjs";
 
-class Dialog {
+export default class extends Helper {
   constructor(dialog) {
-    this.dialog = dialog;
+    super(dialog);
     this.meetingQuest = requireQuest("cristal-den/bibins-meeting");
     if (!this.meetingQuest.completed)
       this.meetingQuest.completeObjective("talkToBibin");
@@ -323,8 +324,4 @@ class Dialog {
   onHerdCooperationAccepted() {
     // TODO ?
   }
-}
-
-export function create(dialog) {
-  return new Dialog(dialog);
 }

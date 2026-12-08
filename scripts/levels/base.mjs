@@ -6,6 +6,20 @@ export class LevelBase {
     this.model = level;
   }
 
+  dialogAmbiance(npc, roof) {
+    if (roof)
+      return this.interiorAmbiance;
+    return this.exteriorAmbiance;
+  }
+
+  get interiorAmbiance() {
+    return this.exteriorAmbiance;
+  }
+
+  get exteriorAmbiance() {
+    return "wasteland";
+  }
+
   onLoaded() {
     if (game.script.loadCaravanIntoCity)
       this.loadCaravanIntoCity();

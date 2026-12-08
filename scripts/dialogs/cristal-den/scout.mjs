@@ -1,10 +1,7 @@
+import Helper from "../helpers.mjs";
 import {skillContest} from "../../cmap/helpers/checks.mjs";
 
-export default class Scout {
-  constructor(dialog) {
-    this.dialog = dialog;
-  }
-
+export default class Scout extends Helper {
   canIntimidate() {
     return !level.hasVariable("intimidated");
   }

@@ -9,6 +9,10 @@ import {HelpfulReturnScene} from "../scenes/junkville/helpfulReturn.mjs";
 import {sayChatter, gatherStragglers} from "../characters/junkville/assembly.mjs";
 
 class Level extends LevelBase {
+  get interiorAmbiance() {
+    return "junkville";
+  }
+
   constructor(model) {
     super(model);
     this.faction = "junkville";

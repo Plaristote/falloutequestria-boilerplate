@@ -3,6 +3,10 @@ import {AlarmLevel, callGuards} from "../characters/components/alarm.mjs";
 import {StableOutsidersComponent} from "./components/stableOutsiders.mjs";
 
 export default class extends LevelBase {
+  get exteriorAmbiance() {
+    return "vault";
+  }
+
   constructor() {
     super();
     this.outsiders = new StableOutsidersComponent(this);

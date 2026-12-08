@@ -4,11 +4,14 @@ import HiveElevator from "./components/unhausHiveElevator.mjs";
 import {BacktrackCaptureScene} from "../scenes/unhaus/backtrackCapture.mjs";
 
 export default class extends LevelBase {
+  get exteriorAmbiance() {
+    return "cavern";
+  }
+
   constructor(model) {
     super(model);
     this.hiveElevator = new HiveElevator();
     this.caput = game.getCharacter("unhaus/idiot-changeling");
-    this.ambiance = "cavern";
     this.faction = "changeling-hive";
   }
 
