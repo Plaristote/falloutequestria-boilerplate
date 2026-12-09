@@ -22,9 +22,13 @@ export const IncidentTypes = {
   lockpick:  { severity: 15,  threshold: 15, reputation: -4 },
   theft:     { severity: 15,  threshold: 15, reputation: -20 },
   fence:     { severity: 25,  threshold: 15, reputation: -5 },
+  trespass:  { severity: 25,  threshold: 10, reputation: -10 },
   forbidden: { severity: 25,  threshold: 0,  reputation: -25, forgivable: false }, // objects with interactionIsCrime = true
   explosion: { severity: 30,  threshold: 0,  reputation: -10, victimSeverity: 10, victimReputation: -30, propertySeverity: 10, propertyReputation: -10 }
 };
+
+// How long after closing time a shop stays merely closed (the owner says so) before staying inside is trespassing
+export const TrespassGraceSeconds = 60 * 60;
 
 // Killing someone whose script says deathAttribution = "obvious" always commits, and costs this much more
 export const ObviousKillReputation = -50;

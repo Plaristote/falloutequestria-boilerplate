@@ -2,6 +2,7 @@ import {callGuards, AlarmLevel} from "../characters/components/alarm.mjs";
 import {RoutineComponent} from "./routine.mjs";
 import {overrideBehaviour} from "./override.mjs";
 import * as incidents from "./incidents/index.mjs";
+import PrivateZone from "./privateZone.mjs";
 
 const stealReactions = [
   {content: i18n.t("bubbles.steal-warning-1"), duration: 2500, color: "yellow"},
@@ -30,8 +31,9 @@ function displayRandomTextBubble(character, options) {
   character.script.displayRandomTextBubble(options);
 }
 
-export class Shop {
+export class Shop extends PriateZone {
   constructor(model, routine) {
+    super(model);
     this.model = model;
     this.isShop = true;
     this.maxShopliftAttempts = 3;
@@ -50,6 +52,20 @@ export class Shop {
     return this.model.findObject("owner")
         || this.model.parent.findObject("owner")
         || this.model.find(object => object.type == "Character")[0];
+  }
+
+  get privateZones() {
+    return this.shopOwner?.script?.shopPrivateZones || [];
+  }
+
+  get trespassIsCrime() {
+    const closing = this.routineComponent.routine.find(routine => routine.callback === "closeShopRoutine");
+
+    if (!this.opened && closing && this.shopOwner && this.shopOwner.isAlive()) {
+      secondsSinceClose = (60*60*24) - game.timeManager.secondsUntilTime(closing);
+      return secondsSinceClose > TrespassGraceSeconds;
+    }
+    return false;
   }
 
   get shopShelfs() {
@@ -185,6 +201,8 @@ export class Shop {
   }
   
   onZoneEntered(object) {
+    if (object === game.player)
+      super.onZoneEntered(object);
     if (!level.combat && this.canShopOwnerNoticeMovementOf(object))
     {
       if (this.opened)
@@ -195,7 +213,7 @@ export class Shop {
   }
 
   onZoneExited(object) {
-    if (!level.combat && this.canShopOwnerNoticeMovementOf(object) && this.opened)
+    if (!level.combat && this.opened && this.canShopOwnerNoticeMovementOf(object))
       displayRandomTextBubble(this.shopOwner, exitReactions);
   }
 

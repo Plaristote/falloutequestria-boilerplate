@@ -326,6 +326,15 @@ export function onForbidden(user, object) {
   return true;
 }
 
+// The player is where they have no business being: the private rooms of a shop, a shop long after closing time
+// (`place` is the shop, which decides when: see Shop.isTrespassing). Whoever sees them and objects, the owner included,
+// reports it. A place whose script says `trespassIsCrime === false` is left alone.
+export function onTrespass(user, place) {
+  if (scriptOf(place)?.trespassIsCrime === false)
+    return null;
+  return raiseAct("trespass", user, place);
+}
+
 // What an object with `interactionIsCrime` is worth as a crime, or null if interacting with it is no crime
 export function forbiddenSpec(object) {
   const flag = scriptOf(object)?.interactionIsCrime;
