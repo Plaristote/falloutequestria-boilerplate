@@ -27,6 +27,7 @@ const maxNamedWitnesses = 3;
 const makeBubbles = (key, count) => [...Array(count).keys()].map(n => ({ content: i18n.t(`incidents.bubbles.${key}-${n + 1}`), duration: 2800, color: "orange" }));
 const witnessBubbles = makeBubbles("witness", 3);
 const callForGuardsBubbles = makeBubbles("guards", 3);
+const guardWarningBubbles = makeBubbles("guard-warning", 3);
 const foundBodyBubbles = makeBubbles("found", 3);
 const thiefBubbles = makeBubbles("thief", 3);
 const fenceBubbles = makeBubbles("fence", 3);
@@ -544,7 +545,7 @@ function reactWitnesses(witnesses, incident, tier) {
       else
         flee(witness, incident.actor);
     } else if (typeof witness.script?.displayRandomTextBubble === "function") {
-      witness.script.displayRandomTextBubble(bubbles);
+      witness.script.displayRandomTextBubble(typeof witness.script.receiveAlarmSignal === "function" ? guardWarningBubbles : bubbles);
     }
   });
 }
