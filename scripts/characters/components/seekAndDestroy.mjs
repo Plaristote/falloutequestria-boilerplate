@@ -28,8 +28,12 @@ export default class {
       this.enable();
   }
 
+  get isFighting() {
+    return level.isInCombat(this.model);
+  }
+
   onIdle() {
-    if (!level.combat && this.model.actionQueue.isEmpty())
+    if (!this.isFighting && this.model.actionQueue.isEmpty())
       this.headTowardsTarget();
   }
 
@@ -37,7 +41,7 @@ export default class {
     const target = this.targetFinder();
     const actions = this.model.actionQueue;
 
-    if (target && (!level.combat || this.model.actionPoints > 0)) {
+    if (target && (!this.isFighting || this.model.actionPoints > 0)) {
       actions.reset();
       actions.pushReach(target);
       actions.start();

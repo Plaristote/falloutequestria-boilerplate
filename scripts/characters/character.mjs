@@ -1,8 +1,11 @@
 import {SceneActorComponent} from "./components/sceneActor.mjs";
 import {awarenessHint} from "../cmap/perks/awareness.mjs";
+import {criticalSkillContest} from "../cmap/helpers/checks.mjs";
+import {reportFall} from "../behaviour/damage.mjs";
 import * as Finesse from "../cmap/traits/finesse.mjs";
 import * as incidents from "../behaviour/incidents/index.mjs";
 import * as awareness from "../behaviour/incidents/awareness.mjs";
+import {isInPlayerParty} from "../behaviour/incidents/witness.mjs";
 import {DefaultLawfulness, DefaultCourage} from "../behaviour/incidents/config.mjs";
 
 // Which variations of each reaction exist in assets/audio.json ("category/gender/sound-#")
@@ -17,11 +20,18 @@ const reactionSounds = {
   }
 };
 
+function fallProne(character) {
+  reportFall(character);
+  character.actionPoints = Math.max(0, character.actionPoints - 2);
+  character.fall(0, character.orientation);
+}
+
 export class CharacterBehaviour extends SceneActorComponent {
   constructor(model) {
     super(model);
     this.xpBaseValue = 25;
     this.canPush = true;
+    this.canPushInCombat = true;
   }
 
   get lawfulness() { return DefaultLawfulness; }
@@ -141,8 +151,26 @@ export class CharacterBehaviour extends SceneActorComponent {
     return true;
   }
 
-  onPush() {
-    this.model.moveAway(game.player);
+  onPush(pusher = game.player) {
+    const pushed = this.model.getPushedBy(pusher);
+
+    if (pushed && this.fallsFromPush)
+      fallProne(this.model);
+    this.fallsFromPush = false;
+  }
+
+  resistsPush(pusher) {
+    const { winner, critical } = criticalSkillContest(pusher, this.model, "strength", 3);
+    const resisted = winner !== pusher;
+
+    this.fallsFromPush = critical && !resisted;
+    if (critical && resisted)
+      fallProne(pusher);
+    if (resisted && (pusher === game.player || this.model === game.player))
+      game.appendToConsole(i18n.t("messages.push-resisted", { character: pusher.displayName, target: this.model.displayName }));
+    if (isInPlayerParty(pusher))
+      this.model.attackedBy(pusher);
+    return resisted;
   }
 
   onDestinationReached() {
