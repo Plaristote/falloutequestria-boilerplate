@@ -11,6 +11,11 @@ export class Intendant extends ShopOwner {
     this.model.tasks.addTask("initializeBackdoorWatch", 100, 1);
   }
 
+  // She lives by the village's routine, not the shop's
+  get followsShopRoutine() {
+    return false;
+  }
+
   initialize() {
     initializeRoutineUser(this.model);
   }
