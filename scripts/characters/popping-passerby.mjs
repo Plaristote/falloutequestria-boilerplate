@@ -69,9 +69,10 @@ export default class Passerby extends CharacterBehaviour {
       const actions = this.model.actionQueue;
       actions.pushMovement(target.x, target.y, zone.floor);
       actions.pushScript({
-        onTrigger: () => { level.deleteObject(this.model) }, // are passerby always deleted right after movement starts?
+        onTrigger: () => { level.deleteObject(this.model) },
         onCancel: this.scheduleNextTravel.bind(this)
       });
+      actions.start();
     }
   }
 
