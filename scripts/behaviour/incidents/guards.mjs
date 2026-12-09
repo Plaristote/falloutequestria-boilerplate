@@ -11,12 +11,13 @@ function collectCharacters(group, into = []) {
 
 export function getGuards() {
   const scripted = level.script?.guards;
+  const groups = level.script?.guardGroups;
   let candidates = [];
 
   if (Array.isArray(scripted))
     candidates = scripted;
   else
-    candidates = collectCharacters(level.findGroup("guards"));
+    (Array.isArray(groups) ? groups : ["guards"]).forEach(path => collectCharacters(level.findGroup(path), candidates));
   return candidates.filter(guard => guard.isAlive());
 }
 
