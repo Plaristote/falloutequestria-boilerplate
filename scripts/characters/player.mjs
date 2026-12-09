@@ -1,4 +1,5 @@
 import {CharacterBehaviour} from "./character.mjs";
+import {canRunWhileSneaking} from "./components/movement.mjs";
 
 class Player extends CharacterBehaviour {
   constructor(model) {
@@ -6,13 +7,28 @@ class Player extends CharacterBehaviour {
     delete this.trashTalker;
   }
 
+  // See Scavenger.recoverDrops
+  get recoversOnce() {
+    return true;
+  }
+
   get isResting() {
     return this.model.getVariable("resting") == true;
   }
 
   getAvailableInteractions() {
+    // TODO: restore `return super.getAvailableInteractions();` once the player has interactions
     return [];
-    return super.getAvailableInteractions(); // TODO
+  }
+
+  onSneakingChanged(sneaking) {
+    for (const member of game.playerParty.findAll(() => true)) {
+      if (member === this.model || !member.isAlive() || member.sneaking === sneaking)
+        continue ;
+      member.toggleSneaking(sneaking);
+      if (sneaking && !canRunWhileSneaking(member))
+        member.movementMode = "walking";
+    }
   }
 
   onTurnStart() {
