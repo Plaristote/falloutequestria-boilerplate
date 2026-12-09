@@ -15,7 +15,7 @@ import {
 } from "./config.mjs";
 import {addHeat, respondToHeat, pardon, getHeat, getTier} from "./heat.mjs";
 import {expectStolenItem, forgetExpectedStolenItem, stolenHereIn} from "./stolen.mjs";
-import {isInPlayerParty, findCaringWitnesses, explainWitnesses, caresAbout} from "./witness.mjs";
+import {isInPlayerParty, findCaringWitnesses, explainWitnesses, caresAbout, isEnemyOfAny} from "./witness.mjs";
 import {guardsCanBeCalled, getGuards} from "./guards.mjs";
 import {effectiveRadius, findHearers} from "./noise.mjs";
 import {standingFaction} from "./standing.mjs";
@@ -584,6 +584,7 @@ function findBodyFinder(incident) {
         && !isInPlayerParty(character)
         && character.isAlive() && !character.unconscious
         && !character.isAlly(incident.actor) && !character.isEnemy(incident.actor)
+        && !isEnemyOfAny(character, [victim])
         && caresAbout(character, "murder")
         && (character.floor || 0) === at.z
         && character.getDistance(at.x, at.y) <= 2 + (character.statistics?.perception || 5) * 3

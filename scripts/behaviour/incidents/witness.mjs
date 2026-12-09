@@ -12,6 +12,12 @@ function isConscious(character) {
   return character.isAlive() && !character.unconscious;
 }
 
+// Nobody is shocked to see their own enemy attacked
+export function isEnemyOfAny(character, victims) {
+  return victims.some(victim => victim && victim !== character && typeof victim.getObjectType === "function"
+                             && victim.getObjectType() === "Character" && character.isEnemy(victim));
+}
+
 export function lawfulnessOf(character) {
   const value = character.script?.lawfulness;
 
@@ -54,6 +60,7 @@ export function rejectionReason(character, actor, incidentType, excluded = []) {
   if (character.unconscious)                  return "is unconscious";
   if (character.isAlly(actor))                return "is an ally of the culprit";
   if (character.isEnemy(actor))               return "is an enemy of the culprit";
+  if (isEnemyOfAny(character, excluded))      return "is an enemy of the victim";
   if (!character.fieldOfView.isDetected(actor)) return "does not detect the culprit";
   if (!character.hasLineOfSight(actor))       return "has no line of sight";
   if (character.script?.reportsCrimes === false) return "does not report crimes";
@@ -64,7 +71,8 @@ export function rejectionReason(character, actor, incidentType, excluded = []) {
 
 // The characters who saw `actor` and would object to an incident of this type.
 // Excluded: the actor's party, the actor's allies and enemies (an enemy has no business reporting anything),
-// the victims (they are handled by their own rule) and anybody who is dead or knocked out.
+// the victims (they are handled by their own rule), the victims' enemies (they do not mind) and anybody who is dead
+// or knocked out.
 export function findCaringWitnesses(actor, incidentType, excluded = []) {
   const candidates = level.find(object => object.getObjectType() === "Character");
 
@@ -92,6 +100,7 @@ export function findWitnessesAt(actor, incidentType, object, excluded = []) {
         && isConscious(character)
         && !character.isAlly(actor)
         && !character.isEnemy(actor)
+        && !isEnemyOfAny(character, excluded)
         && (character.floor || 0) === floor
         && character.getDistance(object.position.x, object.position.y) <= 2 + (character.statistics?.perception ?? 5) * 3
         && character.hasLineOfSight(object)
