@@ -1,4 +1,5 @@
 import {CharacterBehaviour} from "../character.mjs";
+import {RoutineComponent} from "../../behaviour/routine.mjs";
 
 export class BrianFargo extends CharacterBehaviour {
   constructor(model) {
