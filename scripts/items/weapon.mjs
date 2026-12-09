@@ -5,6 +5,7 @@ import {rollCriticalSuccess, rollCriticalFailure} from "./critical-effects.mjs";
 import {dealDamage, reportableItem} from "../behaviour/damage.mjs";
 import * as incidents from "../behaviour/incidents/index.mjs";
 import {NoiseRanges} from "../behaviour/incidents/config.mjs";
+import {isInLight, DarknessToHitPenalty} from "../behaviour/lighting.mjs";
 
 function weaponDescription(model) {
   let html = "<table>";
@@ -18,13 +19,22 @@ function weaponDescription(model) {
   return html + "</table>";
 }
 
+function getDistancePenalty(weapon, target) {
+  let penalty = weapon.distancePenaltyMultiplier ?? 1;
+
+  if (target && !isInLight(target))
+    return penalty + (DarknessToHitPenalty * 0.01);
+  return penalty;
+}
+
 export function weaponSuccessRate(weapon, target, position, defenderArmorClass) {
   const attackerWeaponSkill = weapon.getUserSkillValue();
   let   baseToHit           = 10 + attackerWeaponSkill - defenderArmorClass;
 
   if (weapon.isRangedWeapon()) {
     const distance          = target.getDistance(position.x, position.y);
-    const aggravatingFactor = (12 - weapon.getUserPerception()) * (weapon.distancePenaltyMultiplier ?? 1);
+    const distancePenalty   = getDistancePenalty(weapon, target);
+    const aggravatingFactor = (12 - weapon.getUserPerception()) * distancePenalty;
     const vision            = level.getVisionQuality(target.position.x, target.position.y, position.x, position.y);
 
     baseToHit -= aggravatingFactor * Math.max(0, distance - 1);
