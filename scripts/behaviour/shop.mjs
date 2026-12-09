@@ -135,11 +135,21 @@ export class Shop extends PriateZone {
     return this.shopOwner.isAlive() && !this.shopOwner.unconscious;
   }
 
+  sendOwnerTo(destination) {
+    const owner = this.shopOwner;
+    const script = owner?.script;
+
+    if (script && script.followsShopRoutine !== false && typeof script[destination] === "function"
+        && !level.isInCombat(owner) && (destination !== "goToSleep" || script.bed))
+      script[destination]();
+  }
+
   openShopRoutine() {
     if (this.isShopOwnerConscious()) {
       this.shopDoors.forEach(door => door.locked = false);
       if (this.lightLayer)
         this.lightLayer.visible = true;
+      this.sendOwnerTo("goToWork");
     }
   }
 
@@ -149,6 +159,7 @@ export class Shop extends PriateZone {
       this.chaseCustomers();
       if (this.lightLayer)
         this.lightLayer.visible = false;
+      this.sendOwnerTo("goToSleep");
     }
   }
 

@@ -4,6 +4,8 @@ export default class ShopOwner extends CharacterBehaviour {
   get deathAttribution() { return "suspected"; }
   get courage() { return 20; }
 
+  get followsShopRoutine() { return true; }
+
   constructor(model) {
     super(model);
   }
@@ -53,6 +55,27 @@ export default class ShopOwner extends CharacterBehaviour {
 
   isAtHome() {
     return true;
+  }
+
+  isInBed() {
+    const bed = this.bed;
+
+    return !!bed && this.model.getDistance(bed) <= 2;
+  }
+
+  onTalkTo() {
+    const shop = this.shop?.script;
+
+    if (!this.model.isEnemy(game.player) && typeof shop?.allowsConversation === "function"
+        && !shop.allowsConversation(game.player, this.isInBed()))
+      return false;
+    return super.onTalkTo();
+  }
+
+  onCharacterDetected(character) {
+    if (character === game.player)
+      this.shop?.script?.checkTrespassing?.(true);
+    super.onCharacterDetected(character);
   }
 
   onActionQueueCompleted() {

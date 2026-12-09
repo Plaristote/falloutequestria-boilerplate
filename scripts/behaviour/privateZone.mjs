@@ -11,6 +11,10 @@ export default class PrivateZone {
     this.checkTrespassing();
   }
 
+  get trespassIsCrime() {
+    return true;
+  }
+
   get privateZones() {
     return [];
   }
