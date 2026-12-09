@@ -60,6 +60,7 @@
         "spellbook": "Spellbook"
     },
     "messages": {
+        "push-resisted": "{{target}} holds their ground against {{character}}.",
         "no-visible-enemy": "No enemy in sight.",
         "buff-wear-off": "{{character}} is no longer {{buff}}.",
         "discovered-secret-entrance": "You notice a hidden hatch.",
@@ -119,6 +120,7 @@
         "radiation-over": "You are no longer irradiated.",
         "read-book": "You read a book.",
         "read-long-book": "You get really absorbed into this book. You lost track of time, but damn was it worth it !",
+        "book-already-read": "(Already read)",
         "read-old-book": "You skim through this book you're already familiar with.",
         "read-skillbook": "You learned more about {{skillName}} and gained {{points}} skill points.",
         "read-spellbook": "You read a spellbook and learn {{spell}}.",

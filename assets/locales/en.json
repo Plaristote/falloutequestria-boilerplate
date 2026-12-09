@@ -1,6 +1,5 @@
 {
     "bubbles": {
-        "shop-intruder": "Hey ! You're not allowed back here ! Guards !",
         "caravaneer-1": "Can't wait until the next stop !",
         "caravaneer-2": "So, you're joining the caravan ?",
         "caravaneer-3": "Nothing beats the traveler's life.",
@@ -25,6 +24,7 @@
         "shop-closed": "Hey ! We're closed ! Get out !",
         "shop-goodbye-1": "Bye",
         "shop-goodbye-2": "Come back soon !",
+        "shop-intruder": "Hey ! You're not allowed back here ! Guards !",
         "shop-welcome-1": "Hi",
         "shop-welcome-2": "Welcome",
         "shop-welcome-3": "Hello",
@@ -198,9 +198,9 @@
         "shady-robber": "He looks kinda shady."
     },
     "spells": {
-        "empty-spellbook": "You haven't learned any spells yet.",
         "arcane-bolt": "Arcane Bolt",
         "arcane-missile": "Arcane Missiles",
+        "empty-spellbook": "You haven't learned any spells yet.",
         "polymorph": "Polymorph",
         "purification": "Purification",
         "sleep": "Sleep",

@@ -88,6 +88,7 @@
         "spellbook": "Sorts"
     },
     "messages": {
+        "push-resisted": "{{target}} résiste à la poussée de {{character}}.",
         "no-visible-enemy": "Aucun ennemi en vue.",
         "use-skill-does-nothing": "Tu utilise {{skillName}} sur {{target}}. Ça ne fait rien.",
         "spellcast-exhausted": "Tu as lancé trop de sorts. Tu as besoin de repos.",
@@ -154,6 +155,7 @@
         "radiation-over": "Tu n'es plus irradié.",
         "read-book": "Tu lis un livre.",
         "read-long-book": "Ce livre te passionne ! Tu perds la notion du temps et le dévore pendant des heures.",
+        "book-already-read": "(Déjà lu)",
         "read-old-book": "Tu as déjà lu ce livre. Tu le survole sans trop d'intérêt.",
         "read-skillbook": "Tu apprends de nouvelles choses à propos de {{skillName}} et gagne {{points}} poins de compétence.",
 	"read-spellbook": "Tu lis un grimoire et apprend le sort {{spell}}.",
