@@ -4,7 +4,17 @@ export class Polymorphed {
   }
 
   get newMorph() {
+    if (this.model.hasVariable("morph"))
+      return JSON.parse(this.model.getVariable("morph"));
     return this.model.target.script.polymorphParams;
+  }
+
+  storeNewMorph() {
+    const params = this.model.target.script.polymorphParams;
+    const morph = {};
+
+    Object.keys(params).forEach(key => { morph[key] = params[key].toString(); });
+    this.model.setVariable("morph", JSON.stringify(morph));
   }
 
   get originalForm() {
@@ -24,8 +34,21 @@ export class Polymorphed {
   }
 
   initialize() {
+    this.storeNewMorph();
     this.storePreviousMorph();
-    this.withPolymorphAnimation(this.startPolymorph.bind(this));
+    this.model.tasks.addUniqueTask("ensureMorph", 3000, 1);
+    if (this.model.target.script.polymorphInstant === true)
+      this.startPolymorph();
+    else
+      this.withPolymorphAnimation(this.startPolymorph.bind(this));
+  }
+
+  ensureMorph() {
+    const morph = this.newMorph;
+    const statistics = this.model.target.statistics;
+
+    if (morph && ["race", "faceTheme", "hairTheme"].some(key => statistics[key].toString() !== morph[key]))
+      this.startPolymorph();
   }
 
   finalize() {
