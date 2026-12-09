@@ -18,7 +18,9 @@ export function hasSuitcaseBeenOpened() {
 
 export function isPlayerLookingForWaterCarrier() {
   const quest = game.quests.getQuest(questName);
-  return quest && quest.script.hasEvent("learn-water-carrier-identity");
+  return !!quest && !quest.failed && !quest.completed
+      && !quest.isObjectiveCompleted("delivery")
+      && !quest.script.hasEvent("learn-water-carrier-identity");
 }
 
 export function triggerLearnWaterCarrierIdentity() {

@@ -287,6 +287,7 @@
             "text": "sabotage-ask-more-payment"
         },
         "sabotage-ask-more-payment-again": {
+            "hook": "onInsistSabotageJob",
             "state": "sabotage/accept-more-payment",
             "text": "sabotage-ask-more-payment-again"
         },

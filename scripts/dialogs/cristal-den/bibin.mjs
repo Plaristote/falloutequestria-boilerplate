@@ -105,6 +105,10 @@ export default class extends Helper {
     return "sabotage/reject-more-payment";
   }
 
+  onInsistSabotageJob() {
+    this.sabotageReward = this.increasedSabotageReward;
+  }
+
   onSabotageReceivedReward() {
     game.player.inventory.addItemOfType("bottlecaps", this.sabotageReward);
   }
