@@ -14,6 +14,14 @@ export function hasActiveOldSheriffMurderQuest() {
   return hasOldSheriffMurderQuest() && game.quests.getQuest(questName).inProgress;
 }
 
+export function hasMetWaterCarrier() {
+  const waterCarrier = game.getCharacter("hillburrow/water-carrier");
+  const delivery     = game.quests.getQuest("cristal-den/bibins-sabotage-delivery");
+
+  return (!!waterCarrier && waterCarrier.hasVariable("identity-known"))
+      || (!!delivery && (delivery.isObjectiveCompleted("delivery") || delivery.script.hasEvent("learn-water-carrier-identity")));
+}
+
 export function onEvidenceRevealed() {
   const quest = game.quests.addQuest(questName, QuestFlags.HiddenQuest);
   quest.completeObjective("findMurderer");
@@ -140,6 +148,11 @@ export class OldSheriffMurder extends QuestHelper {
       text += this.tr(`desc-${event}`);
     });
     return text;
+  }
+
+  onItemPicked(item) {
+    if (item.itemType == "quest-hillburrow-murder-evidence")
+      this.pushUniqueEvent("gotStarFromWaterCarrier");
   }
 
   onCharacterKilled(character, killer) {

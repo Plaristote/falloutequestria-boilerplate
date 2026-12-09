@@ -1,6 +1,6 @@
 import DialogHelper from "../merchant.mjs";
 import {drunkenQuestSucceeded} from "../../quests/hillburrow/saveDrunkenMaster.mjs";
-import {hasActiveOldSheriffMurderQuest} from "../../quests/hillburrow/oldSheriffMurder.mjs";
+import {hasActiveOldSheriffMurderQuest, hasMetWaterCarrier} from "../../quests/hillburrow/oldSheriffMurder.mjs";
 
 class Dialog extends DialogHelper {
   constructor(dialog) {
@@ -51,6 +51,19 @@ class Dialog extends DialogHelper {
       suffix = this.dialog.t("old-sheriff-without-drunken");
     }
     return this.dialog.t("old-sheriff-suspicions") + ' ' + suffix;
+  }
+
+  canSuspectWaterCarrier() {
+    const quest = game.quests.getQuest("hillburrow/oldSheriffMurder");
+
+    return hasActiveOldSheriffMurderQuest() && !quest.hasVariable("leadsWaterCarrier") && hasMetWaterCarrier();
+  }
+
+  onDoctorSuspectsWaterCarrier() {
+    const quest = game.quests.getQuest("hillburrow/oldSheriffMurder");
+
+    quest.setVariable("leadsWaterCarrier", 1);
+    quest.script.pushUniqueEvent("doctorsLeadsWithWaterCarrier");
   }
 
   hasArmorBidAilments() {

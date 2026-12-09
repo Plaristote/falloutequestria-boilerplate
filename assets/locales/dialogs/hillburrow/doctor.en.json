@@ -23,6 +23,7 @@
             "ask-more-about-npc": "Why do you say this place is a shit hole ?",
             "ask-more-about-potioks": "So what are the Potioks doing in this town ?",
             "ask-more-about-sheriff": "What more can you tell me about Scratchy Lead ?",
+            "ask-suspicion-water-carrier": "What about the water carrier ? Mighty Hobo is a big earth pony too.",
             "ask-suspicion-about-sheriff": "I see. So the murderer is a particularly strong earth pony. Anyone comes in mind ?",
             "ask-suspicion-about-sheriff-more": "I know this may sound a bit harsh, but I need every bit of lead I can get. Somepony who can murder in cold blood might be hiding in our midst, and we can't risk them killing anypony else. So I really need to know: who in this town matches the profile you've established with your autopsy ?",
             "back-to-entry": "Let's talk about something else.",
@@ -37,6 +38,7 @@
             "old-sheriff-more-suspicions": "I guess you're right. I don't know everypony in town though…<br/>There is somepny who comes to mind. Remember the pony you help",
             "old-sheriff-suspicions": "I don't think anypony I know would've been able of such a heinous crime. Maybe it was one of the Potiok mercenaries… they're rude and violent. But maybe I should just shut my trap, I have no evidence to back that claim…",
             "old-sheriff-tell-more": "I didn't know Scratchy Lead that well. He seemed a bit stuck up. He was shaped to be a sheriff: he liked telling people what's right and what's wrong. Pretty stubborn on top of that. Maybe that's how his downfall came to him. But hey, I don't wanna speak ill of the dead. He was a good pony overall, everpony here agrees about that. Well, everypony minus the murderer, I guess.",
+            "old-sheriff-water-carrier": "Mighty Hobo ? Huh. I hadn't thought of him. He keeps to himself, and I've never heard of him making trouble. But yes… he's huge, and strong enough to carry two buckets of water all day long. He would match the description, I'll give you that.",
             "old-sheriff-with-drunken": "There's also Tidy Champ, the pony who was bleeding out on my floor, the first time you came at this clinic. He matches the description, but I really don't see him doing something so terrible.",
             "old-sheriff-without-drunken": "There's also Tidy Champ… but he died recently, bled out on my floor. Remember ? When I asked you to get me a doctor's bag and you didn't come back ? You'll have a hard time interrogating him now that he's fucking dead.",
             "trade": "I need to buy some medicine. Show me what you've got."

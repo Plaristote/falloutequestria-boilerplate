@@ -23,6 +23,40 @@
             "state": "about-sabotage",
             "text": "ask-about-sabotage"
         },
+        "friend-of-bibin-sheriff-murder": {
+            "availableHook": "hasDeliveredForBibin",
+            "hook": "bibinFriendshipSpeech",
+            "state": "sheriff-murder-lie-called-out",
+            "text": "friend-of-bibin-sheriff-murder"
+        },
+        "sheriff-murder-keep-secret": {
+            "state": "sheriff-murder-secret-kept",
+            "text": "sheriff-murder-keep-secret"
+        },
+        "sheriff-murder-demand-star": {
+            "availableHook": "waterCarrierHasSheriffStar",
+            "state": "sheriff-murder-star-given",
+            "text": "sheriff-murder-demand-star"
+        },
+        "ask-about-sheriff-star": {
+            "availableHook": "canAskForSheriffStar",
+            "state": "sheriff-murder-star-given",
+            "text": "ask-about-sheriff-star"
+        },
+        "call-out-sheriff-murder-lie": {
+            "state": "sheriff-murder-lie-called-out",
+            "text": "call-out-sheriff-murder-lie"
+        },
+        "sheriff-murder-fight-reaction": {
+            "hook": "startMurderFight",
+            "text": "sheriff-murder-fight-reaction"
+        },
+        "ask-about-sheriff-murder": {
+            "availableHook": "canConfrontAboutSheriffMurder",
+            "hook": "onConfrontedAboutSheriffMurder",
+            "state": "about-sheriff-murder",
+            "text": "ask-about-sheriff-murder"
+        },
         "ask-about-water-carrying": {
             "state": "about-water-carrying",
             "text": "ask-about-water-carrying"
@@ -154,6 +188,44 @@
             ],
             "text": "about-sabotage"
         },
+        "about-sheriff-murder": {
+            "answers": [
+                "call-out-sheriff-murder-lie",
+                "friend-of-bibin-sheriff-murder",
+                "back-to-entry-alt"
+            ],
+            "mood": "angry",
+            "text": "about-sheriff-murder"
+        },
+        "sheriff-murder-confession": {
+            "answers": [
+                "sheriff-murder-keep-secret",
+                "sheriff-murder-demand-star"
+            ],
+            "hook": "onConfessedSheriffMurder",
+            "text": "sheriff-murder-confession"
+        },
+        "sheriff-murder-secret-kept": {
+            "answers": [
+                "bye"
+            ],
+            "text": "sheriff-murder-secret-kept"
+        },
+        "sheriff-murder-star-given": {
+            "answers": [
+                "bye"
+            ],
+            "hook": "onSheriffStarHandedOver",
+            "text": "sheriff-murder-star-given"
+        },
+        "sheriff-murder-lie-called-out": {
+            "answers": [
+                "sheriff-murder-fight-reaction"
+            ],
+            "hook": "onCalledOutAboutSheriffMurder",
+            "mood": "sad",
+            "text": "sheriff-murder-lie-called-out"
+        },
         "about-talkative": {
             "answers": [
                 "back-to-entry"
@@ -236,6 +308,8 @@
                 "start-bibin-delivery",
                 "ask-about-npc",
                 "ask-about-home",
+                "ask-about-sheriff-murder",
+                "ask-about-sheriff-star",
                 "bye"
             ],
             "text": "entry"

@@ -60,6 +60,11 @@
             "state": "old-sheriff-suspicions",
             "text": "ask-suspicion-about-sheriff"
         },
+        "ask-suspicion-water-carrier": {
+            "availableHook": "canSuspectWaterCarrier",
+            "state": "old-sheriff-water-carrier",
+            "text": "ask-suspicion-water-carrier"
+        },
         "back-to-entrhy": {
             "text": "back-to-entrhy"
         },
@@ -172,11 +177,20 @@
         },
         "old-sheriff-suspicions": {
             "answers": [
+                "ask-suspicion-water-carrier",
                 "ask-more-about-sheriff",
                 "back-to-entry"
             ],
             "hook": "suspicionsAboutOldSheriffMurder",
             "text": "old-sheriff-suspicions"
+        },
+        "old-sheriff-water-carrier": {
+            "answers": [
+                "ask-more-about-sheriff",
+                "back-to-entry"
+            ],
+            "hook": "onDoctorSuspectsWaterCarrier",
+            "text": "old-sheriff-water-carrier"
         },
         "old-sheriff-tell-more": {
             "answers": [

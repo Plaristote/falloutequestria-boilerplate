@@ -138,16 +138,15 @@ class Dialog {
     return !this.isWaterCarrierDead();
   }
 
+  // The player knows why Mighty Hobo did it: they solved the sabotage, or ran Bibin's delivery to him
   oldSheriffMurderCanSolve() {
     const sabotageQuest = game.quests.getQuest("hillburrow/sabotage");
-    if (sabotageQuest)
-      return sabotageQuest.isObjectiveCompleted("findCulprit") || sabotageQuest.script.knowsAboutBibinInvolvment;
-    return false;
+
+    return (!!sabotageQuest && sabotageQuest.isObjectiveCompleted("findCulprit")) || this.knowsFullBibinStory();
   }
 
   canStartVendetta() {
-    const sabotageQuest = game.quests.getQuest("hillburrow/sabotage");
-    return this.oldSheriffMurderCanSolve() && sabotageQuest.script.knowsAboutBibinInvolvment;
+    return this.oldSheriffMurderCanSolve() && this.knowsFullBibinStory();
   }
 
   hasBibinDeliveryQuest() {
@@ -156,8 +155,8 @@ class Dialog {
 
   knowsFullBibinStory() {
     const delivery = this.deliveryQuest;
-    return (this.sabotageQuest && this.sabotageQuest.script.knowsAboutBibinInvolvment)
-      || (delivery && delivery.isObjectiveCompleted("delivery"));
+    return !!(this.sabotageQuest && this.sabotageQuest.script.knowsAboutBibinInvolvment)
+      || !!(delivery && delivery.isObjectiveCompleted("delivery"));
   }
 
   hasBibinSuspicionsOnly() {

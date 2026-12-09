@@ -55,6 +55,7 @@ const taskSteps = {
     function() { scheduleReachCaseStep.bind(this)(18, 9, 3); }
   ],
   "drink": [
+    function() { scheduleReachCaseStep.bind(this)(40, 44, 3); },
     function() { scheduleReachCaseStep.bind(this)(40, 44, 3); }
   ],
   "home": [

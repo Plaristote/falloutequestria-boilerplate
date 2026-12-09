@@ -23,6 +23,7 @@
             "ask-more-about-npc": "Pourquoi dites-vous que cet endroit est un trou à rats ?",
             "ask-more-about-potioks": "Alors, que font les Potioks dans cette ville ?",
             "ask-more-about-sheriff": "Que pouvez-vous m'en dire de plus sur Scratchy Lead ?",
+            "ask-suspicion-water-carrier": "Et le porteur d'eau ? Mighty Hobo est aussi un grand poney terrestre.",
             "ask-suspicion-about-sheriff": "Je vois. Alors, le meurtrier C'est un poney terrestre particulièrement fort. Quelqu'un vous vient à l'esprit ?",
             "ask-suspicion-about-sheriff-more": "Je sais que ça peut paraître un peu dur, mais j'ai besoin de toutes les pistes possibles. Un poney capable de tuer de sang-froid se cache peut-être parmi nous, et on ne peut pas risquer qu'il tue quelqu'un d'autre. Alors j'ai vraiment besoin de savoir : qui, dans cette ville, correspond au profil que vous avez établi avec votre autopsie ?",
             "back-to-entry": "Parlons d'autre chose.",
@@ -37,6 +38,7 @@
             "old-sheriff-more-suspicions": "Je suppose que tu as raison. Je ne connais pas tous les poneys de la ville, par contre…<br/>Il y en a un qui me vient à l'esprit. Tu te souviens du poney que tu aides.",
             "old-sheriff-suspicions": "Je ne pense pas qu'un poney de ma connaissance aurait été capable d'une chose aussi odieuse Crime. C'était peut-être un des mercenaires Potiok… ils sont grossiers et violents. Mais je devrais peut-être me taire, je n'ai aucune preuve pour étayer cette affirmation…",
             "old-sheriff-tell-more": "Je ne connaissais pas bien Scratchy Lead. Il avait l'air un peu prétentieux. Il avait l'étoffe d'un shérif : il aimait dire aux gens ce qui est bien et ce qui est mal. Plutôt têtu, en plus. C'est peut-être pour ça qu'il a perdu la raison. Mais bon, je ne veux pas dire du mal des morts. C'était un bon poney dans l'ensemble, tout le monde ici est d'accord là-dessus. Enfin, tout le monde sauf le meurtrier, je suppose.",
+            "old-sheriff-water-carrier": "Mighty Hobo ? Hmm. Je n'avais pas pensé à lui. Il reste dans son coin, et je n'ai jamais entendu dire qu'il ait causé des ennuis. Mais oui… il est immense, et assez fort pour porter des seaux d'eau toute la journée. Il correspondrait à la description, je te l'accorde.",
             "old-sheriff-with-drunken": "Il y a aussi Tidy Champ, le poney qui se vidait de son sang sur mon sol, la première fois que vous êtes venu à cette clinique. Il correspond à la description, mais je ne le vois vraiment pas faire quelque chose d'aussi terrible.",
             "old-sheriff-without-drunken": "Il y a aussi Tidy Champ… mais il est mort récemment, s'est vidé de son sang sur mon sol. Tu te souviens ? Quand je t'ai demandé de me chercher une trousse de médecin et que tu n'es pas revenu ? Tu vas avoir du mal à l'interroger maintenant qu'il est mort. ",
             "trade": "Je dois acheter des médicaments. Montre-moi ce que tu as."

@@ -31,14 +31,13 @@ class Dialog extends BarkeepHelper {
   }
 
   waitForWaterCarrier() {
-    // He comes by for a drink after work
-    const drinkTime = { from: { hour: 18, minute: 0 }, to: { hour: 21, minute: 0 } };
+    const drinkTime = { from: { hour: 18, minute: 20 }, to: { hour: 21, minute: 0 } };
     const arrive = () => { level.script.refreshWaterCarrier(); };
 
     if (game.timeManager.isWithinRange(drinkTime))
       arrive();
     else
-      game.asyncAdvanceToHour(18, 0, arrive);
+      game.asyncAdvanceToHour(drinkTime.from.hour, drinkTime.from.minute + 5, arrive);
   }
 
   canAskAboutSheriffMurder() {
