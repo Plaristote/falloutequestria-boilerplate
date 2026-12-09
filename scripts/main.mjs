@@ -48,6 +48,11 @@ export default class extends RandomEncounterComponentWithQuestsEvents {
     this.activeProcesses.forEach(controller => controller.onGameLoaded());
   }
 
+  onLevelChanged() {
+    if (game.level && game.worldmap.getCurrentCity())
+      game.playerParty.list.forEach(member => member.script?.scheduleCityRemark?.());
+  }
+
   onExitingLevel() {
     this.activeProcesses.forEach(controller => controller.onExitingLevel());
   }
