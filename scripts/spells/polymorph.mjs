@@ -1,4 +1,4 @@
-import {spellCast, spellSuccessRate, refuseTarget} from "./base.mjs";
+import {spellCast, spellSuccessRate, soundStep, refuseTarget} from "./base.mjs";
 
 const difficulty = 2;
 
@@ -20,11 +20,17 @@ export function getUseSuccessRate(user, target) {
 export function use(character, target) {
   if (target.getObjectType() !== "Character")
     return refuseTarget(character);
-  if (isNatural(character))
-    return true;
+  if (isNatural(character)) {
+    return {
+      steps: [
+        { type: "Animation", animation: "use", object: character },
+        soundStep(character, "polymorph")
+      ]
+    };
+  }
   return spellCast(difficulty, character, {
     success: triggerUse.bind(null, character, target)
-  });
+  }, "polymorph");
 }
 
 export function triggerUse(character, target) {
