@@ -6,9 +6,9 @@ export function isAvailableFor(characterSheet) {
 
 export function onToggled(characterSheet, toggled) {
   if (toggled)
-    characterSheet.speech += 15;
+    characterSheet.speech += 10;
   else
-    characterSheet.speech -= 15;
+    characterSheet.speech -= 10;
 }
 
 export function increaseBookCount(character) {

@@ -2,6 +2,7 @@ import {randomCheck} from "./random.mjs";
 import {dealDamage, reportFall} from "./damage.mjs";
 import * as incidents from "./incidents/index.mjs";
 import {BlastWave} from "./blastwave.mjs";
+import {applyHook} from "../cmap/helpers/perkHooks.mjs";
 
 function makeExplosionAnimationAt(x, y) {
   const ground = level.tilemap.getLayer("ground");
@@ -71,6 +72,7 @@ export class Explosion extends BlastWave {
 
     if (character === this.wearer)
       damage *= 2;
+    damage = applyHook(character, "modifyExplosionDamage", damage, this);
     if (typeof character.script?.mitigateDamage == "function")
       damage = character.script.mitigateDamage(damage, this.damageType, this.damageDealer);
     dealDamage(character, damage, this.damageDealer, { actor: this.damageDealer });

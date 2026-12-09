@@ -43,6 +43,18 @@
             "workHints": "Yeah, I think we have something that may be interesting to you. I guess you should ask Mordino. She's my boss. Go upstairs to the second floor, she's usually at her office from 10am to 10pm."
         },
         "town-guard": {
+            "bluff-assault": "[Bluff] Me, hit somepony? Somepony's been telling tales. I never laid a hoof on anyone, I swear!",
+            "bluff-explosion": "[Bluff] Yes, the explosion! I heard it too, I was so scared! I swear it wasn't me",
+            "bluff-failed": "Do I look stupid? Everypony saw you. Enough lies: hooves down, you're coming with me, or I shoot.",
+            "bluff-fence": "[Bluff] Selling stolen goods? I would NEVER! I can't believe you'd even accuse me of such a vile crime!",
+            "bluff-forbidden": "[Bluff] I didn't touch anything I wasn't supposed to, I swear! Whoever told you that is mistaken.",
+            "bluff-generic": "[Bluff] Whatever it is, it wasn't me, I swear!",
+            "bluff-leave": "[Leave]",
+            "bluff-lockpick": "[Bluff] Picking a lock? That doesn't sound like me. That door was already open, you must be mistaken.",
+            "bluff-murder": "[Bluff] Murder?! The horror! It's terrifying to think someone capable of such a heinous crime might be walking among us. It couldn't have been me, I was nowhere near there when it happened. I hope you'll catch the real culprit!",
+            "bluff-success": "Hmm… Now that I think of it, the description doesn't quite match. Sorry to bother you. Move along, and stay out of trouble.",
+            "bluff-theft": "[Bluff] Stealing? Never! It wasn't me, I swear. Do I need to empty my saddlebags to prove my honesty?",
+            "bluff-trespass": "[Bluff] I wasn't trespassing, I swear! The door was open and I got lost.",
             "arrest": "Hands up ! No sudden movements, or I'll shoot to kill.<br/>You've broken the law one too many times pal. You've got some jailtime ahead of you. Follow me nicely and quietly.",
             "back-to-cell": "Hey ! What are you doing over here ? Go back to your cell, dammit !",
             "fight": "[Fight]",

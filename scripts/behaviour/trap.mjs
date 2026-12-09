@@ -1,6 +1,7 @@
 import {TrappedComponent} from "./trapped.mjs";
 import {Explosion} from "./explosion.mjs";
 import {getValueFromRange} from "../behaviour/random.mjs";
+import {applyHook} from "../cmap/helpers/perkHooks.mjs";
 
 export class Trap {
   constructor(model) {
@@ -46,8 +47,14 @@ export class Trap {
   }
 
   onZoneEntered(object) {
-    if (!this.trappedComponent.disarmed)
+    if (!this.trappedComponent.disarmed && this.isSetOffBy(object))
       this.triggered();
+  }
+
+  isSetOffBy(object) {
+    const chance = applyHook(object, "modifyTrapChance", 100, this);
+
+    return chance >= 100 || getValueFromRange(0, 100, object) <= chance;
   }
 
   triggered() {

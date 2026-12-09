@@ -1,4 +1,3 @@
-// Running is noisy: only those with the silent-running perk can do it without giving up on sneaking
 export function canRunWhileSneaking(model) {
   return model.statistics.perks.indexOf("silent-running") >= 0;
 }

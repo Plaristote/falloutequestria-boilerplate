@@ -27,7 +27,7 @@ export function rollBystanderHits(weapon, bystanders) {
 }
 
 export function applyBurstDamage(weapon, character) {
-  let damage = getValueFromRange(...weapon.getDamageRange(), weapon.user);
+  let damage = weapon.rollDamage(character);
 
   if (weapon.getDamageType && typeof character.script?.mitigateDamage == "function")
     damage = character.script.mitigateDamage(damage, weapon.getDamageType(), weapon.user);

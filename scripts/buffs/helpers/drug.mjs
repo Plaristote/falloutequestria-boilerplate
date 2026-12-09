@@ -1,4 +1,5 @@
 import {StackableBuff} from "./stackable.mjs";
+import {applyHook} from "../../cmap/helpers/perkHooks.mjs";
 
 export default class extends StackableBuff {
   constructor(model) {
@@ -105,6 +106,7 @@ export default class extends StackableBuff {
 
       if (this.isChemReliant)
         duration *= 0.5;
+      duration = applyHook(this.model.target, "modifyWithdrawalDuration", duration);
       withdrawal.script.addDrug(this.addictionGroup, modifiers, duration);
     }
   }
@@ -130,6 +132,7 @@ export default class extends StackableBuff {
       chance *= 0.5;
     if (this.isChemReliant)
       chance *= 1.5;
+    chance = applyHook(this.model.target, "modifyAddictionChance", chance);
     if (Math.random() < chance)
       this.isAddicted = true;
   }

@@ -10,6 +10,7 @@ import {getHeat, getTier, addHeat as incidentsAddHeat} from "./behaviour/inciden
 import {preview} from "./behaviour/incidents/preview.mjs";
 import {debugSnapshot, onStolenGoodsOffered as incidentGoodsOffered} from "./behaviour/incidents/index.mjs";
 import {onItemLooted as incidentItemLoot} from "./behaviour/incidents/stolen.mjs";
+import {runHook} from "./cmap/helpers/perkHooks.mjs";
 
 function contains(array, faction1, faction2) {
   return array.indexOf(faction1) >= 0 && array.indexOf(faction2) >= 0;
@@ -49,6 +50,9 @@ export default class extends RandomEncounterComponentWithQuestsEvents {
   }
 
   onLevelChanged() {
+    // The perks that renew what the level load may have undone
+    if (game.level && game.player)
+      runHook(game.player, "onLevelChanged");
     if (game.level && game.worldmap.getCurrentCity())
       game.playerParty.list.forEach(member => member.script?.scheduleCityRemark?.());
   }

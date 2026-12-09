@@ -5,6 +5,7 @@ import {rollCriticalSuccess, rollCriticalFailure} from "./critical-effects.mjs";
 import {dealDamage, reportableItem} from "../behaviour/damage.mjs";
 import * as incidents from "../behaviour/incidents/index.mjs";
 import {NoiseRanges} from "../behaviour/incidents/config.mjs";
+import {applyHook, anyHook} from "../cmap/helpers/perkHooks.mjs";
 import {isInLight, DarknessToHitPenalty} from "../behaviour/lighting.mjs";
 
 function weaponDescription(model) {
@@ -20,11 +21,12 @@ function weaponDescription(model) {
 }
 
 function getDistancePenalty(weapon, target) {
-  let penalty = weapon.distancePenaltyMultiplier ?? 1;
+  const penalty = weapon.distancePenaltyMultiplier ?? 1;
+  let darknessPenalty = 1;
 
   if (target && !isInLight(target))
-    return penalty + (DarknessToHitPenalty * 0.01);
-  return penalty;
+    darknessPenalty = Math.max(0, applyHook(weapon.user, "modifyDarknessPenalty", DarknessToHitPenalty, target)) * 0.01;
+  return penalty * darknessPenalty;
 }
 
 export function weaponSuccessRate(weapon, target, position, defenderArmorClass) {
@@ -45,6 +47,18 @@ export function weaponSuccessRate(weapon, target, position, defenderArmorClass) 
   return Math.max(0, Math.min(baseToHit, 95));
 }
 
+function overrideActionPointCost(script, callback) {
+  const baseCost = script.getActionPointCost;
+
+  if (typeof baseCost == "function") {
+    script.getActionPointCost = function() {
+      const base = baseCost.call(script);
+
+      return callback(base);
+    };
+  }
+}
+
 export class WeaponBehaviour extends ItemBehaviour {
   constructor(model) {
     super(model);
@@ -54,6 +68,15 @@ export class WeaponBehaviour extends ItemBehaviour {
       this.skill = "unarmed";
     if (this.hitSound == undefined)
       this.hitSound = "hoof2hoof/punch";
+    overrideActionPointCost(this, this.getActionPointCostWithModifiers.bind(this));
+  }
+
+  getActionPointCostWithModifiers(cost) {
+    const mode = this.model.useMode;
+
+    if (!this.user || mode === "reload" || mode === "unload")
+      return cost;
+    return Math.max(1, applyHook(this.user, "modifyActionPointCost", cost, this));
   }
 
   getDescription() {
@@ -77,11 +100,11 @@ export class WeaponBehaviour extends ItemBehaviour {
   }
 
   getUserSkillValue() {
-    return this.user.statistics[this.skill];
+    return applyHook(this.user, "modifyWeaponSkill", this.user.statistics[this.skill], this);
   }
 
   getUserPerception() {
-   return this.user.statistics.perception;
+    return applyHook(this.user, "modifyRangePerception", this.user.statistics.perception);
   }
 
   getTargetArmorClass(target) {
@@ -110,7 +133,7 @@ export class WeaponBehaviour extends ItemBehaviour {
     const outcomes = {};
 
     outcomes[missRate] = this.triggerDodgeUse.bind(this, target);
-    outcomes[successRate] = super.triggerUseOn.bind(this, target, false);
+    outcomes[successRate] = this.triggerHitUse.bind(this, target);
     this.user.script.lastTarget = target;
     if (this.fireSound)
       game.sounds.play(this.fireSound);
@@ -125,6 +148,15 @@ export class WeaponBehaviour extends ItemBehaviour {
       criticalSuccess: super.triggerUseOn.bind(this, target, true),
       outcomes
     }, this.user);
+  }
+
+  triggerHitUse(target) {
+    return super.triggerUseOn(target, this.isHitCritical(target));
+  }
+
+  // A hit that lands and that perks turn into a critical hit
+  isHitCritical(target) {
+    return anyHook(this.user, "shouldHitBeCritical", this, target);
   }
 
   triggerMissUse(target) {
@@ -196,8 +228,14 @@ export class WeaponBehaviour extends ItemBehaviour {
     return true;
   }
 
+  rollDamage(target) {
+    const damage = getValueFromRange(...this.getDamageRange(), this.user);
+
+    return applyHook(this.user, "modifyDamage", damage, this, target);
+  }
+
   useOn(target, criticalSuccess) {
-    let damage = getValueFromRange(...this.getDamageRange(), this.user);
+    let damage = this.rollDamage(target);
     let effect = null;
 
     if (this.getDamageType && typeof target.script?.mitigateDamage == "function")
@@ -223,7 +261,7 @@ export class WeaponBehaviour extends ItemBehaviour {
       else
         effect = result;
     }
-    return { damage, effect };
+    return { damage: applyHook(this.user, "modifyCriticalDamage", damage, this, target), effect };
   }
 
   playMissSound(target) {

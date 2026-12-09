@@ -1,5 +1,14 @@
 {
     "answers": {
+        "bluff": {
+            "availableHook": "canBluff",
+            "hook": "bluff",
+            "text": "bluff-generic",
+            "textHook": "bluffText"
+        },
+        "bluff-leave": {
+            "text": "bluff-leave"
+        },
         "fight": {
             "hook": "resistArrest",
             "text": "fight"
@@ -13,10 +22,24 @@
     "states": {
         "arrest": {
             "answers": [
+                "bluff",
                 "surrender",
                 "fight"
             ],
             "text": "arrest"
+        },
+        "bluff-failed": {
+            "answers": [
+                "surrender",
+                "fight"
+            ],
+            "text": "bluff-failed"
+        },
+        "bluff-success": {
+            "answers": [
+                "bluff-leave"
+            ],
+            "text": "bluff-success"
         }
     }
 }

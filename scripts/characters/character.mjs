@@ -7,6 +7,7 @@ import * as incidents from "../behaviour/incidents/index.mjs";
 import * as awareness from "../behaviour/incidents/awareness.mjs";
 import {isInPlayerParty} from "../behaviour/incidents/witness.mjs";
 import {DefaultLawfulness, DefaultCourage} from "../behaviour/incidents/config.mjs";
+import {applyHook} from "../cmap/helpers/perkHooks.mjs";
 
 // Which variations of each reaction exist in assets/audio.json ("category/gender/sound-#")
 const reactionSounds = {
@@ -231,6 +232,14 @@ export class CharacterBehaviour extends SceneActorComponent {
     const variation  = variations[Math.floor(Math.random() * variations.length)];
 
     game.sounds.play(this.model, `${category}/${this.model.statistics.gender}/${name}-${variation}`);
+  }
+
+  getEndTurnArmorClassBonus(actionPoints) {
+    return applyHook(this.model, "modifyArmorClassBonus", actionPoints, actionPoints);
+  }
+
+  modifySneakAbility(ability) {
+    return applyHook(this.model, "modifySneakAbility", ability);
   }
 
   mitigateDamage(damage, type, dealer) {

@@ -43,6 +43,18 @@
             "workHints": "Yeah, I think we have something that may be interesting to you. I guess you should ask Mordino. She's my boss. Go upstairs to the second floor, she's usually at her office from 10am to 10pm."
         },
         "town-guard": {
+            "bluff-assault": "[Baratin] Moi, frapper quelqu'un ? On t'a raconté des histoires. Je n'ai jamais touché personne, je suis radicalement non-violent !",
+            "bluff-explosion": "[Baratin] Oui, l'explosion ! Je l'ai entendue comme tout le monde, c'était terrifiant ! Je vous jure que je n'ai rien à voir avec ça.",
+            "bluff-failed": "Tu me prends pour un idiot ? Tout le monde t'a vu. Assez de mensonges : tu viens avec moi, ou je tire.",
+            "bluff-fence": "[Baratin] Revendre des objets volés ? Quelle horreur ! JAMAIS je ne ferai ça ! Je n'arrive même pas à croire que vous osiez m'accuser d'un tel crime !",
+            "bluff-forbidden": "[Baratin] Je n'ai rien touché, je le jure ! Celui qui t'a dit ça a dû se tromper, je ne vois pas d'autres explications.",
+            "bluff-generic": "[Baratin] Quoi que ce soit, ce n'était pas moi, je le jure !",
+            "bluff-leave": "[Partir]",
+            "bluff-lockpick": "[Baratin] Crocheter une serrure ? Ça ne me ressemble pas. Cette porte était déjà ouverte, tu dois te tromper.",
+            "bluff-murder": "[Baratin] Un meurtre ?! Quelle horreur ! C'est terrifiant de penser que des monstres marchent parmi nous. Ça ne peut pas être moi, je n'étais même pas dans le coin. J'espère que vous attraperez le coupable, et qu'il sera jugé comme il se doit !",
+            "bluff-success": "Hmm… À bien y réfléchir, tu ne correspond pas vraiment à la description. Désolé de t'avoir dérangé. Circule, et évite les ennuis.",
+            "bluff-theft": "[Baratin] Voler ? Jamais ! Ce n'était pas moi, je le jure. Faut-il que je vide mes sacoches pour vous le prouver ?",
+            "bluff-trespass": "[Baratin] Je n'étais pas en train de m'infiltrer où que ce soit, je vous le promet ! La porte était ouverte et je me suis perdu.",
             "arrest": "Pas un geste, ou je tire !<br/>Tu as floué la loi une foi de trop, poto. Il y a une cellule qui t'attends au poste. Tu va m'y suivre sans faire d'histoires.",
             "back-to-cell": "Hé ! Qu'est-ce que tu fou ici ? Retourne dans ta cellule !",
             "fight": "[Se battre]",
