@@ -13,6 +13,12 @@ class Book extends Item {
     return !this.user || this.user.inventory.isEquippedItem(this.model);
   }
 
+  getDescription() {
+    const description = i18n.t("item-descriptions." + this.model.itemType);
+
+    return this.model.hasVariable("read") ? i18n.t("messages.book-already-read") + " " + description : description;
+  }
+
   isGroupable(other) {
     if (other) {
       return other.itemType === this.model.itemType
@@ -71,8 +77,11 @@ class Book extends Item {
         const remainings = this.model.quantity - 1;
         console.log("removing book", remainings);
         this.model.remove(remainings);
-        this.user.inventory.addItemOfType(this.model.itemType, remainings);
-      }        
+        const unread = this.user.inventory.addItemOfType(this.model.itemType, remainings);
+
+        if (unread && this.model.stolen)
+          unread.setStolenMark(this.model.stolenMark);
+      }
     }
   }
 
@@ -80,7 +89,7 @@ class Book extends Item {
     for (var i = 0 ; i < this.user.inventory.items.length ; ++i) {
       const item = this.user.inventory.items[i];
 
-      if (item.itemType === this.model.itemType && item.hasVariable("read"))
+      if (item.itemType === this.model.itemType && item.hasVariable("read") && item.hasSameStolenMark(this.model))
         return item;
     }
     return null;
