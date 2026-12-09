@@ -22,7 +22,7 @@ export class CristalDenCenter extends LevelBase {
     const randomValue = Math.random() * 3;
     const now = Date.now();
 
-    if (randomValue > 2 && (!this.lastPasserby || (this.lastPasserby + 28) > now)) {
+    if (randomValue > 2 && (!this.lastPasserby || (this.lastPasserby + 28000) < now)) {
       this.lastPasserby = now;
       popPasserby({
         popZones: ["cristal-den-entrance", "cristal-den-rld", "cristal-den-slums"],

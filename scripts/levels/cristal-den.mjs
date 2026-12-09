@@ -21,6 +21,10 @@ export default class extends LevelBase {
     return "dirty-room";
   }
 
+  get guardGroups() {
+    return ["guards", "police-hq.front"];
+  }
+
   get jail() {
     return { level: "cristal-den-center", path: "police-hq.cells" };
   }
