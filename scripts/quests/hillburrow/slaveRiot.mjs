@@ -192,18 +192,18 @@ export class SlaveRiot extends QuestHelper {
       game.diplomacy.setAsEnemy(true, "hillburrow-potioks", faction);
     });
     guards.forEach(guard => {
-      guard.script.onSlaveRiot();
+      if (!level.combat)
+        guard.script.onSlaveRiot();
     });
+    if (level.combat)
+      slaves.forEach(slave => { level.joinCombat(slave); });
   }
 
   startImprovisedRiot() {
-    const guards = level.findGroup("guards").find(c => c.type == "Character");
+    if (getState() !== states.Preparation)
+      return ;
+    this.startRiot();
     this.model.setVariable("riotStarted", 2);
-    level.setVariable("riotStarted", 1);
-    game.diplomacy.setAsEnemy(true, "hillburrow-potioks", "hillburrow-slaves");
-    guards.forEach(guard => {
-      guard.script.onSlaveRiot();
-    });
   }
 
   onCharacterKilled(character) {

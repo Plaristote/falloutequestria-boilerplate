@@ -20,13 +20,23 @@ class MercenarySlaveGuard extends CharacterBehaviour {
   initialize() {
     this.model.setVariable("guardX", this.model.position.x);
     this.model.setVariable("guardY", this.model.position.y);
+    this.startRoutineTask();
+  }
+
+  onLoaded() {
+    this.startRoutineTask();
+  }
+
+  startRoutineTask() {
     this.model.tasks.addUniqueTask("runRoutine", Math.random() * 5000 + 5000, 0);
   }
 
   runRoutine() {
+    if (this.isBusy || this.riotComponent.ongoingRiot)
+      return ;
     switch (this.routineComponent.getCurrentRoutine().callback) {
-      case "dayShift":   return !this.isBusy && this.goToDayStation();
-      case "nightShift": return !this.isBusy && this.goToNightStation();
+      case "dayShift":   this.goToDayStation(); break ;
+      case "nightShift": this.goToNightStation(); break ;
     }
   }
 

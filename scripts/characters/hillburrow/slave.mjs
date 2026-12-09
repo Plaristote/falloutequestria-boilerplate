@@ -21,31 +21,38 @@ export class Slave extends CharacterBehaviour {
     this.seekAndDestroy.onLoaded();
     if (!this.model.hasVariable("bed"))
       this.model.setVariable("bed", findBed().path);
+    this.startRoutineTask();
   }
 
   initialize() {
     this.model.setVariable("workX", this.model.position.x);
     this.model.setVariable("workY", this.model.position.y);
+    this.startRoutineTask();
+  }
+
+  startRoutineTask() {
     this.model.tasks.addUniqueTask("runRoutine", Math.random() * 5000 + 5000, 0);
   }
 
   runRoutine() {
-    if (SlaveRiot.getState() < SlaveRiot.states.Rioting) {
+    if (SlaveRiot.getState() < SlaveRiot.states.Rioting && !this.isBusy) {
       switch (this.routineComponent.getCurrentRoutine().callback) {
-        case "dayShift":   return !this.isBusy && this.goToWorkStation();
-        case "nightShift": return !this.isBusy && this.goToBed();
+        case "dayShift":   this.goToWorkStation(); break ;
+        case "nightShift": this.goToBed(); break ;
       }
     }
   }
 
   goToWorkStation() {
     this.model.actionQueue.pushMovement(...this.workPosition);
-    this.model.actionQueue.start();
+    if (!this.model.actionQueue.start())
+      console.log(`Slave ${this.model.objectName}: could not head to its work station`, this.workPosition);
   }
 
   goToBed() {
-    this.model.actionQueue.pushReach(this.bed);
-    this.model.actionQueue.start();
+    this.model.actionQueue.pushReach(this.bed, 2);
+    if (!this.model.actionQueue.start())
+      console.log(`Slave ${this.model.objectName}: could not head to its bed ${this.model.getVariable("bed")}, from`, this.model.position.x, this.model.position.y);
   }
 
   get workPosition() {

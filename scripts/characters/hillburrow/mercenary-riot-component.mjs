@@ -2,15 +2,29 @@ import * as Quest from "../../quests/hillburrow/slaveRiot.mjs";
 
 export class MercenaryRiotComponent {
   constructor(parent) {
+    const onAttacked = parent.onAttacked?.bind(parent);
+
     this.parent = parent;
     this.model = parent.model;
     ["onSlaveRiot", "slaveRiotTask", "searchForNextCombatTarget"].forEach(method => {
       parent[method] = this[method].bind(this);
     });
+    parent.onAttacked = (dealer, damage, flags) => {
+      onAttacked?.(dealer, damage, flags);
+      this.onAttackedByPlayerParty(dealer);
+    };
   }
 
   get ongoingRiot() {
     return Quest.getState() == Quest.states.Rioting;
+  }
+
+  onAttackedByPlayerParty(dealer) {
+    if (level.name === "hillburrow-backtown"
+        && game.playerParty.containsCharacter(dealer)
+        && Quest.getState() < Quest.states.Rioting
+        && level.findGroup("slaves").objects.length > 0)
+      game.quests.addQuest("hillburrow/slaveRiot").script.startImprovisedRiot();
   }
 
   goToSlaveRiot() {
