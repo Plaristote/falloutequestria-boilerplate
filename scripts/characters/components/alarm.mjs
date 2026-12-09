@@ -17,10 +17,13 @@ export function callGuards(guards, target, alarmLevel) {
   }
 }
 
+const MaxAlarmAttempts = 5;
+
 export class AlarmComponent {
   constructor(parent) {
     const self = this;
     this.parent = parent;
+    this.alarmAttempts = 0;
     this.parent.alarmTask = this.alarmTask.bind(this);
     this.parent.receiveAlarmSignal = this.receiveAlarmSignal.bind(this);
     this.parent.arrestDialogState = "town-guard";
@@ -57,15 +60,20 @@ export class AlarmComponent {
   }
 
   alarmTask() {
-    if (this.model.actionQueue.isEmpty())
-      this.goToAlarmSignal();
-    else if (this.isTargetFound())
+    if (this.model.actionQueue.isEmpty()) {
+      if (++this.alarmAttempts > MaxAlarmAttempts) {
+        console.log("Guard", this.model, "gave up on reaching the alarm signal");
+        this.cancelAlarmSignal();
+      } else
+        this.goToAlarmSignal();
+    } else if (this.isTargetFound())
       this.onTargetFound();
   }
   
   receiveAlarmSignal(x, y, z, target, alarmLevel) {
     console.log("Guard", this.model, "received alarm signal", x, y, z, alarmLevel);
     this.configureAlarmLevel(target, alarmLevel);
+    this.alarmAttempts = 0;
     if (!this.isTargetFound())
     {
       this.model.movementMode = "running";
@@ -118,6 +126,7 @@ export class AlarmComponent {
   }
 
   onAlarmSignalReached() {
+    this.alarmAttempts = 0;
     this.model.unsetVariable("alarmAtX");
     this.model.unsetVariable("alarmAtY");
     this.model.unsetVariable("alarmTarget");
