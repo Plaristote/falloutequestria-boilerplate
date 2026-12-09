@@ -10,7 +10,7 @@ export default class Turret extends CharacterBehaviour {
 
   constructor(model) {
     super(model);
-    this.canPush = false;
+    this.canPush = this.canPushInCombat = false;
     if (this.model.isAlive() && !level.combat)
       this.model.tasks.addUniqueTask("popDown", 100, 1);
   }
