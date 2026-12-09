@@ -86,7 +86,15 @@ export class WeaponBehaviour extends ItemBehaviour {
     return this.isRangedWeapon() ? NoiseRanges.firearm : NoiseRanges.other;
   }
 
+  isSneakAttackOn(target) {
+    return target.fieldOfView != null
+      && target.isAlive()
+      && game.playerParty.containsCharacter(this.user)
+      && !target.fieldOfView.isDetected(this.user);
+  }
+
   triggerUseOn(target) {
+    const sneakAttack = this.isSneakAttackOn(target);
     const successRate = this.getUseSuccessRate(target);
     const missRate = this.getMissThreshold(target);
     const outcomes = {};
@@ -99,6 +107,8 @@ export class WeaponBehaviour extends ItemBehaviour {
     incidents.reportNoise(this.user, this.user.position, this.noiseRange);
     if (this.isStealthy != true && this.user.sneaking)
       this.user.sneaking = false;
+    if (sneakAttack)
+      return super.triggerUseOn(target, true);
     return randomCheckByOutcomes({
       failure:         this.triggerMissUse.bind(this, target),
       criticalFailure: this.triggerCriticalFailure.bind(this, target),
