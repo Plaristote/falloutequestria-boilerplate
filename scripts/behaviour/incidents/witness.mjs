@@ -1,3 +1,4 @@
+import {standingFaction} from "./standing.mjs";
 import {IncidentTypes, DefaultLawfulness, ReputationPerLawfulnessPoint, MaxLeniency} from "./config.mjs";
 
 // An incident type is either a key of IncidentTypes or a spec object (a forbidden object brings its own)
@@ -22,7 +23,7 @@ export function lawfulnessOf(character) {
 // in config.mjs) are never softened: being popular does not make anybody shrug at a murder or an explosion.
 export function effectiveLawfulness(witness, incidentType) {
   const faction = witness.getFactionName();
-  const reputation = faction ? game.dataEngine.getReputation(faction) : 0;
+  const reputation = faction ? game.dataEngine.getReputation(standingFaction(faction)) : 0;
   let leniency = Math.max(-MaxLeniency, Math.min(MaxLeniency, Math.trunc(reputation / ReputationPerLawfulnessPoint)));
 
   if (incidentType && specOf(incidentType).forgivable === false)

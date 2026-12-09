@@ -18,6 +18,7 @@ import {expectStolenItem, forgetExpectedStolenItem, stolenHereIn} from "./stolen
 import {isInPlayerParty, findCaringWitnesses, explainWitnesses, caresAbout} from "./witness.mjs";
 import {guardsCanBeCalled, getGuards} from "./guards.mjs";
 import {effectiveRadius, findHearers} from "./noise.mjs";
+import {standingFaction} from "./standing.mjs";
 import {investigate, isInvestigating, investigators, flee} from "./awareness.mjs";
 
 const maxRecent = 50;
@@ -290,7 +291,7 @@ function countTheftAttempt(victim) {
   const at = now();
   let count = victim.hasVariable("theftAttempts") ? victim.getVariable("theftAttempts") : 0;
   const faction = victim.getFactionName();
-  const reputation = faction ? game.dataEngine.getReputation(faction) : 0;
+  const reputation = faction ? game.dataEngine.getReputation(standingFaction(faction)) : 0;
 
   if (count > 0 && at - victim.getVariable("theftAttemptAt") > TheftAttemptMemorySeconds)
     count = 0;
@@ -514,7 +515,7 @@ function commit(incident, reason, witnesses) {
   const effects    = faction ? respondToHeat(faction, incident.actor, heat.tier) : [];
 
   if (faction && reputation !== 0)
-    game.dataEngine.addReputation(faction, reputation);
+    game.dataEngine.addReputation(standingFaction(faction), reputation);
   // The victim of an assault is not a bystander: it is already fighting back, it has nothing to "witness"
   if (reason === "discovered")
     witnesses.forEach(finder => finder.script?.displayRandomTextBubble?.(foundBodyBubbles));

@@ -3,6 +3,7 @@ import {getCallableGuards} from "./guards.mjs";
 import {canArrest} from "../jail.mjs";
 import {HeatDecayPerDay, SecondsPerDay, HeatTiers} from "./config.mjs";
 import {heatSources} from "../diplomacyGroups.mjs";
+import {standingFaction} from "./standing.mjs";
 
 const heatKey     = faction => `heat:${faction}`;
 const heatTimeKey = faction => `heatAt:${faction}`;
@@ -25,6 +26,7 @@ function ownHeat(faction) {
 // Current heat of a faction: its own, or the heat of a faction it stands with if that is higher. Heat with the
 // crystal den is heat with the potioks, and so with the hillburrow potioks (see behaviour/diplomacyGroups.mjs).
 export function getHeat(faction) {
+  faction = standingFaction(faction);
   return heatSources(faction).reduce((highest, source) => Math.max(highest, ownHeat(source)), ownHeat(faction));
 }
 
@@ -46,6 +48,7 @@ export function getTier(heat) {
 export function addHeat(faction, amount) {
   const before = getHeat(faction);
 
+  faction = standingFaction(faction);
   if (faction && amount > 0)
     setHeat(faction, Math.min(ownHeat(faction) + amount, 2 * HeatTiers.war));
   const after = getHeat(faction);
@@ -96,6 +99,7 @@ export function respondToHeat(faction, actor, tier) {
 
 // Lets a faction forgive (used by fines and quests): lowers heat, drops the war flag if heat falls below war
 export function reduceHeat(faction, amount) {
+  faction = standingFaction(faction);
   setHeat(faction, Math.max(0, ownHeat(faction) - amount));
 }
 
@@ -103,6 +107,6 @@ export function reduceHeat(faction, amount) {
 export function pardon(faction) {
   if (!faction || getTier(getHeat(faction)) === "war")
     return false;
-  setHeat(faction, 0);
+  setHeat(standingFaction(faction), 0);
   return true;
 }
