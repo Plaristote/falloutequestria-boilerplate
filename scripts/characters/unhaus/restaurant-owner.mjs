@@ -13,6 +13,6 @@ export default class extends CharacterBehaviour {
       hairColor: "#cfcf02",
       hairTheme: "shining",
       faceTheme: "mare-basic"
-    });
+    }, {instant: true});
   }
 }

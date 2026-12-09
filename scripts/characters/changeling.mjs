@@ -11,11 +11,13 @@ export default class Changeling extends CharacterBehaviour {
     });
   }
 
-  changelingTransform(race, params) {
+  // options.instant: no transformation animation (for a disguise the player has not seen being put on)
+  changelingTransform(race, params, options = {}) {
     const buff = this.model.getBuff("polymorphed");
 
     this.polymorphParams = params;
     this.polymorphParams.race = race;
+    this.polymorphInstant = options.instant === true;
     if (!buff) {
       this.model.addBuff("polymorphed");
     } else {

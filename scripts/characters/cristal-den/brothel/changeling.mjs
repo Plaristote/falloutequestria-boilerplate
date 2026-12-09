@@ -26,7 +26,7 @@ class Changeling extends CharacterBehaviour {
       hairColor: "#cfcfcf",
       hairTheme: "derpy",
       faceTheme: "mare-basic"
-    });
+    }, {instant: true});
   }
 
   onDied() {
