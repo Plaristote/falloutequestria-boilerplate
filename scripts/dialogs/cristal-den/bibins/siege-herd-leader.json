@@ -8,6 +8,11 @@
         "bibin-start-will-be-back": {
             "text": "bibin-start-will-be-back"
         },
+        "convince-to-fight": {
+            "availableHook": "canPersuadeToFight",
+            "hook": "persuadeToFight",
+            "text": "convince-to-fight"
+        },
         "entry-exit": {
             "hook": "startFight",
             "text": "entry-exit"
@@ -15,6 +20,11 @@
         "entry-provocative-exit": {
             "hook": "startFight",
             "text": "entry-provocative-exit"
+        },
+        "fight-intimidate": {
+            "availableHook": "canIntimidateToFight",
+            "hook": "intimidateToFight",
+            "text": "fight-intimidate"
         },
         "start-bibin-quest": {
             "availableHook": "sentByBibin",
@@ -30,11 +40,21 @@
     "entryPoint": "entry",
     "states": {
         "after-fight": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "completeQuest",
             "mood": "smile",
             "text": "after-fight"
+        },
+        "after-herd-assault": {
+            "answers": [],
+            "hook": "completeQuest",
+            "mood": "smile",
+            "text": "after-herd-assault"
+        },
+        "assault-ongoing": {
+            "answers": [],
+            "mood": "angry",
+            "text": "assault-ongoing"
         },
         "entry": {
             "answers": [
@@ -47,21 +67,49 @@
             "mood": "angry",
             "text": "entry"
         },
-        "negociate-reject": {
+        "fight-intimidate-failure": {
             "answers": [
+                "already-killed-enforcers",
+                "bibin-start-will-be-back"
             ],
+            "mood": "laugh",
+            "text": "fight-intimidate-failure"
+        },
+        "fight-intimidate-success": {
+            "answers": [],
+            "hook": "startHerdAssault",
+            "mood": "angry",
+            "text": "fight-intimidate-success"
+        },
+        "fight-persuade-failure": {
+            "answers": [
+                "fight-intimidate",
+                "already-killed-enforcers",
+                "bibin-start-will-be-back"
+            ],
+            "mood": "dubious",
+            "text": "fight-persuade-failure"
+        },
+        "fight-persuade-success": {
+            "answers": [],
+            "hook": "startHerdAssault",
+            "mood": "angry",
+            "text": "fight-persuade-success"
+        },
+        "negociate-reject": {
+            "answers": [],
             "hook": "startFight",
             "mood": "laugh",
             "text": "negociate-reject"
         },
         "on-bibin-restart": {
-            "answers": [
-            ],
+            "answers": [],
             "text": "on-bibin-restart"
         },
         "on-bibin-start": {
             "answers": [
                 "already-killed-enforcers",
+                "convince-to-fight",
                 "bibin-start-will-be-back"
             ],
             "hook": "onBibinStart",
@@ -69,8 +117,7 @@
             "text": "on-bibin-start"
         },
         "on-enforcers-killed": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "completeQuest",
             "mood": "neutral",
             "text": "on-enforcers-killed"

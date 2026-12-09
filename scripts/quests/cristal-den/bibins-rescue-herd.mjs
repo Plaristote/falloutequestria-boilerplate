@@ -25,19 +25,24 @@ export default class BibinsRescueHerd extends QuestHelper {
     return game.dataEngine.hasLevelBeenVisited(levelName);
   }
 
-  onCharacterKilled(character) {
+  onCharacterKilled(character, killer) {
     if (typeof level != "undefined" && level.name == levelName) {
       if (character.parent == level.findGroup("scouts"))
-        this.onScoutKilled();
+        this.onScoutKilled(killer);
       else if (character.parent == level.findGroup("herd"))
         this.onHerdKilled();
     }
   }
 
-  onScoutKilled() {
+  // Killing an enforcer while the herd is fighting them counts as fighting along the herd
+  onScoutKilled(killer) {
     const group = level.findGroup("scouts");
 
+    if (killer && game.playerParty.containsCharacter(killer) && level.script.herdWarDeclared)
+      this.model.setVariable("tookPartInHerdWar", 1);
     if (group.find(object => object.isAlive()).length == 0) {
+      if (this.model.hasVariable("tookPartInHerdWar"))
+        this.foughtAlongHerd = true;
       this.model.completeObjective("kill-scouts");
       this.pushUniqueEvent("scouts-killed");
     }
@@ -48,6 +53,7 @@ export default class BibinsRescueHerd extends QuestHelper {
 
     if (group.find(object => object.isAlive()).length == 0) {
       this.model.failObjective("rescue");
+      this.model.failed = true;
       this.pushUniqueEvent("herd-killed");
     }
   }
