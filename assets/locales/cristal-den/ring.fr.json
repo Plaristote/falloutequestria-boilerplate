@@ -17,7 +17,24 @@
       "cheers-3": "J'ai toute mes économies sur toi, {{name}} !",
       "cheers-4": "{{name}} !!",
       "cheers-5": "Pète-lui les pattes, {{name}} !",
-      "cheers-6": "Vas-y, {{name}} !"
+      "cheers-6": "Vas-y, {{name}} !",
+      "combat-killed-first-0": "Attendez… oh merde, il respire plus ! Ramenez le médecin !",
+      "combat-killed-first-1": "Je… n'ai jamais vu ça ici. {{name}} est déclaré vainqueur par K.O. … Je suppose. Techniquement.",
+      "combat-killed-again-0": "Pas encore ! Il ne bouge plus. {{name}}, on en a déjà parlé !",
+      "combat-killed-again-1": "{{name}} est déclaré vainqueur par K.O. …",
+      "names": {
+        "1": "Apollo",
+        "2": "Balboa",
+        "3": "Bald Bull",
+        "4": "Big Buckintosh",
+        "5": "Bulk Biceps",
+        "6": "Clubber Lang",
+        "7": "Drago",
+        "8": "Featherweight",
+        "9": "Tommy Gunn",
+        "10": "Glass Joe",
+        "11": "Haymaker"
+      }
     }
   }
 }

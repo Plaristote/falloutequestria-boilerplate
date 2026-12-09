@@ -1,5 +1,7 @@
 import {CharacterBehaviour} from "../character.mjs";
 
+const lethalOverkill = 20;
+
 export class Boxer extends CharacterBehaviour {
   constructor(model) {
     super(model);
@@ -22,11 +24,20 @@ export class Boxer extends CharacterBehaviour {
     return this.gym.script.trainingAppliances[it];
   }
 
+  get isPlayerOpponent() {
+    return this.gym.script.isPlayerOpponent(this.model);
+  }
+
+  // In the ring, a punch is not supposed to kill: unless the blow is an outrageous
+  // overkill, the boxer is left with one hit point and the fight is won by K.O.
   mitigateDamage(damage, type, dealer) {
-    if (dealer == game.player && this.isFightingInRing) {
-      if (this.model.statistics.hitPoints <= damage) {
+    if (this.isPlayerOpponent) {
+      const hitPoints = this.model.statistics.hitPoints;
+
+      if (damage >= hitPoints && damage < hitPoints + lethalOverkill) {
         this.shouldTriggerPlayerVictory = true;
-        return this.model.statistics.hitPoints - 1;
+        console.log(`Boxer ${this.model.objectName}: lethal blow from ${dealer ? dealer.objectName : "unknown"} mitigated`);
+        return hitPoints - 1;
       }
     }
     return damage;
@@ -43,7 +54,8 @@ export class Boxer extends CharacterBehaviour {
 
   onDied() {
     super.onDied();
-    if (this.isFightingInRing)
+    console.log(`Boxer ${this.model.objectName} died, in ring: ${this.isPlayerOpponent}`);
+    if (this.isPlayerOpponent)
       this.gym.script.onPlayerWinsCombat();
   }
 

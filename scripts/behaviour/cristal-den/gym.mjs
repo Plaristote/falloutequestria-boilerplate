@@ -9,6 +9,8 @@ function onChampionTitleAcquired() {
 
 const fightPrizes = [150, 250, 400, 800];
 const betWinningsToCatchBibinAttention = 2000;
+const killsBeforeRingBan = 2;
+const betFortuneBuff = "bet-fortune";
 
 export class Gym {
   constructor(model) {
@@ -29,7 +31,46 @@ export class Gym {
   }
 
   get canPlayerJoinCombat() {
-    return !this.combatOngoing && this.routineComponent.getCurrentRoutine().callback == "startMatches";
+    return !this.combatOngoing
+        && !this.playerBannedFromRing
+        && this.routineComponent.getCurrentRoutine().callback == "startMatches";
+  }
+
+  get ringKills() {
+    return this.model.getVariable("ringKills", 0);
+  }
+
+  set ringKills(value) {
+    this.model.setVariable("ringKills", value);
+  }
+
+  get playerBannedFromRing() {
+    return this.ringKills >= killsBeforeRingBan
+        && !this.model.hasVariable("championTitleAwarded")
+        && this.playerCurrentOpponent != null;
+  }
+
+  // The opponent of the ongoing (or just ended) player fight. Stored, so that
+  // the fight's outcome never depends on the win count changing under our feet.
+  get fightOpponent() {
+    const path = this.model.getVariable("fightOpponent", "");
+
+    return path ? level.findObject(path) : null;
+  }
+
+  set fightOpponent(opponent) {
+    if (opponent)
+      this.model.setVariable("fightOpponent", opponent.path);
+    else
+      this.model.unsetVariable("fightOpponent");
+  }
+
+  get fightResolved() {
+    return this.model.getVariable("fightResolved", 0) == 1;
+  }
+
+  isPlayerOpponent(character) {
+    return this.combatOngoing && !this.fightResolved && this.fightOpponent == character;
   }
 
   get ringZone() {
@@ -162,6 +203,26 @@ export class Gym {
     return [i18n.t(`cristal-den.ring.cheers-${cheerIt}`, {name: name}), 4500, "beige"];
   }
 
+  applyBetInfluence(combattants) {
+    const betOn = this.model.getVariable("betOn", "");
+
+    if (this.model.getVariable("betSolved", 1) != 0)
+      return ;
+    combattants.forEach(combattant => {
+      if (combattant.path == betOn)
+        combattant.addBuff(betFortuneBuff);
+    });
+  }
+
+  clearBetInfluence() {
+    this.model.find("boxer-*").forEach(boxer => {
+      const buff = boxer.getBuff(betFortuneBuff);
+
+      if (buff)
+        buff.remove();
+    });
+  }
+
   placeBet(fighter, amount) {
     this.model.setVariable("betOn", fighter.path);
     this.model.setVariable("betAmount", amount);
@@ -209,6 +270,9 @@ export class Gym {
     if (!this.combatOngoing) {
       const opponent = this.playerCurrentOpponent;
 
+      this.fightOpponent = opponent;
+      this.model.setVariable("fightResolved", 0);
+      this.model.unsetVariable("fightKilled");
       this.combatOngoing = true;
       game.player.script.invulnerable = true;
       level.moveCharacterToZone(game.player,  "ring-entry-A", 2);
@@ -223,17 +287,51 @@ export class Gym {
   }
 
   triggerPlayerCombat() {
-    const opponent = this.playerCurrentOpponent;
+    const opponent = this.fightOpponent;
 
     this.model.unsetVariable("fightPrize");
     opponent.statistics.faction = "";
     opponent.setAsEnemy(game.player);
+    this.model.tasks.addUniqueTask("watchPlayerCombat", 1000, 0);
+  }
+
+  // There is no hook for fighters falling unconscious: watch for it.
+  watchPlayerCombat() {
+    const opponent = this.fightOpponent;
+
+    if (!this.combatOngoing || this.fightResolved || !opponent) {
+      this.model.tasks.removeTask("watchPlayerCombat");
+      return ;
+    }
+    if (game.player.unconscious)
+      this.onPlayerLosesCombat();
+    else if (!opponent.isAlive() || opponent.unconscious)
+      this.onPlayerWinsCombat();
+  }
+
+  // Returns false if the fight was already resolved
+  resolvePlayerCombat() {
+    if (!this.combatOngoing || this.fightResolved)
+      return false;
+    this.model.setVariable("fightResolved", 1);
+    this.model.tasks.removeTask("watchPlayerCombat");
+    return true;
   }
 
   onPlayerWinsCombat() {
+    const opponent = this.fightOpponent;
+    const killed = opponent != null && !opponent.isAlive();
     let xpGain;
 
+    if (!this.resolvePlayerCombat())
+      return ;
     this.combatWinner = game.player;
+    if (killed) {
+      this.ringKills++;
+      this.model.setVariable("fightKilled", 1);
+      this.model.setVariable("killedOpponent", opponent.path);
+    }
+    game.dataEngine.addReputation("cristal-den", killed ? -5 : 5);
     this.onPlayerCombatEnds();
     xpGain = 100 + this.playerWinCount * 60;
     game.player.statistics.addExperience(xpGain);
@@ -241,19 +339,51 @@ export class Gym {
   }
 
   onPlayerLosesCombat() {
-    this.combatWinner = this.playerCurrentOpponent;
+    if (!this.resolvePlayerCombat())
+      return ;
+    this.combatWinner = this.fightOpponent;
+    game.dataEngine.addReputation("cristal-den", -5);
     this.onPlayerCombatEnds();
   }
 
+  // The body of a boxer killed in the ring is not carried out of it: it's removed
+  removeKilledOpponent() {
+    const path = this.model.getVariable("killedOpponent", "");
+    const body = path ? level.findObject(path) : null;
+
+    this.model.unsetVariable("killedOpponent");
+    if (body)
+      level.deleteObject(body);
+  }
+
+  endingLines(playerWin, killed) {
+    const randomOutroLine = Math.floor(Math.random() * 3);
+
+    if (killed) {
+      const kind = this.ringKills > 1 ? "again" : "first";
+
+      return [
+        i18n.t(`cristal-den.ring.combat-killed-${kind}-0`),
+        i18n.t(`cristal-den.ring.combat-killed-${kind}-1`, {name: this.ringName})
+      ];
+    }
+    return [
+      i18n.t(`cristal-den.ring.combat-ending-part-0-${randomOutroLine}`),
+      i18n.t(`cristal-den.ring.combat-ending-part-1-${playerWin ? 0 : 1}`, {
+        name: playerWin ? this.ringName : this.combatWinner.displayName
+      })
+    ];
+  }
+
   onPlayerCombatEnds() {
-    const opponent = this.playerCurrentOpponent;
+    const opponent = this.fightOpponent;
     const actions = this.referee.actionQueue;
     const self = this;
     const playerWin = this.combatWinner == game.player;
+    const killed = this.model.getVariable("fightKilled", 0) == 1;
     const prize = this.prizeForOpponent(opponent);
-    const winnerName = playerWin ? this.ringName : this.combatWinner.displayName;
+    const lines = this.endingLines(playerWin, killed);
 
-    game.dataEngine.addReputation("cristal-den", playerWin ? 5 : -5);
     this.unstashPlayerInventory();
     game.player.script.invulnerable = false;
     opponent.setAsFriendly(game.player);
@@ -262,9 +392,9 @@ export class Gym {
     if (level.combat)
       level.scheduleCombatEnd();
     actions.pushReach(this.combatWinner);
-    actions.pushSpeak(i18n.t("cristal-den.ring.combat-ending-part-0"), 5000, "white");
+    actions.pushSpeak(lines[0], 5000, "white");
     actions.pushWait(5);
-    actions.pushSpeak(i18n.t("cristal-den.ring.combat-ending-part-1", {name: winnerName}), 5000, "white");
+    actions.pushSpeak(lines[1], 5000, "white");
     actions.pushWait(5);
     actions.pushScript({
       onTrigger: function() {
@@ -274,8 +404,10 @@ export class Gym {
           self.playerWinCount++;
           self.checkChampionTitle();
         }
-        opponent.statistics.faction = "cristal-den";
-        opponent.setAsFriendly(game.player);
+        if (opponent.isAlive()) {
+          opponent.statistics.faction = "cristal-den";
+          opponent.setAsFriendly(game.player);
+        }
         game.player.wakeUp();
         level.moveCharacterToZone(game.player, self.ringExitZone);
         self.finalizeCombat();
@@ -295,6 +427,7 @@ export class Gym {
       level.moveCharacterToZone(combattants[1], "ring-entry-B", 2);
       level.moveCharacterToZone(this.referee,   "ring-entry-C", 2);
       combattants.forEach(combattant => { combattant.statistics.hitPoints = combattant.statistics.maxHitPoints; });
+      this.applyBetInfluence(combattants);
       this.combatPresentation(combattants[0], combattants[1]);
       this.model.tasks.addTask("npcCombatTick", this.presentationTime, 1);
     }
@@ -348,8 +481,13 @@ export class Gym {
   npcOnCombatAction(character, target) {
     const hpLeft = target.statistics.hitPoints;
 
-    if (hpLeft > 15)
-      target.takeMitigableDamage(character.statistics.meleeDamage + Math.ceil(Math.random() * 3), "blunt", null);
+    if (hpLeft > 15) {
+      const luck = character.getBuff(betFortuneBuff);
+      const factor = luck ? 1 + 0.3 * luck.getVariable("ratio", 0) : 1;
+      const damage = (character.statistics.meleeDamage + Math.ceil(Math.random() * 3)) * factor;
+
+      target.takeMitigableDamage(Math.max(1, Math.round(damage)), "blunt", null);
+    }
     else {
       target.addBuff("ko");
       this.model.tasks.removeTask("npcCombatTick");
@@ -393,6 +531,8 @@ export class Gym {
   }
 
   finalizeCombat() {
+    this.removeKilledOpponent();
+    this.clearBetInfluence();
     level.setCharacterPosition(this.referee, 9, 21, 2);
     this.ringCharacters.forEach(character => {
       character.wakeUp();

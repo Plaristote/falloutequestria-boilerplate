@@ -22,40 +22,17 @@
         "exit-bets": {
             "text": "exit-bets"
         },
-        "heroName-1": {
-        },
-        "heroName-10": {
-        },
-        "heroName-11": {
-        },
-        "heroName-12": {
-        },
-        "heroName-13": {
-        },
-        "heroName-14": {
-        },
-        "heroName-15": {
-        },
-        "heroName-16": {
-        },
-        "heroName-17": {
-        },
-        "heroName-2": {
-        },
-        "heroName-3": {
-        },
-        "heroName-4": {
-        },
-        "heroName-5": {
-        },
-        "heroName-6": {
-        },
-        "heroName-7": {
-        },
-        "heroName-8": {
-        },
-        "heroName-9": {
-        },
+        "heroName-1": {},
+        "heroName-10": {},
+        "heroName-11": {},
+        "heroName-2": {},
+        "heroName-3": {},
+        "heroName-4": {},
+        "heroName-5": {},
+        "heroName-6": {},
+        "heroName-7": {},
+        "heroName-8": {},
+        "heroName-9": {},
         "start-ight": {
             "hook": "onStartFight",
             "text": "start-ight"
@@ -72,13 +49,11 @@
             "text": "about-gym"
         },
         "bet-accepted": {
-            "answers": [
-            ],
+            "answers": [],
             "text": "bet-accepted"
         },
         "bet-earnings": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "betEarnings",
             "text": "bet-earnings"
         },
@@ -113,16 +88,24 @@
             "text": "fight"
         },
         "fight-champion-earnings": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "fightEarnings",
             "text": "fight-champion-earnings"
         },
         "fight-earnings": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "fightEarnings",
             "text": "fight-earnings"
+        },
+        "fight-earnings-killed": {
+            "hook": "fightEarnings",
+            "text": "fight-earnings-killed",
+            "answers": []
+        },
+        "fight-earnings-killed-banned": {
+            "hook": "fightEarnings",
+            "text": "fight-earnings-killed-banned",
+            "answers": []
         },
         "introduction": {
             "answers": [
@@ -146,11 +129,17 @@
             "text": "no-more-challengers"
         },
         "pick-ring-name": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "pickRingName",
             "mood": "smile",
             "text": "pick-ring-name"
+        },
+        "ring-banned": {
+            "answers": [
+                "ask-bet",
+                "entry-exit"
+            ],
+            "text": "ring-banned"
         },
         "set-bet-amount": {
             "answers": [

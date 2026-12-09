@@ -17,7 +17,24 @@
       "cheers-3": "I've got my money on you, {{name}} !",
       "cheers-4": "{{name}} !!",
       "cheers-5": "Get'em, {{name}} !",
-      "cheers-6": "Go get them, {{name}} !"
+      "cheers-6": "Go get them, {{name}} !",
+      "combat-killed-first-0": "Wait… shit, he's not breathing ! Get the doctor",
+      "combat-killed-first-1": "I… have never seen that happen here. {{name}} is declared victor by K.O. … I guess. Technically.",
+      "combat-killed-again-0": "Not again ! He's not moving. {{name}}, we've talked about this !",
+      "combat-killed-again-1": "{{name}} is declared victor by K.O. …",
+      "names": {
+        "1": "Apollo",
+        "2": "Balboa",
+        "3": "Bald Bull",
+        "4": "Big Buckintosh",
+        "5": "Bulk Biceps",
+        "6": "Clubber Lang",
+        "7": "Drago",
+        "8": "Featherweight",
+        "9": "Tommy Gunn",
+        "10": "Glass Joe",
+        "11": "Haymaker"
+      }
     }
   }
 }

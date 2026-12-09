@@ -21,6 +21,10 @@ class Dialog extends Helper {
     return this.gym.getVariable("fightWon", 0) == 1;
   }
 
+  get hasKilledOpponent() {
+    return this.gym.getVariable("fightKilled", 0) == 1;
+  }
+
   get playerHasRingName() {
     return this.gym.hasVariable("ringName");
   }
@@ -36,8 +40,11 @@ class Dialog extends Helper {
   getEntryPoint() {
     if (this.hasPendingWonBet)
       return "bet-earnings";
-    if (this.hasPendingWonFight)
+    if (this.hasPendingWonFight) {
+      if (this.hasKilledOpponent)
+        return this.gym.script.playerBannedFromRing ? "fight-earnings-killed-banned" : "fight-earnings-killed";
       return this.gym.script.playerCurrentOpponent ? "fight-earnings" : "fight-champion-earnings";
+    }
     if (this.openForMatches) {
       if (!this.dialog.npc.hasVariable("met")) {
         this.dialog.npc.setVariable("met", 1);
@@ -57,6 +64,8 @@ class Dialog extends Helper {
   }
 
   onAskAboutRing() {
+    if (this.gym.script.playerBannedFromRing)
+      return "ring-banned";
     if (this.gym.script.playerCurrentOpponent == null)
       return "no-more-challengers";
     if (this.openForMatches)
@@ -134,6 +143,7 @@ class Dialog extends Helper {
 
     // fightPrize stays set until the next fight: the dialog text may be rendered after this hook.
     this.gym.unsetVariable("fightWon");
+    this.gym.unsetVariable("fightKilled");
     game.player.inventory.addItemOfType("bottlecaps", prize);
   }
 
@@ -147,7 +157,7 @@ class Dialog extends Helper {
   }
 
   pickRingName() {
-    const names = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];
+    const names = [1,2,3,4,5,6,7,8,9,10,11];
     const answers = [];
 
     names.forEach(name => {
