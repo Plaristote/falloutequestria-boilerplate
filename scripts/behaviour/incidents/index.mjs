@@ -159,23 +159,25 @@ function recordAttack(actor, victim, lethal) {
   return createIncident(lethal ? "murder" : "assault", actor, [victim], victim.getFactionName());
 }
 
-// A blast went off: Explosion.trigger. `victims` are the characters it hurt (those who were already the culprit's
-// enemies are left out: fighting them is not a crime), `propertyDamaged` tells whether it destroyed anything.
-// Explosions are a crime by themselves; levels that tolerate them (mining, a demolition site...) say so with
-// `allowsExplosives` on their script.
+// A blast went off: Explosion.trigger. `victims` are the non-hostile characters it hurt, `propertyDamaged` tells whether it destroyed anything.
+// In cities, even when there are no victims or property damage, explosions are not tolerated, unless `allowsExplosives` is set to true in the level script.
 export function onExplosion(dealer, victims, propertyDamaged = false, position = null) {
-  if (suppressed > 0 || !dealer || !isInPlayerParty(dealer) || level.script?.allowsExplosives === true)
-    return ;
-  const actor = game.player;
-  const bystanders = victims.filter(victim => !isInPlayerParty(victim) && !victim.isAlly(actor));
-  const faction = (bystanders.find(victim => victim.getFactionName()) || { getFactionName: () => "" }).getFactionName();
-  const incident = createIncident("explosion", actor, bystanders, faction);
+  if (suppressed <= 0 && dealer && isInPlayerParty(dealer)) {
+    const actor = game.player;
+    const bystanders = victims.filter(victim => !isInPlayerParty(victim) && !victim.isAlly(actor));
+    const tolerated = level.script?.allowsExplosives ?? !game.worldmap.getCurrentCity();
 
-  incident.hurtPeople = bystanders.length > 0;
-  incident.propertyDamaged = !!propertyDamaged;
-  evaluate(incident);
-  schedule();
-  reportNoise(dealer, position || dealer.position, NoiseRanges.explosion);
+    if (!tolerated || bystanders.length > 0 || propertyDamaged) {
+      const faction = (bystanders.find(victim => victim.getFactionName()) || { getFactionName: () => "" }).getFactionName();
+      const incident = createIncident("explosion", actor, bystanders, faction);
+
+      incident.hurtPeople = bystanders.length > 0;
+      incident.propertyDamaged = propertyDamaged;
+      evaluate(incident);
+      schedule();
+      reportNoise(dealer, position || dealer.position, NoiseRanges.explosion);
+    }
+  }
 }
 
 // What an incident is worth right now: severity (heat) and reputation
