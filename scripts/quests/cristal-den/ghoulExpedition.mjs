@@ -5,6 +5,14 @@ const monsterCount = 5;
 const clueCount = 4;
 const cluesXp = 500;
 
+export function isShadowPonySourceRemoved() {
+  const quest = game.quests.getQuest("cristal-den/ghoulExpedition");
+
+  if (quest && (quest.hasVariable("entityKilled") || quest.hasVariable("entityTaken")))
+    return true;
+  return game.player.getBuff("dark-magic-buff") != null || game.player.getBuff("dark-magic-sickness") != null;
+}
+
 export default class extends QuestHelper {
   get xpReward() {
     return 1500 + (this.foundClues ? cluesXp : 0);
@@ -49,6 +57,10 @@ export default class extends QuestHelper {
       this.pushUniqueEvent("solved");
       this.model.completed = true;
     }
+  }
+
+  onEntityTaken() {
+    this.model.setVariable("entityTaken", 1);
   }
 
   onEntityKilled() {

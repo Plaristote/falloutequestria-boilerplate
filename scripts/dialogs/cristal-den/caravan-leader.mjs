@@ -1,4 +1,5 @@
 import ThornhoofCaravanComponent from "./thornhoof-caravan-leader.mjs";
+import {isShadowPonySourceRemoved} from "../../quests/cristal-den/ghoulExpedition.mjs";
 
 export default class extends ThornhoofCaravanComponent {
   constructor(dialog) {
@@ -181,6 +182,10 @@ export default class extends ThornhoofCaravanComponent {
     const quest = game.quests.getQuest("cristal-den/ghoulExpedition");
     if (quest && !quest.isObjectiveCompleted("report-to-laurie"))
       quest.completeObjective("report-to-laurie");
+  }
+
+  canReassureLaurieSourceDestroyed() {
+    return isShadowPonySourceRemoved();
   }
 
   get pendingReward() {

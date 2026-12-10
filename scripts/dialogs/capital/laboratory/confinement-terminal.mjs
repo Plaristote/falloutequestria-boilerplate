@@ -68,6 +68,7 @@ class Dialog {
 
   takeEntity() {
     this.taken = true;
+    requireQuest("cristal-den/ghoulExpedition", QuestFlags.HiddenQuest).script.onEntityTaken();
     game.player.inventory.addItemOfType("dark-magic-artefact");
   }
 
