@@ -1,4 +1,4 @@
-import {Shop} from "../shop.mjs";
+import Shop from "../shop.mjs";
 import {drunkenQuestOver, initializeDrunkenQuest, failDrunkenQuest, drunkQuestCompleteIntervalInDays} from "../../quests/hillburrow/saveDrunkenMaster.mjs";
 
 export class Clinic extends Shop {

@@ -1,4 +1,4 @@
-import {Shop} from "../shop.mjs";
+import Shop from "../shop.mjs";
 
 const barRoutine = [
   { hour: "9", minute: "0", callback: "openShopRoutine"  },

@@ -1,4 +1,4 @@
-import {Shop} from "../shop.mjs"
+import Shop from "../shop.mjs"
 
 export default class extends Shop {
   get shopDoors() {
