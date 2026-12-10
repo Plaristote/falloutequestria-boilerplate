@@ -19,7 +19,7 @@ export default class extends TheaterGhoul {
 
   startBrooding() {
     this.model.setVariable("notTalking", 1);
-    this.model.addUniqueTask("endBroodingTask", 60*60*2*1000, 1);
+    this.model.tasks.addUniqueTask("endBroodingTask", 60*60*2*1000, 1);
   }
 
   endBroodingTask() {
