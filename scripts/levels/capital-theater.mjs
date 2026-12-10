@@ -10,6 +10,10 @@ export default class extends LevelBase {
     return "ash-aven";
   }
 
+  get exteriorAmbiance() {
+    return "town-ruins";
+  }
+
   onLoaded() {
     super.onLoaded();
     this.updateLights();

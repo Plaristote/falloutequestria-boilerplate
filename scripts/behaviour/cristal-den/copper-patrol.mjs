@@ -28,7 +28,7 @@ class PatrolProcess extends CaravanProcess {
     return {
       "name": caravanPartyName,
       "members": members,
-      "faction": "cristal-den"
+      "faction": "cristal-den-guard"
     }
   }
 

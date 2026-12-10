@@ -13,7 +13,7 @@ export default class FoundersHolodisk extends QuestHelper {
     this.model.location = "capital";
     this.model.addObjective("find-holodisk", this.tr("find-holodisk"));
     if (game.player.inventory.count("quest-holodisk-founder") > 0)
-      this.model.completeObjective("holodisk-ashaven");
+      this.model.completeObjective("find-holodisk");
     this.model.addObjective("give-holodisk", this.tr("give-holodisk"));
   }
 

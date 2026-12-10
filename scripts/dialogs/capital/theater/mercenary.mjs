@@ -44,7 +44,7 @@ export default class Dialog {
   }
 
   askToJoin() {
-    if (game.dataEngine.getReputation("ash-aven") > 50)
+    if (game.dataEngine.getReputation("ash-aven") < 50)
       return "mercenary-job/lack-reputation";
     return "mercenary-job/intro";
   }

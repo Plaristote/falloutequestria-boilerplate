@@ -1,6 +1,12 @@
 import {LevelBase} from "./base.mjs";
 
 export class CapitalLaboratory extends LevelBase {
+  get exteriorAmbiance() {
+    if (this.model.getVariable("power") == 1)
+      return "dirty-lab";
+    return "dirty-lab-dark";
+  }
+
   get terminals() {
     return this.model.find(object => object.objectName.startsWith("terminal"));
   }

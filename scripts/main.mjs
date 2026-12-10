@@ -50,7 +50,6 @@ export default class extends RandomEncounterComponentWithQuestsEvents {
   }
 
   onLevelChanged() {
-    // The perks that renew what the level load may have undone
     if (game.level && game.player)
       runHook(game.player, "onLevelChanged");
     if (game.level && game.worldmap.getCurrentCity())

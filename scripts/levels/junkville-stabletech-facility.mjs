@@ -5,7 +5,7 @@ const faction = "stabletech-facility";
 
 export class JunkvilleStabletechFacility extends LevelBase {
   get exteriorAmbiance() {
-    return "dirty-lab";
+    return this.powerEnabled ? "dirty-lab" : "dirty-lab-dark";
   }
 
   initialize() {
