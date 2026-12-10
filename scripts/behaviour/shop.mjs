@@ -3,6 +3,7 @@ import {RoutineComponent} from "./routine.mjs";
 import {overrideBehaviour} from "./override.mjs";
 import * as incidents from "./incidents/index.mjs";
 import PrivateZone from "./privateZone.mjs";
+import {TrespassGraceSeconds, SecondsPerDay} from "./incidents/config.mjs";
 
 const stealReactions = [
   {content: i18n.t("bubbles.steal-warning-1"), duration: 2500, color: "yellow"},
@@ -31,7 +32,7 @@ function displayRandomTextBubble(character, options) {
   character.script.displayRandomTextBubble(options);
 }
 
-export class Shop extends PriateZone {
+export class Shop extends PrivateZone {
   constructor(model, routine) {
     super(model);
     this.model = model;
@@ -58,14 +59,41 @@ export class Shop extends PriateZone {
     return this.shopOwner?.script?.shopPrivateZones || [];
   }
 
-  get trespassIsCrime() {
+  get trespassGraceSeconds() { return TrespassGraceSeconds; }
+
+  secondsSinceClosing() {
     const closing = this.routineComponent.routine.find(routine => routine.callback === "closeShopRoutine");
 
-    if (!this.opened && closing && this.shopOwner && this.shopOwner.isAlive()) {
-      secondsSinceClose = (60*60*24) - game.timeManager.secondsUntilTime(closing);
-      return secondsSinceClose > TrespassGraceSeconds;
+    if (this.opened || !closing)
+      return 0;
+    return SecondsPerDay - game.timeManager.secondsUntilTime(closing);
+  }
+
+  isPastTrespassHour() {
+    return this.trespassIsCrime !== false && !this.opened && this.secondsSinceClosing() >= this.trespassGraceSeconds;
+  }
+
+  isOffLimits(character) {
+    return super.isOffLimits(character) || (this.isPastTrespassHour() && this.isInsideShop(character));
+  }
+
+  isTrespassing(character) {
+    return super.isTrespassing(character) && this.shopOwner && this.shopOwner.isAlive();
+  }
+
+  // `ownerInBed` tells that the owner is in the private quarters that go with the shop, wherever they are.
+  allowsConversation(character, user, ownerInBed = false) {
+    if (user !== game.player || this.trespassIsCrime === false)
+      return true;
+    if (ownerInBed && this.isPastTrespassHour())
+      return this.refuseTrespasser(character, user);
+    if (!super.allowsConversation(character, user))
+      return false;
+    if (!this.opened && (ownerInBed || this.shopOccupants().indexOf(user) >= 0)) {
+      level.addTextBubble(character, i18n.t("bubbles.shop-closed"), 2500, "orange");
+      return false;
     }
-    return false;
+    return true;
   }
 
   get shopShelfs() {
@@ -191,6 +219,10 @@ export class Shop extends PriateZone {
     return this.model.getControlZoneOccupants();
   }
 
+  isInsideShop(character) {
+    return this.model.controlZone.isInside(character.position.x, character.position.y, character.floor);
+  }
+
   isUnderSurveillance() {
     const shopOwner = this.shopOwner;
 
@@ -218,7 +250,7 @@ export class Shop extends PriateZone {
     {
       if (this.opened)
         displayRandomTextBubble(this.shopOwner, entryReactions);
-      else
+      else if (!this.isPastTrespassHour())
         level.addTextBubble(this.shopOwner, i18n.t("bubbles.shop-closed"), 2000, "orange");
     }
   }
@@ -267,8 +299,3 @@ export class Shop extends PriateZone {
     });
   }
 }
-
-export function create(model) {
-  return new Shop(model);
-}
-

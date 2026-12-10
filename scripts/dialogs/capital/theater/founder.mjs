@@ -60,12 +60,14 @@ export default class Dialog {
   }
 
   canGiveHolodisk() {
-    return game.quests.hasQuest("capital/founders-holodisk") && game.player.inventory.count("quest-holodisk-founder") > 0;
+    return !this.holodiskQuestOver() && game.player.inventory.count("quest-holodisk-founder") > 0;
   }
 
   onHolodiskGiven() {
     const item = game.player.inventory.getItemOfType("quest-holodisk-founder");
 
+    if (!game.quests.hasQuest("capital/founders-holodisk"))
+      game.quests.addQuest("capital/founders-holodisk");
     game.dataEngine.addReputation("ash-aven", 25);
     game.quests.getQuest("capital/founders-holodisk").completeObjective("give-holodisk");
     game.player.inventory.removeItem(item);

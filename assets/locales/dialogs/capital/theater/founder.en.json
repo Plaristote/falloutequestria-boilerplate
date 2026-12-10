@@ -51,11 +51,11 @@
             "tunnel-holodisk-asked": "A pity. Then, if you go back down… please keep your eyes open. It's mine, and I lost it somewhere in those tunnels a long time ago. If you ever find it, bring it back to me.",
             "tunnel-holodisk-not-yet": "No, not yet. I haven't seen it.",
             "tunnel-menace": "Keep quiet, old ghoul, or this gets ugly.",
-            "tunnel-menaced": "<i>He backs away, his voice cracking into a shout.</i>\n<br><br>\nHelp! Intruder in the theater! <b>Intruder!</b> To me! To me, all of you!",
+            "tunnel-menaced": "<i>He backs away, his voice cracking into a shout.</i>\n<br><br>\nHelp! Intruder in the theater! <b>Intruder!</b>",
             "tunnel-reassure": "Easy! I mean no harm. I came from the tunnels, that's all.",
             "tunnel-reassured": "<i>He lowers his hoof, breathes out, and sinks back into his chair.</i>\n<br><br>\nThe tunnels… of course. I'm sorry, you gave me a terrible fright. My heart isn't what it used to be.\n<br><br>\nBut since you've been down there… tell me, did you come across a holodisk? Mine. I lost it a long time ago.",
             "tunnel-reassured-holodisk-given": "<i>He lowers his hoof, breathes out, and sinks back into his chair.</i>\n<br><br>\nThe tunnels… of course. I'm sorry, you gave me a terrible fright. My heart isn't what it used to be.\n<br><br>\nBut you're the one who brought my holodisk back. Come in, come in. Next time, a knock on the hatch would be appreciated.",
-            "tunnel-surprise": "<i>The shelf grinds across the floor. Whispering Ash drops his book and jumps out of his chair, a hoof pressed to his chest.</i>\n<br><br>\nWhat in… The hatch! Nopony has come up through there in years! Who are you? What are you doing in my room?"
+            "tunnel-surprise": "<i>The shelf grinds across the floor. A ghoul in the corner of the room drops his book and jumps out of his chair, a hoof pressed to his chest.</i>\n<br><br>\nWhat in… The hatch! Who are you? What are you doing in my room?"
         }
     }
 }

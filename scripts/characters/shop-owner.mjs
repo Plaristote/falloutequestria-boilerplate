@@ -67,7 +67,7 @@ export default class ShopOwner extends CharacterBehaviour {
     const shop = this.shop?.script;
 
     if (!this.model.isEnemy(game.player) && typeof shop?.allowsConversation === "function"
-        && !shop.allowsConversation(game.player, this.isInBed()))
+        && !shop.allowsConversation(this.model, game.player, this.isInBed()))
       return false;
     return super.onTalkTo();
   }

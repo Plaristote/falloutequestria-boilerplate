@@ -1,6 +1,4 @@
-import {callGuards, AlarmLevel} from "../characters/components/alarm.mjs";
 import * as incidents from "./incidents/index.mjs";
-import {TrespassGraceSeconds, SecondsPerDay} from "./incidents/config.mjs";
 
 export default class PrivateZone {
   constructor(model) {
@@ -15,21 +13,25 @@ export default class PrivateZone {
     return true;
   }
 
+  // Relative to this.model
   get privateZones() {
     return [];
+  }
+
+  isOffLimits(character) {
+    return this.isInPrivateZone(character);
   }
 
   isInPrivateZone(character) {
     return this.privateZones.some(name => {
       const group = this.model.findGroup(name);
       const zone = group ? group.controlZone : null;
-
       return zone && zone.isInside(character.position.x, character.position.y, character.floor);
     });
   }
 
   isTrespassing(character) {
-    return this.trespassIsCrime && this.shopOwner && this.shopOwner.isAlive() && this.isInPrivateZone(character);
+    return this.trespassIsCrime && this.isOffLimits(character);
   }
 
   checkTrespassing(noticed = false) {
@@ -57,26 +59,22 @@ export default class PrivateZone {
     return this.trespassIncident;
   }
 
-  // The player wants to talk to the owner (ShopOwner.onTalkTo).
-  // Returns false if the conversation should not start. Potentially reports intruders.
-  allowsConversation(user) {
+  allowsConversation(character, user) {
+    if (user !== game.player || this.trespassIsCrime === false)
+      return true;
     if (this.isTrespassing(user))
-      return this.refuseTrespasser(user);
-    if (this.opened === false) {
-      level.addTextBubble(this.shopOwner, i18n.t("bubbles.shop-closed"), 2500, "orange");
-      return false;
-    }
+      return this.refuseTrespasser(character, user);
     return true;
   }
 
-  refuseTrespasser(user) {
+  refuseTrespasser(character, trespasser) {
     const known = this.trespassIncidentActive();
 
-    this.shopOwner.fieldOfView.setCharacterDetected(user);
+    character.fieldOfView.setCharacterDetected(trespasser);
     this.trespassing = true;
     this.reportTrespasser();
     if (known)
-      level.addTextBubble(this.shopOwner, i18n.t("bubbles.shop-intruder"), 3000, "red");
+      level.addTextBubble(character, i18n.t("bubbles.shop-intruder"), 3000, "red");
     return false;
   }
 
