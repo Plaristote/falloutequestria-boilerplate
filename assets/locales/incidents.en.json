@@ -31,6 +31,7 @@
     "effects": {
       "guards-searching": "The guards are looking for you.",
       "guards-hunting": "The guards will shoot you on sight.",
+      "grudges": "The locals took it personally and hold a grudge against you.",
       "war": "{{faction}} is now hostile to you.",
       "pardoned": "You have served your sentence. {{faction}} forgets about it.",
       "stolen-recovered": "The stolen goods have been returned to their owners."

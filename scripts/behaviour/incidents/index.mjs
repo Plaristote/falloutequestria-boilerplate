@@ -516,6 +516,7 @@ function commit(incident, reason, witnesses) {
   const heatDelta  = capped(cost.severity) - capped(previouslyCharged);
   const heat       = faction ? addHeat(faction, heatDelta) : { after: 0, tier: "none" };
   const effects    = faction ? respondToHeat(faction, incident.actor, heat.tier) : [];
+  const unanswered = faction && isReported(heat.tier) && !effects.some(effect => effect.startsWith("guards-"));
 
   if (faction && reputation !== 0)
     game.dataEngine.addReputation(standingFaction(faction), reputation);
@@ -523,17 +524,18 @@ function commit(incident, reason, witnesses) {
   if (reason === "discovered")
     witnesses.forEach(finder => finder.script?.displayRandomTextBubble?.(foundBodyBubbles));
   else if (reason !== "victim" && reason !== "missed" && reason !== "caught" && reason !== "refused")
-    reactWitnesses(witnesses, incident, heat.tier);
+    reactWitnesses(witnesses, incident, heat.tier, unanswered);
+  if (unanswered && holdGrudges(incident, witnesses))
+    effects.push("grudges");
   announce(incident, reason, witnesses, faction, reputation, heat, effects);
 }
 
 // How witnesses react. Whether they warn you or fight you depends on the crime and on how hot the faction already is:
-//   - a witnessed murder always makes the witnesses personally hostile (a grudge), whatever the heat;
-//   - other crimes only do so once the heat reaches the "hunt" level; before that, they warn you and, if the
-//     level has guards that can be called, call them.
-// Faction-wide hostility is another matter, handled by respondToHeat (heat reaches "war" or the victim is obvious).
-function reactWitnesses(witnesses, incident, tier) {
-  const hostile = incident.type === "murder" || tier === "hunt" || tier === "war";
+// - a witnessed murder always makes the witnesses personally hostile (a grudge), whatever the heat;
+// - other crimes only do so once the heat reaches the "hunt" level; before that, they warn you and, if the level has guards that can be called, call them;
+// - a crime that was reported while there are no guards to answer it (`unanswered`) is treated like a hunt.
+function reactWitnesses(witnesses, incident, tier, unanswered = false) {
+  const hostile = incident.type === "murder" || tier === "hunt" || tier === "war" || unanswered;
   const bubbles = guardsCanBeCalled() ? callForGuardsBubbles : witnessBubbles;
 
   witnesses.forEach(witness => {
@@ -541,7 +543,6 @@ function reactWitnesses(witnesses, incident, tier) {
       return ;
     if (hostile) {
       turnOnCulprit(witness, incident.actor);
-      // Cowards remember it, but they run rather than fight
       if (courageOf(witness) >= CowardiceThreshold)
         witness.requireJoinCombat();
       else
@@ -550,6 +551,29 @@ function reactWitnesses(witnesses, incident, tier) {
       witness.script.displayRandomTextBubble(typeof witness.script.receiveAlarmSignal === "function" ? guardWarningBubbles : bubbles);
     }
   });
+}
+
+function isReported(tier) { return tier === "report" || tier === "hunt" || tier === "war" }
+
+// Develop grudges in the witnesses and investigators of an incident, IF the faction is angry enough to have it reported.
+function holdGrudges(incident, witnesses) {
+  const actor = incident.actor;
+  const concerned = new Set(incident.investigators.concat(investigators()));
+  let any = false;
+
+  witnesses.forEach(witness => concerned.delete(witness)); // already dealt with by reactWitnesses
+  concerned.forEach(character => {
+    const canTurnOnCulprit =    character.isAlive() && !character.unconscious
+                             && !isInPlayerParty(character) && !character.isAlly(actor)
+                             && character !== victimOf(incident)
+                             && !character.hasGrudgeAgainst(actor);
+
+    if (canTurnOnCulprit && isReported(getTier(getHeat(character.getFactionName())))) {
+      turnOnCulprit(character, actor);
+      any = true;
+    }
+  });
+  return any || witnesses.some(witness => witness.isAlive());
 }
 
 function courageOf(character) {

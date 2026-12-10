@@ -31,6 +31,7 @@
     "effects": {
       "guards-searching": "Les gardes vous cherchent.",
       "guards-hunting": "Les gardes tireront à vue.",
+      "grudges": "Les gens du coin vous en tiennent personnellement rigueur.",
       "war": "{{faction}} vous est maintenant hostile.",
       "pardoned": "Vous avez purgé votre peine. {{faction}} passe l'éponge.",
       "stolen-recovered": "Les biens volés ont été rendus à leurs propriétaires."
