@@ -6,12 +6,13 @@ export const faces = ["mare-basic", "stallion-basic"];
 
 export function spriteSheet(model) {
   return {
-    cloneOf:    "pony",
-    base:       "pony",
-    staticBase: "pony-eyes",
-    color:      model.faceColor,
-    hair:       model.hairTheme,
-    hairColor:  model.hairColor
+    cloneOf:       "pony",
+    base:          "pony",
+    equipmentBase: "pony",
+    staticBase:    "pony-eyes",
+    color:         model.faceColor,
+    hair:          model.hairTheme,
+    hairColor:     model.hairColor
   };
 }
 
