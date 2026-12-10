@@ -32,7 +32,7 @@ function displayRandomTextBubble(character, options) {
   character.script.displayRandomTextBubble(options);
 }
 
-export class Shop extends PrivateZone {
+export default class extends PrivateZone {
   constructor(model, routine) {
     super(model);
     this.model = model;
