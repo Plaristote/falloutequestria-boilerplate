@@ -22,10 +22,14 @@ export class CompanionCharacter extends CharacterBehaviour {
   }
 
   rememberHome() {
-    if (this.canSplitUp && !this.model.hasVariable(homeVariable) && typeof level != "undefined") {
-      const position = this.model.position;
+    try {
+      if (this.canSplitUp && !this.model.hasVariable(homeVariable) && typeof level != "undefined") {
+        const position = this.model.position;
 
-      this.home = { level: level.name, x: position.x, y: position.y, z: this.model.floor };
+        this.home = { level: level.name, x: position.x, y: position.y, z: this.model.floor };
+      }
+    } catch (err) {
+      console.log("Companion failed to remember home: ", err);
     }
   }
 
@@ -35,6 +39,31 @@ export class CompanionCharacter extends CharacterBehaviour {
 
   get home() {
     return this.model.hasVariable(homeVariable) ? JSON.parse(this.model.getVariable(homeVariable)) : null;
+  }
+
+  get cityRemarks() {
+    return {};
+  }
+
+  scheduleCityRemark() {
+    if (this.isInParty && this.pendingCityRemark())
+      this.model.tasks.addUniqueTask("sayCityRemark", 2500, 1);
+  }
+
+  pendingCityRemark() {
+    const city = game.level ? game.worldmap.getCurrentCity() : null;
+    const text = city ? this.cityRemarks[city.name] : null;
+
+    return text && !this.model.hasVariable(`cityRemark:${city.name}`) ? { city: city.name, text } : null;
+  }
+
+  sayCityRemark() {
+    const remark = this.pendingCityRemark();
+
+    if (remark && this.isInParty && this.model.isAlive() && !this.model.unconscious) {
+      this.model.setVariable(`cityRemark:${remark.city}`, true);
+      level.addTextBubble(this.model, i18n.t(remark.text), 4500, "white");
+    }
   }
 
   startCompanionship() {
