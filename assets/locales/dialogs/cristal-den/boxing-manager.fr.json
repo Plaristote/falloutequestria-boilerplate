@@ -19,11 +19,14 @@
             "fight-3": "Top. T'as grimpé les échelons, et t'es presque au sommet. Ce soir, tu va te battre pour le titre de Champion du Havre Cristallin. Tu va le disputer contre {{currentOpponentName}}, l'actuel titulaire. Elle est très dangereuse. Fais attention à toi.",
             "fight-champion-earnings": "Quel combat ! Félicitation mon pôte, t'es le nouveau champion du Havre Cristalin ! Ta légende de challenger a vraiment touché les foules. T'as motivé les locaux à plus s'entraîner, la salle a plus de membres que jamais ! Tiens, voilà un petit cadeau, tu l'as bien mérité !<br><i>Elle te donne {{fightWinningPrice}} capsules et une bonne grosse tape sur l'épaule.</i>",
             "fight-earnings": "Beau boulot sur le ring, mon pôte ! La foule te kiffe, tu fais rentrer le pognon ! Voilà ta part !<br><i>Elle te donne {{fightWinningPrice}} capsules.</i>",
+            "fight-earnings-killed": "Eh ben. Je ne m'attendais pas à ça. Tu as quand même gagné, techniquement, alors prends ta part.<br><i>Elle te tend {{fightWinningPrice}} capsules.</i><br>Mais écoute-moi bien : tu n'es pas là pour tuer tes adversaires. C'est un sport, pas un simlpe défouloir. Fais plus attention la prochaine fois, ou tu va perdre la foule.",
+            "fight-earnings-killed-banned": "Ça fait deux fois. DEUX. La victoire compte quand même, alors voilà ta part.<br><i>Elle te tend {{fightWinningPrice}} capsules.</i><br>Mais t'es pas là pour tuer tes adversaires, et visiblement tu ne sais pas te contrôler. Plus personne ne veut monter sur le ring avec toi. Je peux pas les y forcer.",
             "introduction": "Yo ! Bienvenu dans la salle d'entraînement ! Qu'est-ce que je peux faire pour toi ?",
             "introduction-for-strong": "Sainte Celestia sur un tricycle ! Je vois pas ça tous les jours ! Avec une carrure comme la tienne, tu dois être venu ici pour gagner de l'argent, pas vrai ? On peut commencer tout de suite ! Je vais faire de toi une star !",
             "no-more-challengers": "On a plus d'autres compétiteurs pour toi, champion ! Tu les as tous battus !",
             "pick-ring-name": "Yes ! Si tu veux monter sur le ring, il va te falloir un nom de scène ! Qu'est-ce que tu veux entendre la foule hurler quand pour t'encourager ?",
             "placeBet": "Je veux parier sur {{name}}.",
+            "ring-banned": "Désolée, je ne peux pas te laisser monter sur le ring. Ce que tu as fait à ces boxeurs s'est su, et plus personne ne veut te combattre. Pas même pour toutes les capsules du Den. Tu peux toujours parier sur les combats, si tu veux.",
             "set-bet-amount": "Un excellent choix, pour sûr ! Combien tu veux miser ?",
             "start-ight": "Je suis prêt à monter sur le ring."
         }

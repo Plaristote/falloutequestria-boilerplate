@@ -19,11 +19,14 @@
             "fight-3": "Well, you've climbed the ladder long enough. Tonight, you'll be fighting for the title of Cristal Den Champion. You'll be going against {{currentOpponentName}}, who currently holds the title. She's a dangerous pony. Watch your step in there.",
             "fight-champion-earnings": "What a fight ! Congratulations mate, you're the new champion of Cristal Den ! Your success story as the new challenger really impacted the crowd. You also motivated the locals to train more, the gym has more patrons than ever before ! Here, take your reward, you've earned it !<br><i>She gives you {{fightWinningPrice}} bottlecaps and a brohoof.</i>",
             "fight-earnings": "Good job on the ring, mate ! The crowd loves you, you're making us some good money ! Here's your cut !<br><i>She gives you {{fightWinningPrice}} bottlecaps.</i>",
+            "fight-earnings-killed": "Well. I didn't see that coming. The fight still counts as a win, technically, so here's your cut.<br><i>She hoofs you {{fightWinningPrice}} bottlecaps.</i><br>But listen to me : you're not here to kill your opponents. This is a sport, not a slaughterhouse. Be more careful next time, or the crowd will turn on you.",
+            "fight-earnings-killed-banned": "That's twice now. TWICE. I guess the win still counts, so here's your cut.<br><i>She hoofs you {{fightWinningPrice}} bottlecaps.</i><br>But you're not here to kill your opponents, and you clearly can't hold back. Nopony wants to step into the ring with you anymore. I'm afraid your career is over.",
             "introduction": "Hey ! Welcome to the gym ! What can I do you for ?",
             "introduction-for-strong": "Holy Celestia on a bicycle ! I don't see that everyday ! With that strong build of yours, you must be here to make some money, right ? We can get you started right away ! I'll make a star out of you !",
             "no-more-challengers": "We don't have anymore challenger to fight with. You've beaten them all, champ !",
             "pick-ring-name": "Alright ! If you wanna enter the ring, you're gonna need a ring name ! What do you want the crowd to yell when they cheer for you ?",
             "placeBet": "I'll bet on {{name}}.",
+            "ring-banned": "I'm sorry, I can't let you in the ring. Word got around about what you did to those boxers, and nopony wants to fight you anymore. Not for all the caps in the Den. You can still bet on the matches, if you want.",
             "set-bet-amount": "Good choice, I'm sure ! How much do you want to bet ?",
             "start-ight": "I'm ready to climb into the ring."
         }
