@@ -185,6 +185,255 @@
             "width": 72
         }
     },
+    "bos-computer": {
+        "alt-bottom-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 71,
+            "offsetX": 365,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 55
+        },
+        "alt-bottom-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 71,
+            "offsetX": 314,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 51
+        },
+        "alt-top-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 71,
+            "offsetX": 264,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 51
+        },
+        "alt-top-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 71,
+            "offsetX": 208,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 56
+        },
+        "bottom-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 71,
+            "offsetX": 158,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 52
+        },
+        "bottom-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 71,
+            "offsetX": 102,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 57
+        },
+        "defaultSource": "furnitures/bos.png",
+        "top-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 71,
+            "offsetX": 51,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 53
+        },
+        "top-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 71,
+            "offsetX": 0,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 51
+        }
+    },
+    "bos-databank": {
+        "A-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 104,
+            "offsetX": 316,
+            "offsetY": 165,
+            "repeat": false,
+            "width": 28
+        },
+        "A-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 104,
+            "offsetX": 288,
+            "offsetY": 165,
+            "repeat": false,
+            "width": 28
+        },
+        "B-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 104,
+            "offsetX": 372,
+            "offsetY": 165,
+            "repeat": false,
+            "width": 28
+        },
+        "B-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 104,
+            "offsetX": 344,
+            "offsetY": 165,
+            "repeat": false,
+            "width": 28
+        },
+        "C-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 104,
+            "offsetX": 428,
+            "offsetY": 165,
+            "repeat": false,
+            "width": 28
+        },
+        "C-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 104,
+            "offsetX": 400,
+            "offsetY": 165,
+            "repeat": false,
+            "width": 28
+        },
+        "defaultSource": "furnitures/bos.png"
+    },
+    "bos-desk": {
+        "bottom-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 61,
+            "offsetX": 144,
+            "offsetY": 166,
+            "repeat": false,
+            "width": 72
+        },
+        "bottom-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 60,
+            "offsetX": 215,
+            "offsetY": 166,
+            "repeat": false,
+            "width": 72
+        },
+        "defaultSource": "furnitures/bos.png",
+        "upper-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 60,
+            "offsetX": 72,
+            "offsetY": 166,
+            "repeat": false,
+            "width": 72
+        },
+        "upper-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 60,
+            "offsetX": 0,
+            "offsetY": 166,
+            "repeat": false,
+            "width": 72
+        }
+    },
+    "bos-strategic-screen": {
+        "defaultSource": "furnitures/bos.png",
+        "left-off": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 103,
+            "offsetX": 234,
+            "offsetY": 286,
+            "repeat": false,
+            "width": 77
+        },
+        "left-on": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 103,
+            "offsetX": 78,
+            "offsetY": 286,
+            "repeat": false,
+            "width": 77
+        },
+        "right-off": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 103,
+            "offsetX": 157,
+            "offsetY": 286,
+            "repeat": false,
+            "width": 77
+        },
+        "right-on": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 103,
+            "offsetX": 0,
+            "offsetY": 286,
+            "repeat": false,
+            "width": 77
+        }
+    },
+    "bos-workbench": {
+        "bottom-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 90,
+            "offsetX": 320,
+            "offsetY": 73,
+            "repeat": false,
+            "width": 104
+        },
+        "bottom-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 90,
+            "offsetX": 211,
+            "offsetY": 73,
+            "repeat": false,
+            "width": 104
+        },
+        "defaultSource": "furnitures/bos.png",
+        "top-left": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 81,
+            "offsetX": 103,
+            "offsetY": 73,
+            "repeat": false,
+            "width": 106
+        },
+        "top-right": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 80,
+            "offsetX": 0,
+            "offsetY": 73,
+            "repeat": false,
+            "width": 104
+        }
+    },
     "brahmin": {
         "damaged-down": {
             "frameCount": 5,
@@ -470,6 +719,297 @@
             "offsetY": 383,
             "repeat": true,
             "width": 34
+        }
+    },
+    "bunk-bed": {
+        "clean-A-1": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 0,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 82
+        },
+        "clean-A-2": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 82,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 90
+        },
+        "clean-A-3": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 171,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 90
+        },
+        "clean-A-4": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 261,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 87
+        },
+        "clean-B-1": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 347,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 86
+        },
+        "clean-B-2": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 430,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 90
+        },
+        "clean-B-3": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 518,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 90
+        },
+        "clean-B-4": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 608,
+            "offsetY": 0,
+            "repeat": false,
+            "width": 87
+        },
+        "clean-C-1": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 0,
+            "offsetY": 230,
+            "repeat": false,
+            "width": 82
+        },
+        "clean-C-2": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 86,
+            "offsetY": 230,
+            "repeat": false,
+            "width": 88
+        },
+        "clean-C-3": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 172,
+            "offsetY": 230,
+            "repeat": false,
+            "width": 87
+        },
+        "clean-C-4": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 255,
+            "offsetY": 230,
+            "repeat": false,
+            "width": 90
+        },
+        "clean-D-1": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 347,
+            "offsetY": 230,
+            "repeat": false,
+            "width": 89
+        },
+        "clean-D-2": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 435,
+            "offsetY": 230,
+            "repeat": false,
+            "width": 86
+        },
+        "clean-D-3": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 518,
+            "offsetY": 230,
+            "repeat": false,
+            "width": 88
+        },
+        "clean-D-4": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 602,
+            "offsetY": 230,
+            "repeat": false,
+            "width": 90
+        },
+        "defaultSource": "furnitures/bunk-beds.png",
+        "dirty-A-1": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 0,
+            "offsetY": 115,
+            "repeat": false,
+            "width": 82
+        },
+        "dirty-A-2": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 82,
+            "offsetY": 115,
+            "repeat": false,
+            "width": 90
+        },
+        "dirty-A-3": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 170,
+            "offsetY": 115,
+            "repeat": false,
+            "width": 88
+        },
+        "dirty-A-4": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 255,
+            "offsetY": 115,
+            "repeat": false,
+            "width": 87
+        },
+        "dirty-B-1": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 340,
+            "offsetY": 115,
+            "repeat": false,
+            "width": 85
+        },
+        "dirty-B-2": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 425,
+            "offsetY": 115,
+            "repeat": false,
+            "width": 87
+        },
+        "dirty-B-3": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 510,
+            "offsetY": 115,
+            "repeat": false,
+            "width": 88
+        },
+        "dirty-B-4": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 598,
+            "offsetY": 115,
+            "repeat": false,
+            "width": 90
+        },
+        "dirty-C-1": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 0,
+            "offsetY": 345,
+            "repeat": false,
+            "width": 82
+        },
+        "dirty-C-2": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 82,
+            "offsetY": 345,
+            "repeat": false,
+            "width": 89
+        },
+        "dirty-C-3": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 171,
+            "offsetY": 345,
+            "repeat": false,
+            "width": 84
+        },
+        "dirty-C-4": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 250,
+            "offsetY": 345,
+            "repeat": false,
+            "width": 90
+        },
+        "dirty-D-1": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 340,
+            "offsetY": 345,
+            "repeat": false,
+            "width": 86
+        },
+        "dirty-D-2": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 426,
+            "offsetY": 345,
+            "repeat": false,
+            "width": 87
+        },
+        "dirty-D-3": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 510,
+            "offsetY": 345,
+            "repeat": false,
+            "width": 86
+        },
+        "dirty-D-4": {
+            "frameCount": 1,
+            "frameInterval": 0,
+            "height": 115,
+            "offsetX": 594,
+            "offsetY": 345,
+            "repeat": false,
+            "width": 90
         }
     },
     "car-wreck#0": {
