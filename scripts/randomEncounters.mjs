@@ -4,6 +4,7 @@ import OutdoorsCheck from "./worldmap/outdoorsCheck.mjs";
 import {generateHostileEncounter} from "./worldmap/hostileEncounters.mjs";
 import {generateEncounterLevel} from "./worldmap/encounterLevels.mjs";
 import goldenHerdWarParty from "./worldmap/goldenHerdWarParty.mjs";
+import {isHerdUndefeated} from "./quests/thornhoof/herdState.mjs";
 import {onSpecialEncounterOccured, availableSpecialEncounters} from "./worldmap/specialEncounters.mjs";
 
 const RandomEncounterChart = {
@@ -82,7 +83,7 @@ export class RandomEncounterComponent {
 
   hostileEncounterProbabilities() {
     const zones = game.worldmap.getCurrentZones();
-    if (zones.indexOf("golden-horde-siege") >= 0)
+    if (zones.indexOf("golden-horde-siege") >= 0 && isHerdUndefeated())
       return [3200, 6800];
     else if (zones.indexOf("capital-surroundings") >= 0)
       return [3200, 4500];
@@ -92,7 +93,7 @@ export class RandomEncounterComponent {
   hostileEncounterTruceDuration() {
     const zones = game.worldmap.getCurrentZones();
     let hours = 12;
-    if (zones.indexOf("golden-horde-siege") >= 0)
+    if (zones.indexOf("golden-horde-siege") >= 0 && isHerdUndefeated())
       hours = 3;
     else if (zones.indexOf("capital-surroundings") >= 0)
       hours = 8;
@@ -168,6 +169,7 @@ export class RandomEncounterComponentWithQuestsEvents extends RandomEncounterCom
 
   shouldForceGoldenHerdEncounter() {
     return !game.hasVariable("goldenHerdSiegeContact")
+        && isHerdUndefeated()
         && !game.worldmap.getCurrentCity()
         && game.worldmap.getCurrentZones().indexOf("golden-horde-siege") >= 0;
   }

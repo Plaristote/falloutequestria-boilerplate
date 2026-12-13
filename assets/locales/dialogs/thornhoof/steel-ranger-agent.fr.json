@@ -24,8 +24,12 @@
             "lab-quest/thornhoof-help": "<p>Nous avons déjà proposé notre assistance à la ville de Sabairain, en échange de la batterie.</p>\n<p>Peu importe par quel moyen cela arrive, si nous entrons en posséssion de l'appareil, mon offre tient toujours. Apporte la batterie au bunker de notre ordre, et nos anciens enverront une escouade afin d'aider cette ville à contre-attaquer. Ca peut sembler bien peu, mais nos Paladins sont lourdement équippés et fortement entraînés : une poignée d'entre eux suffira largement à renvoyer la Meute d'Or d'où elle est venue.</p>",
             "leave": "Au revoir.",
             "prompt": "Vous souhaitiez vous entretenir avec moi, {{playerUsedName}} ?",
+            "rangers-arrived-reply": "Les Rangers tiennent parole. Je suis simplement heureux que cela ait fonctionné.",
+            "rangers-arrived/battery-given": "<p>J'ai parlé avec les Paladins qui sont entrés en ville. Vous avez réussi, {{playerUsedName}}. Vous avez convaincu l'Ancien d'aider Sabairain.</p>\n\n<p>Le conseil n'est pas content, bien entendu. Ils voulaient que cette batterie reste ici, et vous nous l'avez donnée. Mais c'est pour le mieux.</p>\n<p>Enfin les restes de l'Empire de Cristal se dressent et présentent un front uni contre le Troupeau d'Or.</p>",
+            "rangers-arrived/help": "<p>J'ai parlé avec les Paladins qui sont entrés en ville. Vous avez réussi, {{playerUsedName}}. Vous avez convaincu l'Ancien d'aider Sabairain.</p>\n<p>Enfin les restes de l'Empire de Cristal se dressent et présentent un front uni contre le Troupeau d'Or.</p>",
             "report-lab-quest": "J'ai trouvé la batterie à mana que vous recherchiez.",
-            "steel-ranger-aknowledged": "Vraiment ? Il est rare pour notre ordre d'accepter de nouvelles recrues. Je suppose que tu as rendu à l'ordre un fier service.\n<br><br>\nSi ça t'intéresse, je crois pouvoir trouver un moyen pour toi de prouver ta valeur à nouveau."
+            "steel-ranger-aknowledged": "Vraiment ? Il est rare pour notre ordre d'accepter de nouvelles recrues. Je suppose que tu as rendu à l'ordre un fier service.\n<br><br>\nSi ça t'intéresse, je crois pouvoir trouver un moyen pour toi de prouver ta valeur à nouveau.",
+            "war-liaison/prompt": "La batterie est là où elle doit être. Ma mission est complète. Mais jusqu'à nouvel ordre, je reste l'agent de liaison de l'ordre auprès de ce conseil."
         }
     }
 }

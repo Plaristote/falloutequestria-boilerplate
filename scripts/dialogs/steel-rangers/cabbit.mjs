@@ -1,3 +1,7 @@
+import * as Council from "../../behaviour/steel-rangers/council.mjs";
+import {afterDialog} from "../../behaviour/spawn.mjs";
+import * as Herd from "../../quests/thornhoof/herdState.mjs";
+
 export default class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
@@ -47,15 +51,34 @@ export default class Dialog {
 
   giveThornhoofDeviceReward() {
     game.dataEngine.addReputation("steel-rangers", -20);
+    game.quests.getQuest("steel-rangers/hoarfrostQuest").setVariable("tookCaps", 1);
     game.player.inventory.addItemOfType("bottlecaps", this.thornhoofDeviceCapsReward);
   }
 
   waitForThornhoofDeviceForward() {
     game.dataEngine.addReputation("steel-rangers", 30);
     game.player.inventory.removeItemOfType("thornhoof-laboratory-device");
+    if (Council.isElderAlive() && Council.isReinforcementUseful())
+      Council.requireAudienceQuest();
+    else if (!Council.isElderAlive() && Herd.isSiegeActive())
+      Herd.loseRangerSupport();
     game.asyncAdvanceTime(5, function() {
       game.quests.getQuest("steel-rangers/hoarfrostQuest").completeObjective("delivery");
     })
+  }
+
+  canSeeElder() {
+    return Council.canSeeElder();
+  }
+
+  askForElder() {
+    Council.requireAudienceQuest();
+    if (Council.isRangerMember())
+      return "elder/member";
+  }
+
+  followToElder() {
+    afterDialog(this.dialog.npc, "escortToElder", () => Council.summonToCouncil());
   }
 
   canAskToJoin() {
@@ -63,7 +86,29 @@ export default class Dialog {
   }
 
   addSteelRangerQuest() {
-    game.quests.addQuest("steel-rangers/join");
+    if (!game.quests.hasQuest("steel-rangers/join"))
+      game.quests.addQuest("steel-rangers/join");
+  }
+
+  get joinQuest() {
+    return game.quests.getQuest("steel-rangers/join");
+  }
+
+  // Also the briefing for a quest handed out by the Elder
+  canAskAboutSquad() {
+    const quest = this.joinQuest;
+
+    return !!(quest && quest.inProgress && !quest.script.hasAllPlaques);
+  }
+
+  canGivePlaques() {
+    const quest = this.joinQuest;
+
+    return !!(quest && quest.inProgress && quest.script.hasAllPlaques);
+  }
+
+  givePlaques() {
+    this.joinQuest.script.turnIn();
   }
 
   toldAboutSteelRangers() {

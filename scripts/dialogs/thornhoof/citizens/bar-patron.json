@@ -54,12 +54,27 @@
         },
         "refugees/fight/exit": {
             "text": "refugees/fight/exit"
+        },
+        "levy/ask": {
+            "text": "levy/ask",
+            "state": "levy/offer",
+            "availableHook": "canHire"
+        },
+        "levy/pay": {
+            "text": "levy/pay",
+            "state": "levy/hired",
+            "hook": "hire",
+            "availableHook": "canPayHire"
+        },
+        "levy/decline": {
+            "text": "levy/decline"
         }
     },
     "entryPoint": "entry",
     "states": {
         "entry": {
             "answers": [
+                "levy/ask",
                 "ask-about-refugees",
                 "leave"
             ],
@@ -88,13 +103,11 @@
             "text": "refugees/fight/about-fight"
         },
         "refugees/fight/about-flee": {
-            "answers": [
-            ],
+            "answers": [],
             "text": "refugees/fight/about-flee"
         },
         "refugees/fight/about-following": {
-            "answers": [
-            ],
+            "answers": [],
             "text": "refugees/fight/about-following"
         },
         "refugees/fight/about-insults": {
@@ -136,6 +149,21 @@
                 "leave"
             ],
             "text": "refugees/prompt"
+        },
+        "levy/offer": {
+            "text": "levy/offer",
+            "answers": [
+                "levy/pay",
+                "levy/decline"
+            ],
+            "mood": "neutral"
+        },
+        "levy/hired": {
+            "text": "levy/hired",
+            "answers": [
+                "leave"
+            ],
+            "mood": "smile"
         }
     }
 }

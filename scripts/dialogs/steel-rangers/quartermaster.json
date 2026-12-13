@@ -1,0 +1,32 @@
+{
+    "answers": {
+        "leave": {
+            "text": "leave"
+        },
+        "ask-armor": {
+            "availableHook": "canCollect",
+            "hook": "collect",
+            "state": "given",
+            "text": "ask-armor"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "answers": [
+                "ask-armor",
+                "leave"
+            ],
+            "hook": "entryText",
+            "mood": "neutral",
+            "text": "entry"
+        },
+        "given": {
+            "answers": [
+                "leave"
+            ],
+            "mood": "smile",
+            "text": "given"
+        }
+    }
+}

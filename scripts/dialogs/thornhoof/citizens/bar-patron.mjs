@@ -3,6 +3,24 @@ class Dialog {
     this.dialog = dialog;
   }
 
+  get levyQuest() {
+    return game.quests.getQuest("thornhoof/levy");
+  }
+
+  canHire() {
+    return !!this.levyQuest && !this.levyQuest.script.hasRecruited("sellswords")
+      && game.getVariable("thornhoofBattleStarted", 0) != 1;
+  }
+
+  canPayHire() {
+    return game.player.inventory.count("bottlecaps") >= 600;
+  }
+
+  hire() {
+    game.player.inventory.removeItemOfType("bottlecaps", 600);
+    this.levyQuest.script.addVolunteers("sellswords", 2);
+  }
+
   get refugeesFightQuest() {
     return game.quests.getQuest("thornhoof/refugeesFight");
   }

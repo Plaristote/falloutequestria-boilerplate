@@ -1,0 +1,11 @@
+{
+    "dialogs": {
+        "steel-rangers/quartermaster": {
+            "entry": "Rivet, quartermaster. Nothing leaves these shelves without the Elder's word.",
+            "entry-promised": "So you're the one. The Elder sent word.",
+            "ask-armor": "I'm here for my Power Armor.",
+            "given": "Here she is. Treat her better than you treat yourself.\n<br><br>\n<i>[You receive a Power Armor]</i>",
+            "leave": "[Leave]"
+        }
+    }
+}

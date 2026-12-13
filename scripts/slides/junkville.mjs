@@ -7,6 +7,8 @@ import {
 } from "../quests/junkville/cavernBandits.mjs";
 import getRathianFate from "./rathian.mjs";
 import getSentinelController from "./sentinel.mjs";
+import {getHerdOutcome, isWastelandConquered} from "./herdOutcome.mjs";
+import {knowsJunkville, junkvilleJoins} from "./federationState.mjs";
 
 function getJunkvilleEndingState() {
   const negotiateQuest = game.quests.getQuest("junkvilleNegociateWithDogs");
@@ -15,7 +17,7 @@ function getJunkvilleEndingState() {
   const rathianQuest   = game.quests.getQuest("stable-103/rathian");
 
   const touched = !!(negotiateQuest || dumpsQuest || helpfulQuest
-                      || hasCavernBanditsQuest() || areCaptorsDead());
+                      || hasCavernBanditsQuest() || areCaptorsDead() || knowsJunkville());
 
   // --- diamond dogs relationship --------------------------------------
   let dogsOutcome = "unresolved";
@@ -68,6 +70,8 @@ function getJunkvilleEndingState() {
     dogsOutcome,
     banditsFate,
     helpfulFate,
+    dogsDead: areCaptorsDead() || dogsOutcome === "dogs-wiped-out" || dogsOutcome === "battle-won",
+    randyAlive: !game.hasVariable("junkvilleCookDied") && dogsOutcome !== "battle-lost",
     rathianFate: getRathianFate(),
     sentinelController: getSentinelController()
   };
@@ -125,27 +129,57 @@ function getSentinelShadowSlides(state) {
         duration: 9000
       });
       break ;
-    case "rathian":
+    case "player":
       slides.push({
         image,
-        subtitle: "The New Crystal Empire", // TODO
+        subtitle: junkvilleJoins()
+          ? "Junkville joined the Crystal Federation, and was the strangest member of the lot. It kept its assembly, its junk and its arguments, and the Federation's engineers kept coming back to learn what the scavengers could do with a pile of scrap."
+          : "Junkville wanted nothing to do with the Crystal Federation. Its assembly voted to stay as it was, and the Federation's envoys left with polite thanks. Trade went on, but the town kept its distance, and its dumps stayed its own.",
         duration: 9000
       });
       break ;
     case "sombra":
       slides.push({
         image,
-        subtitle: "The Crystal Empire", // TODO
+        subtitle: "Junkville's assembly argued for a week over what to do about the Crystal Empire. Sentinel's patrols did not wait for the vote. The dumps and the old stable-tech factory became yours, and the town's anarchy ended with the debate.",
         duration: 9000
       });
       break ;
     }
   }
-  if (state.sentinelController === "rathian"
-    && ["peace-trade", "peace-boundary", "dolly-coldwar", "unresolved"].includes(state.dogsOutcome)) {
+  return slides;
+}
+
+// The New Crystal Empire wants the dumps and the old stable-tech factory, and does not ask
+function getJunkvilleEmpireSlides(state) {
+  const image = "http://leponeyblanc.fr//media/uploads/news/5d90938b505c1.jpg"; // TODO: replace with Sentinel's robots at the dumps art
+  const slides = [];
+  
+  if (state.townDevastated) {
     slides.push({
       image,
-      subtitle: "Whatever peace, truce, or cold war Junkville had settled into with the diamond dogs, it didn't survive Rathian taking Sentinel. The gems were a strategic resources, and couldn't be handled by untrustworthy Diamond Dogs. After centuries of respite, the old world finally caught up to the Diamond Dogs, playing out the tragic fate that had always been theirs",
+      subtitle: "What was left of Junkville had nothing to resist with. The New Crystal Empire's machines walked in, took the dumps and the old stable-tech factory, and the survivors were put to work for the Empire.",
+      duration: 10000
+    });
+  } else {
+    slides.push({
+      image,
+      subtitle: state.randyAlive
+        ? "The New Crystal Empire wanted the dumps and the old stable-tech factory. Randy refused to hand them over, called the assembly to the barricades, and died with the first of Sentinel's volleys. Junkville's little anarchist utopia died with him, and the town became one more cog in the Empire."
+        : "The New Crystal Empire wanted the dumps and the old stable-tech factory, and took them. The assembly was still debating the matter when Sentinel's machines marched through the gates. Junkville's little anarchist utopia was no more, and the town became one more cog in the Empire.",
+      duration: 12000
+    });
+  }
+  if (!state.dogsDead) {
+    slides.push({
+      image,
+      subtitle: "Rathian's machines went down into the tunnels, and the diamond dogs, whatever peace or war they had known before, did not come back up. The gems were a strategic resource, and he would not trust them to a pack of dogs. After centuries of respite, the old world caught up with them.",
+      duration: 10000
+    });
+  } else {
+    slides.push({
+      image,
+      subtitle: "Sentinel's machines went down into the tunnels and found them empty. The diamond dogs had already been wiped out. Whatever it was that Rathian would have done to them, they were spared it, and the gems were his for the taking.",
       duration: 9000
     });
   }
@@ -199,22 +233,25 @@ function getJunkvilleCodaSlide(state) {
 
 export default function getJunkvilleSlides() {
   const state = getJunkvilleEndingState();
-  const relevant = state.sentinelController !== "rathian";
   let slides = [];
 
+  // Taken or sacked by the Golden Herd: the Golden Herd slides tell it
+  if (isWastelandConquered(getHerdOutcome()))
+    return slides;
   if (state.touched) {
     slides = getSentinelShadowSlides(state);
-    if (state.sentinelController !== "rathian")
+    // Rathian's rule overrides whatever was settled with the diamond dogs
+    if (state.sentinelController === "rathian")
+      slides = [...slides, ...getJunkvilleEmpireSlides(state)];
+    else
       slides = [...slides, ...getJunkvilleDogsSlides(state)];
-    else {
-      slides = [
-        ...slides,
-        ...getJunkvilleBanditsSlides(state),
-        ...getJunkvilleHelpfulSlides(state),
-        ...getJunkvilleRathianSlides(state),
-        ...getJunkvilleCodaSlide(state)
-      ];
-    }
+    slides = [
+      ...slides,
+      ...getJunkvilleBanditsSlides(state),
+      ...getJunkvilleHelpfulSlides(state),
+      ...getJunkvilleRathianSlides(state),
+      ...getJunkvilleCodaSlide(state)
+    ];
   }
   return slides;
 }

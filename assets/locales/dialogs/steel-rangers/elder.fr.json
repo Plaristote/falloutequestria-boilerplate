@@ -1,0 +1,36 @@
+{
+    "dialogs": {
+        "steel-rangers/elder": {
+            "ask-who": "À qui ai-je l'honneur ?",
+            "idle": "Nous n'avons rien à nous dire pour le moment.",
+            "leave": "[Partir]",
+            "thornhoof-council/armor-join": "Une Super-Armure est sacrée. Elle est réservé à l'usage exclusif des membres de l'ordre, aussi faudrait-il que tu sois l'un des notres.\n<br><br>\nHmm. Peut-être cela peut-il s'arranger. Si tu complète une mission d'abord : nous avons perdus trois Rangers en mission dans les ruines de la capitale. Trouve-les. Essaye de comprendre ce qui leur est arrivé. Rapporte leurs plaques d'identification à Cabbit. Alors nous parlerons.",
+            "thornhoof-council/armor-member": "Une demande tout à fait honnête. Tu es, après tout, l'un des notres, et même si tous ici ne sont pas ravit de ce fait. Va voir l'intendant Rivet, au premier étage. Je lui enverrai l'ordre de te confier une Super-Armure.",
+            "thornhoof-council/ask-armor": "C'est intéressant, mais il y a peut-être autre chose. Vos Super-Armures sont géniales. J'adorerais en avoir une.",
+            "thornhoof-council/assassin-heard": "<p>Ils ont assassinés l'une des notres ? Hm. Si nous ne réagissons pas, cela constituerait un dangereux précédent.</p>\n<p>Et cependant, si nous entrons en guerre, nous n'arriverons peut-être qu'à affaiblir notre ordre plus encore. Nous ne pouvons pas nous le permettre. C'est une décision difficile.</p>",
+            "thornhoof-council/death-heard": "Alors nous avons perdu un valeureux Scribe, et j'aurais besoin de savoir comment. Quoiqu'il soit arrivé, il semble que Sabairain n'ait pas fourni la protection nécessaire à notre envoyé.\n<br><br>\nAs-tu quelque chose d'autre a déclarer ?",
+            "thornhoof-council/disapproved": "Le conseil de Sabairain ne juge pas bon de vous donner la batterie. J'ai jugé autrement.",
+            "thornhoof-council/entry": "<p>Ah. Le poney qui nous a acquis la fameuse Batterie Magique à Flux Inversé ! Tu as accomplis une bonne action, aujourd'hui. Bonne, et aussi dangereuse. J'étais curieux d'en parler avec toi. Alors, quelle nouvelles apportes-tu de Sabairain ? Comment se porte Hoarfrost ?</p>",
+            "thornhoof-council/farmers": "Ce bunker et ses environs ne me semblent pas idéaux à la production de nourriture. Vous dépendez du troc. Même si le Troupeau ne peut pas vous attaquer directement, ils massacreront les fermiers qui vous nourrissent.",
+            "thornhoof-council/hoarfrost-assassin": "Hoarfrost est décédée. Un assassin du Troupeau d'Or.",
+            "thornhoof-council/hoarfrost-unknown": "Hoarforst est morte. Elle a été tuée.",
+            "thornhoof-council/hoarfrost-well": "Elle va bien, elle continue de discuter avec le conseil de Sabairain.",
+            "thornhoof-council/hoarfrost-well-reply": "Excellent. Elle ne communique pas autant qu'elle devrait. Je suppose qu'il n'est pas évident de trouver un facteur capable de se faufiler dans une situation de siège. Elle t'as trouvé toi, heureusement.\n<br><br>\nY a-t-il quelque chose d'autre ?",
+            "thornhoof-council/join-accept": "Je reviendrais avec les plaques.",
+            "thornhoof-council/join-decline": "Tout compte fait, je préférerais autre chose.",
+            "thornhoof-council/lie": "[Mentir] Le conseil de Sabairain a voté. Ils vous offrent la batterie en échange de votre soutien.",
+            "thornhoof-council/lie-accepted": "Alors ils ont voté dans l'intérêt général. Je dois bien l'admettre, je n'y croyais plus. Peut-être ai-je eu tort à leur sujet.\n<br><br>\nFort bien. Nous allons envoyer une escouade complète de Paladins. Tes contributions sont déjà inéstimables, mais je voudrais quand même te demander d'accompagner le convoi. Tu as fait le trajet plusieurs fois, et tes conseils seront essentiels pour traverser les lignes ennemies. Le sergent en charge de cette mission t'attendra à l'entrée du bunker.",
+            "thornhoof-council/lie-refused": "<p>Le conseil de Sabairain vote, et n'envoit aucun sceau, aucune lettre, seulement toi ? Un étranger, de surcroît ?</p>\n<p>Tu me deçois. Je vais faire comme si je n'avais rien entendu. As-tu quelque chose de véridique à ajouter ?</p>",
+            "thornhoof-council/next-target": "Vous êtes la prochaine cible du Troupeau. Après Sabairain, c'est sur vous que se portera leur attention.",
+            "thornhoof-council/no-money": "Non merci. Je ne fais pas ça pour l'argent.",
+            "thornhoof-council/nothing-more": "C'est tout ce que j'avais à dire.",
+            "thornhoof-council/plea-accepted": "C'est une analyse très pertinente. En dépit de notre puissance de feu supérieure, nous n'avons effectivement pas les moyens de tenir un siège, pas comme Sabairain a pu le faire jusque la.\n<br><br>\nFort bien. Nous allons envoyer une escouade complète de Paladins. Tes contributions sont déjà inéstimables, mais je voudrais quand même te demander d'accompagner le convoi. Tu as fait le trajet plusieurs fois, et tes conseils seront essentiels pour traverser les lignes ennemies. Le sergent en charge de cette mission t'attendra à l'entrée du bunker.",
+            "thornhoof-council/refused": "Les effectifs de notre ordre sont fortement limités, et je ne peux pas autoriser le sacrifice des nôtres au nom de Sabairain. Faudrait-il que j'abandonne la vie de mes frères et soeurs, au nom d'une ville qui n'aurait pas même troqué une batterie magique contre sa propre survie ? Je ne puis m'y résoudre.\n<br><br>\nCela étant dit, tu as rendu un grand service aux Steel Rangers, et je ne saurai te congédier sans récompense. Je peux t'offrir 15 000 capsules. Qu'en dis-tu ?",
+            "thornhoof-council/reward-caps": "Parfait. Ces capsules sont à toi.\n<br><br>\n<i>[Tu reçois 15 000 capsules]</i>",
+            "thornhoof-council/reward-honor": "Peu de poneys auraient laissé passé une telle opportunité. Ton désinteressement t'honore. Et l'ordre ne l'oubliera pas.",
+            "thornhoof-council/take-caps": "15 000 capsules, ça me convient.",
+            "thornhoof-council/target-heard": "De vulgaires pillards à notre porte. C'est une possibilité. Pas assez pour justifier d'envoyer au loin des Paladins que nous ne reverront peut-être jamais, pour une bataille qui n'est pas la notre.",
+            "who": "Ancien Ironquill. Présentement en charge du chapitre des Steel Rangers des terres de cristal."
+        }
+    }
+}

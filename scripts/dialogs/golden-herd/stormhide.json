@@ -1,0 +1,118 @@
+{
+    "answers": {
+        "ask-why": {
+            "text": "ask-why",
+            "state": "why"
+        },
+        "ask-slaves": {
+            "text": "ask-slaves",
+            "state": "slaves"
+        },
+        "back": {
+            "text": "back",
+            "state": "again"
+        },
+        "leave": {
+            "text": "leave"
+        },
+        "ask-parley": {
+            "text": "ask-parley",
+            "availableHook": "canParley",
+            "hook": "startParley",
+            "state": "parley/council"
+        },
+        "argue-highcrest": {
+            "text": "argue-highcrest",
+            "availableHook": "canArgueHighcrest",
+            "hook": "argueHighcrest",
+            "state": "parley/council"
+        },
+        "argue-cinderjaw": {
+            "text": "argue-cinderjaw",
+            "availableHook": "canArgueCinderjaw",
+            "hook": "argueCinderjaw",
+            "state": "parley/council"
+        },
+        "argue-stormhide": {
+            "text": "argue-stormhide",
+            "availableHook": "canArgueStormhide",
+            "hook": "argueStormhide",
+            "state": "parley/council"
+        },
+        "parley-withdraw": {
+            "text": "parley-withdraw",
+            "hook": "stepBack",
+            "state": "again"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "text": "entry",
+            "answers": [
+                "ask-parley",
+                "ask-why",
+                "ask-slaves",
+                "leave"
+            ],
+            "mood": "neutral"
+        },
+        "again": {
+            "text": "again",
+            "answers": [
+                "ask-parley",
+                "ask-why",
+                "ask-slaves",
+                "leave"
+            ],
+            "mood": "neutral"
+        },
+        "why": {
+            "text": "why",
+            "answers": [
+                "ask-parley",
+                "ask-slaves",
+                "back",
+                "leave"
+            ],
+            "mood": "neutral"
+        },
+        "slaves": {
+            "text": "slaves",
+            "answers": [
+                "ask-parley",
+                "ask-why",
+                "back",
+                "leave"
+            ],
+            "mood": "cocky"
+        },
+        "parley/council": {
+            "text": "parley/council",
+            "hook": "councilText",
+            "answers": [
+                "argue-highcrest",
+                "argue-cinderjaw",
+                "argue-stormhide",
+                "parley-withdraw"
+            ],
+            "mood": "neutral"
+        },
+        "parley/failed": {
+            "text": "parley/failed",
+            "answers": [
+                "leave"
+            ],
+            "mood": "dubious",
+            "hook": "failedText"
+        },
+        "parley/agreed": {
+            "text": "parley/agreed",
+            "answers": [
+                "leave"
+            ],
+            "mood": "smile",
+            "hook": "herdLeaves"
+        }
+    }
+}

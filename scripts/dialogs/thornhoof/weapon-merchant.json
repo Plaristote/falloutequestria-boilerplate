@@ -6,23 +6,53 @@
         "startTrade": {
             "state": "trade",
             "text": "startTrade"
+        },
+        "ask-parts": {
+            "text": "ask-parts",
+            "state": "parts",
+            "availableHook": "needsParts"
+        },
+        "buy-parts": {
+            "text": "buy-parts",
+            "state": "parts-sold",
+            "hook": "buyParts",
+            "availableHook": "canPayParts"
+        },
+        "no-parts": {
+            "text": "no-parts"
         }
     },
     "entryPoint": "entry",
     "states": {
         "entry": {
             "answers": [
+                "ask-parts",
                 "startTrade",
                 "bye"
             ],
             "text": "entry"
         },
         "trade": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "barter",
             "mood": "smile",
             "text": "trade"
+        },
+        "parts": {
+            "text": "parts",
+            "answers": [
+                "buy-parts",
+                "no-parts"
+            ],
+            "mood": "neutral"
+        },
+        "parts-sold": {
+            "text": "parts-sold",
+            "answers": [
+                "startTrade",
+                "bye"
+            ],
+            "mood": "smile"
         }
     }
 }

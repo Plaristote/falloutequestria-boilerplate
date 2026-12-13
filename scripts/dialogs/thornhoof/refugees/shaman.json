@@ -207,6 +207,35 @@
         "wounded-pony/S2A3": {
             "state": "about-wounded/thornhoof-justice-fail",
             "text": "wounded-pony/S2A3"
+        },
+        "siege/ask-stone": {
+            "text": "siege/ask-stone",
+            "state": "siege/stone-grudging",
+            "hook": "askStone",
+            "availableHook": "needsTuningStone"
+        },
+        "siege/ask-lullaby": {
+            "text": "siege/ask-lullaby",
+            "state": "siege/lullaby-grudging",
+            "hook": "askLullaby",
+            "availableHook": "needsLullaby"
+        },
+        "siege/ask-lattice": {
+            "text": "siege/ask-lattice",
+            "state": "siege/lattice-grudging",
+            "hook": "askLattice",
+            "availableHook": "needsLattice"
+        },
+        "siege/ask-volunteers": {
+            "text": "siege/ask-volunteers",
+            "state": "siege/volunteers",
+            "hook": "askVolunteers",
+            "availableHook": "canAskVolunteers"
+        },
+        "siege/plead": {
+            "text": "siege/plead",
+            "state": "siege/refused",
+            "hook": "pleadForHelp"
         }
     },
     "entryPoint": "entry",
@@ -237,22 +266,19 @@
             "text": "about-crystals/debate/contrarian"
         },
         "about-crystals/debate/convince": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "crystalsQuestConvince",
             "mood": "sad",
             "text": "about-crystals/debate/convince"
         },
         "about-crystals/debate/convince-alt": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "crystalsQuestCooperate",
             "mood": "neutral",
             "text": "about-crystals/debate/convince-alt"
         },
         "about-crystals/debate/convinced": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "crystalsQuestConvinced",
             "mood": "smile",
             "text": "about-crystals/debate/convinced"
@@ -380,8 +406,7 @@
             "text": "about-self/demo/entry"
         },
         "about-self/demo/stolen-crystal": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "gaveStolenCrystalForDemo",
             "mood": "angry",
             "text": "about-self/demo/stolen-crystal"
@@ -395,26 +420,22 @@
             "text": "about-self/entry"
         },
         "about-self/lesson/failure": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "dubious",
             "text": "about-self/lesson/failure"
         },
         "about-self/lesson/reentry": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "smile",
             "text": "about-self/lesson/reentry"
         },
         "about-self/lesson/success": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "smile",
             "text": "about-self/lesson/success"
         },
         "about-wounded/P1A8-failure": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "angry",
             "text": "about-wounded/P1A8-failure"
         },
@@ -427,15 +448,13 @@
             "text": "about-wounded/account"
         },
         "about-wounded/convinced": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "woundedPonyLearnAboutFriends",
             "mood": "sad",
             "text": "about-wounded/convinced"
         },
         "about-wounded/convinced-alt": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "woundedPonyLearnAboutFriends",
             "mood": "sad",
             "text": "about-wounded/convinced-alt"
@@ -469,13 +488,11 @@
             "text": "about-wounded/path-1#2"
         },
         "about-wounded/path-1#2-failure": {
-            "answers": [
-            ],
+            "answers": [],
             "text": "about-wounded/path-1#2-failure"
         },
         "about-wounded/path-1#2-failure-alt": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "angry",
             "text": "about-wounded/path-1#2-failure-alt"
         },
@@ -522,12 +539,15 @@
             "text": "about-wounded/thornhoof-justice"
         },
         "about-wounded/thornhoof-justice-fail": {
-            "answers": [
-            ],
+            "answers": [],
             "text": "about-wounded/thornhoof-justice-fail"
         },
         "entry": {
             "answers": [
+                "siege/ask-stone",
+                "siege/ask-lullaby",
+                "siege/ask-lattice",
+                "siege/ask-volunteers",
                 "ask-about-her",
                 "ask-about-crystals",
                 "ask-about-wounded-refugee",
@@ -535,6 +555,77 @@
             ],
             "mood": "smile",
             "text": "entry"
+        },
+        "siege/hostile": {
+            "text": "siege/hostile",
+            "answers": [
+                "siege/plead",
+                "back-to-entry"
+            ],
+            "mood": "angry"
+        },
+        "siege/refused": {
+            "text": "siege/refused",
+            "answers": [
+                "back-to-entry"
+            ],
+            "mood": "angry"
+        },
+        "siege/volunteers": {
+            "text": "siege/volunteers",
+            "answers": [
+                "back-to-entry"
+            ],
+            "mood": "neutral"
+        },
+        "siege/volunteers-refused": {
+            "text": "siege/volunteers-refused",
+            "answers": [
+                "back-to-entry"
+            ],
+            "mood": "sad"
+        },
+        "siege/stone-friendly": {
+            "text": "siege/stone-friendly",
+            "answers": [
+                "back-to-entry"
+            ],
+            "mood": "smile"
+        },
+        "siege/stone-grudging": {
+            "text": "siege/stone-grudging",
+            "answers": [
+                "back-to-entry"
+            ],
+            "mood": "dubious"
+        },
+        "siege/lullaby-friendly": {
+            "text": "siege/lullaby-friendly",
+            "answers": [
+                "back-to-entry"
+            ],
+            "mood": "smile"
+        },
+        "siege/lullaby-grudging": {
+            "text": "siege/lullaby-grudging",
+            "answers": [
+                "back-to-entry"
+            ],
+            "mood": "dubious"
+        },
+        "siege/lattice-friendly": {
+            "text": "siege/lattice-friendly",
+            "answers": [
+                "back-to-entry"
+            ],
+            "mood": "smile"
+        },
+        "siege/lattice-grudging": {
+            "text": "siege/lattice-grudging",
+            "answers": [
+                "back-to-entry"
+            ],
+            "mood": "dubious"
         }
     }
 }

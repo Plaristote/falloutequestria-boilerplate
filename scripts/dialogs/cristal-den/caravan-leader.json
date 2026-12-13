@@ -393,7 +393,8 @@
         },
         "thornhoof-caravan/combat-failed": {
             "answers": [
-                "thornhoof-1-silvertide"
+                "thornhoof-1-silvertide",
+                "thunderhoof-1-who-else"
             ],
             "mood": "dubious",
             "text": "thornhoof-caravan/combat-failed"

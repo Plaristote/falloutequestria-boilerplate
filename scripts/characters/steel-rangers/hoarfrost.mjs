@@ -6,6 +6,11 @@ export default class Hoarfrost extends CharacterBehaviour {
     this.dialog = "thornhoof/steel-ranger-agent";
   }
 
+  onDied() {
+    super.onDied();
+    game.setVariable("hoarfrostDead", 1);
+  }
+
   get bed() {
     return level.findObject("residence.floor#0.appartment#1.bed");
   }

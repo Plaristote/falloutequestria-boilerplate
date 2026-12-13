@@ -1,0 +1,15 @@
+{
+  "quests": {
+    "thornhoof/batteryCharge": {
+      "title": "Miséricorde en bouteille",
+      "description": "La batterie peut emporter un seul sort au combat.",
+      "choose-spell": "Choisir le sort avec Beryl",
+      "desc-frost": "La batterie contient une garde de givre.",
+      "desc-lullaby": "La batterie contient une berceuse.",
+      "desc-mend": "La batterie contient le soin de campagne de Vellum Scroll.",
+      "release-frost": "La batterie s'ouvre : le givre recouvre vos alliés.",
+      "release-lullaby": "La batterie s'ouvre : un chant grave flotte vers les sentinelles les plus proches.",
+      "release-mend": "La batterie s'ouvre : les blessures des vôtres se referment."
+    }
+  }
+}

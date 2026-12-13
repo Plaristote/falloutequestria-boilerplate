@@ -94,7 +94,22 @@
             "wounded-pony/S1A3": "Ponies are looking for a refugee with a gun shot wound. It might be dangerous for him to stay here.",
             "wounded-pony/S2A1": "Somepony was killed. Justice must be done.",
             "wounded-pony/S2A2": "I don't wish him any harm. But if you keep hiding him and his friends, the folks will become restless. We can't just sweep what happened under the rug.",
-            "wounded-pony/S2A3": "Keep testing my patience, and you'll regret it."
+            "wounded-pony/S2A3": "Keep testing my patience, and you'll regret it.",
+            "siege/ask-stone": "Beryl needs a tuning stone to find the Herd's camp. Would one of your crystals do ?",
+            "siege/ask-lullaby": "Is there a way to put the Herd's sentries to sleep ?",
+            "siege/ask-lattice": "The old laboratory was working on a healing spell. Could your crystals make it hold ?",
+            "siege/ask-volunteers": "Thornhoof needs hooves to strike at the Herd. Would any of your ponies come ?",
+            "siege/plead": "[Speech] The Herd burned your home too. Hate me later.",
+            "siege/hostile": "After what you did here, you come asking for help ?",
+            "siege/refused": "No. Not for you.",
+            "siege/stone-friendly": "Take this one. She has a clear voice. Bring her home if you can.",
+            "siege/stone-grudging": "One. It is lent, not given, though I do not expect to see it again.",
+            "siege/lullaby-friendly": "My mother sang foals to sleep with it. Tell your unicorn to hum it low into her jar, and not to listen too closely.",
+            "siege/lullaby-grudging": "There is a song. I will teach it to your unicorn, once, because those raiders deserve to wake up too late.",
+            "siege/lattice-friendly": "A healing without a frame spills everywhere, and that is how flesh forgets what it was. Here is the frame. Give it to your scholar.",
+            "siege/lattice-grudging": "Your scholar broke ponies for want of this pattern. Take it, so that he breaks no more.",
+            "siege/volunteers": "Three of ours have been asking for a reason to stop hiding in tents. You have given them one.",
+            "siege/volunteers-refused": "They do not know you well enough to die beside you."
         }
     }
 }

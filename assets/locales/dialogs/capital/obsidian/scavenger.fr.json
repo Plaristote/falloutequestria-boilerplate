@@ -1,0 +1,18 @@
+{
+    "dialogs": {
+        "capital/obsidian/scavenger": {
+            "entry": "Oh ! Doucement, doucement. Juste une vieille goule qui fouille les ordures. Tu m'as fait une peur à en mourir… enfin. Une deuxième fois.",
+            "who": "Moi ? Personne. Je vais de ruine en ruine, je prends ce qui brille encore un peu, et je file avant qu'on me remarque.",
+            "rangers": "Des grands gaillards en armure ? Ils sont passés il y a quelque temps. Ils sont montés en parlant de leurs mesures. Je ne les ai pas vus redescendre.",
+            "warning": "<i>Il se penche vers toi, et sa voix n'est plus qu'un murmure.</i>\n<br><br>\nNe monte pas dans les étages. Là-haut, l'obscurité a des crocs, et elle connaît le bruit des sabots dans l'escalier. Elle a entendu les derniers. En ce moment même, elle t'écoute.",
+            "caught": "<i>Son sourire ne bouge pas, mais il n'y a plus rien derrière.</i>\n<br><br>\nTu poses beaucoup de questions, pour un être vivant. Monte, alors. Ils seront ravis d'avoir de la compagnie.",
+            "ask-who": "Qui es-tu ?",
+            "ask-upstairs": "Qu'est-ce qu'il y a là-haut ?",
+            "ask-rangers": "Tu as vu des Steel Rangers ?",
+            "brush-off": "Je ne suis pas là pour bavarder.",
+            "call-out": "Tu en sais long, pour quelqu'un qui ne fait que passer.",
+            "leave-him": "…",
+            "going-up": "Je monte quand même."
+        }
+    }
+}

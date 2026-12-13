@@ -1,0 +1,9 @@
+{
+  "quests": {
+    "thornhoof/berylResearch": {
+      "title": "Bench Test",
+      "description": "Vellum Scroll has the battery. Beryl is the one who has to make something of it.",
+      "talk-beryl": "Talk to Beryl about the battery"
+    }
+  }
+}

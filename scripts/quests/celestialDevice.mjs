@@ -1,4 +1,6 @@
-import {QuestHelper, requireQuest} from "./helpers.mjs";
+import {QuestHelper, requireQuest, QuestFlags} from "./helpers.mjs";
+import {isHerdUndefeated} from "./thornhoof/herdState.mjs";
+import * as Lore from "./stable-103/sentinelLore.mjs";
 
 const questName = "celestialDevice";
 
@@ -14,7 +16,7 @@ export class CelestialDevice extends QuestHelper {
   getDescription() {
     let text = this.model.tr("description");
     if (this.model.isObjectiveCompleted("find-blueprints"))
-      text += "<p" + this.model.tr("description-blueprints") + "</p>";
+      text += "<p>" + this.model.tr("description-blueprints") + "</p>";
     if (this.model.isObjectiveCompleted("find-arm-module"))
       text += "<p>" + this.model.tr("description-arm-module") + "</p>";
     if (this.model.isObjectiveCompleted("craftDevice"))
@@ -62,11 +64,24 @@ export class CelestialDevice extends QuestHelper {
     game.dataEngine.addReputation("stable-103", 150);
   }
 
+  // The Golden Herd fell before the Device came home: nothing is left to send the player after Rathian,
+  // and the game ends on delivery. Unless the imprint was taken or destroyed, Rathian takes Sentinel for himself.
+  endGameWithoutRathianQuest() {
+    if (!Lore.isSentinelResolved())
+      game.setVariable("gameEnding", "sentinel-rathian");
+    else if (Lore.isSentinelDestroyed())
+      game.setVariable("gameEnding", "sentinel-destroyed");
+    game.gameFinished();
+  }
+
   onQuestFollowup() {
     const rathian = game.getCharacter("rathian");
-    if (rathian.isAlive()) {
+
+    if (rathian.isAlive() && !isHerdUndefeated() && !Lore.isRathianQuestStarted()) {
+      this.endGameWithoutRathianQuest();
+    } else if (rathian.isAlive()) {
       game.asyncAdvanceTime(11 * 60 + Math.ceil(Math.random() * 60), function() {
-        game.quests.addQuest("stable-103/rathian");
+        requireQuest("stable-103/rathian", QuestFlags.NormalQuest); // also shows a hidden copy left in an old save
       });
     } else {
       game.gameFinished();

@@ -20,10 +20,24 @@ export default class extends LevelBase {
     this.laboratory = new Laboratory(this);
   }
 
+  get interiorAmbiance() {
+    return "town-tech-interior";
+  }
+
   onLoaded() {
     super.onLoaded();
     this.hiddenRefugees.onLevelLoaded("thornhoof-industrial-zone");
     if (isDustlockArrested()) removeDustlock();
+    this.placeResonatorReceiver();
+    // The quest can start while the player is already here
+    level.tasks.addUniqueTask("placeResonatorReceiver", 2000, 0);
+  }
+
+  placeResonatorReceiver() {
+    if (level.hasVariable("receiverPlaced") || !game.quests.getQuest("thornhoof/resonator")?.inProgress)
+      return ;
+    level.findObject("warehouse.backroom.desk").inventory.addItemOfType("resonator-receiver");
+    level.setVariable("receiverPlaced", 1);
   }
 
   onExit() {

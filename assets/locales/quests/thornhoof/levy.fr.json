@@ -1,0 +1,10 @@
+{
+  "quests": {
+    "thornhoof/levy": {
+      "title": "La levée",
+      "description": "Thornhoof a besoin d'au moins trois volontaires pour frapper le Troupeau d'Or.",
+      "recruit": "Réunir trois volontaires",
+      "desc-count": "Volontaires pour l'instant : {{count}}."
+    }
+  }
+}

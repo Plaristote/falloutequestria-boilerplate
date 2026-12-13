@@ -101,6 +101,7 @@
         "sentinel-lookup/searched": {
             "answers": [
             ],
+            "hook": "onSentinelFilesFound",
             "text": "sentinel-lookup/searched"
         },
         "sentinel-lookup/imprint-success": {

@@ -1,0 +1,28 @@
+{
+    "dialogs": {
+        "golden-herd/stormhide": {
+            "entry": "You came a long way through my sentries. Sit. A pony who can do that is worth one conversation.",
+            "again": "Ask what you came to ask.",
+            "ask-why": "What do you want with Thornhoof ?",
+            "why": "My mother was born on the road and died on it. I would like my foals to know what a roof is.",
+            "ask-slaves": "And who builds your city ? Slaves ?",
+            "slaves": "Every city needs hooves. I only refuse to lie about where I get mine.",
+            "back": "Let's talk about something else.",
+            "leave": "[Leave]",
+            "ask-parley": "I'd like to speak to all three chiefs. Together.",
+            "parley/council": "<p>Thornhoof's battalion is on the road, and you know it. The Tall Manes and the Ashed Manes have been summoned; they sit with me under this roof, and none of us will take up a weapon while you speak.</p><p>One argument for each of us, if you have them. And if one of us refuses, we're done.</p>",
+            "argue-highcrest": "[Speech] Highcrest. There is no honor in dying for another chief's roof.",
+            "argue-cinderjaw": "[Speech] Cinderjaw. Thornhoof now has the strength to hurt you.",
+            "argue-stormhide": "[Speech] Stormhide. A kingdom cannot start with half its warriors dead.",
+            "parley-withdraw": "Let me think about it.",
+            "parley/yes-highcrest": "<i>Highcrest nods slowly.</i> A roof that is not ours. He's right. The Tall Manes will not bleed for it.\n<br><br>\nThe other two ?",
+            "parley/yes-cinderjaw": "<i>Cinderjaw spits into the embers.</i> Hurt. Yes. I count my dead, not my boasts. My warriors will not die on a wall for a boy's dream.\n<br><br>\nAnd the last ?",
+            "parley/yes-stormhide": "<i>Stormhide is silent for a long while.</i> A hearth is built by those who live to sit at it. Half a Herd would be a graveyard with a banner.\n<br><br>\nGo on. I'm listening.",
+            "parley/no-highcrest": "<i>Highcrest stands.</i> You do not speak to me of honor. I have heard enough, and we are done here.\n<br><br>\nYou came as a guest, and you leave as one. Do not come back asking again.",
+            "parley/no-cinderjaw": "<i>Cinderjaw laughs, low and cruel.</i> Hurt me ? Pony, I have burned towns richer than yours. We are done here.\n<br><br>\nYou came as a guest, and you leave as one. Do not come back asking again.",
+            "parley/no-stormhide": "<i>Stormhide folds his hooves.</i> You came a long way to say what I've already counted. We are done here.\n<br><br>\nYou came as a guest, and you leave as one. Do not come back asking again.",
+            "parley/failed": "We are done here.",
+            "parley/agreed": "<i>Stormhide rises, and the other two with him.</i>\n<br><br>\nThe Herd leaves the Wastes, then. We break camp at dawn, and we will not come back to Thornhoof. You've saved a town, and a great many of mine. I won't forget which of them were worth saving."
+        }
+    }
+}

@@ -1,6 +1,7 @@
 import {skillCheck} from "../../cmap/helpers/checks.mjs";
 import {QuestFlags, requireQuest} from "../../quests/helpers.mjs";
 import DialogHelper from "../helpers.mjs";
+import * as Support from "../../behaviour/thornhoof/rangerSupport.mjs";
 
 class Dialog extends DialogHelper {
   constructor(dialog) {
@@ -10,6 +11,25 @@ class Dialog extends DialogHelper {
   getEntryPoint() {
     if (this.firstMeetingCheck())
       return "intro";
+    if (this.shouldCongratulate)
+      return this.gaveBatteryToRangers ? "rangers-arrived/battery-given" : "rangers-arrived/help";
+  }
+
+  get rangersArrived() {
+    return Support.rangersArrived();
+  }
+
+  get shouldCongratulate() {
+    return this.rangersArrived && this.dialog.npc.getVariable("congratulatedRangers", 0) == 0;
+  }
+
+  // The battery went to the Rangers rather than to the town: the council resents it
+  get gaveBatteryToRangers() {
+    return Support.batteryGivenToRangers();
+  }
+
+  onRangersCongratulated() {
+    this.dialog.npc.setVariable("congratulatedRangers", 1);
   }
 
   get playerUsedName() {
@@ -59,7 +79,7 @@ class Dialog extends DialogHelper {
 
   canIntroAsSteelRanger() {
     const joinQuest = game.quests.getQuest("steel-rangers/join");
-    return joinQuest && joinQuest.completed;
+    return joinQuest && joinQuest.completed && !joinQuest.failed;
   }
 
   tryIntroAsSteelRanger() {
@@ -101,6 +121,8 @@ class Dialog extends DialogHelper {
       return { textKey: "lab-quest/about-council-intents" };
     case "ask-about-rangers-intent":
       return { textKey: "lab-quest/about-rangers-motives" };
+    case "ask-about-thornhoof-help":
+      return { textKey: "lab-quest/thornhoof-help" };
     }
   }
 

@@ -23,7 +23,12 @@
             "refugees/fight/entry": "Ah, cette fichue histoire… ouais, c’est parti d'un mot de trop, comme souvent. Ces types-là parlaient entre eux. Puis Barlow s'est mêlé de la conversation, a voulu les remettre à leur place.",
             "refugees/fight/exit": "Je vois. Merci de votre témoignage.",
             "refugees/opinion/neutral": "Bah. Disons qu'ils prennent de la place. On s'est plié en quatre pour les accueillir, et que donnent-ils en échange ? Rien.",
-            "refugees/prompt": "Encore eux. Qu'est-ce que t'as besoin de savoir ?"
+            "refugees/prompt": "Encore eux. Qu'est-ce que t'as besoin de savoir ?",
+            "levy/ask": "Je cherche des sabots à louer pour frapper le Troupeau d'Or.",
+            "levy/offer": "Moi et mon compagnon de beuverie ? Pour 600 capsules, payées maintenant, on en est.",
+            "levy/pay": "[600 capsules] Vous êtes engagés.",
+            "levy/decline": "Je vais y réfléchir.",
+            "levy/hired": "Avec plaisir. On sera à la porte le moment venu."
         }
     }
 }

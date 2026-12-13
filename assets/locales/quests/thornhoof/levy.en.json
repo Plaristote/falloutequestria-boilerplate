@@ -1,0 +1,10 @@
+{
+  "quests": {
+    "thornhoof/levy": {
+      "title": "The Levy",
+      "description": "Thornhoof needs at least three volunteers to strike at the Golden Herd.",
+      "recruit": "Gather three volunteers",
+      "desc-count": "Volunteers so far: {{count}}."
+    }
+  }
+}

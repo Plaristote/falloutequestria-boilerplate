@@ -2,6 +2,7 @@
     "dialogs": {
         "stable103/overmare-terminal": {
             "already-resolved": "<i>The terminal is unresonsive.</i>",
+            "hacked/entry": "<p><i>The terminal's security gives way. Most of what it holds is the Overmare's private correspondence and maintenance logs, but one protocol keeps coming up in them, under restricted access: <b>Sentinel</b>. The system has been nagging the Overmare to enable the protocol, but it seems she's been ignoring it.</i></p>",
             "not-yours/entry": "<i>The termianl does not respond to you.</i>",
             "nothing-to-do/entry": "<i>The terminal seems to be asleep. You don't see any way to wake it up.</i>",
             "player-options/activate": "<p>The console floods with arcane light, lines of text run through the screen. Suddenly, the ground starts shaking. The screen becomes dark. A notification appears. Sentinel is activated. Its army woke up, and is waiting for your command.</p>",

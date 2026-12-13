@@ -2,14 +2,16 @@ import {skillCheck} from "../../../cmap/helpers/checks.mjs";
 import {requireQuest, QuestFlags} from "../../../quests/helpers.mjs";
 import {SentinelOutcome} from "../../../characters/rathian/flags.mjs";
 import {States as RathianStates} from "../../../characters/rathian/thornhoof-laboratory-quest.mjs";
+import * as Lore from "../../../quests/stable-103/sentinelLore.mjs";
 
 class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
   }
 
+  // Never created from here: the terminal can be used long before the Rathian quest, or without it ever starting
   get sentinelQuest() {
-    return requireQuest("stable-103/rathian", QuestFlags.HiddenQuest);
+    return Lore.getRathianQuest();
   }
 
   get labQuest() {
@@ -25,14 +27,22 @@ class Dialog {
   }
 
   // BEGIN SENTINEL
+  // Rathian's tale of the laboratory, or the files found by searching the terminal
+  get knowsAboutLaboratory() {
+    return !!this.sentinelQuest?.hasVariable("knowsAboutLaboratory") || this.dialog.npc.hasVariable("foundAboutSentinel");
+  }
+
   canLookUpSentinel() {
-    const quest = this.sentinelQuest;
-    return quest && quest.hasVariable("knowsAboutSentinel") && quest.hasVariable("knowsAboutLaboratory")
-                 && !quest.hasVariable("sentinelOutcome") && !this.dialog.npc.script.sentinelResolved;
+    return Lore.knowsAboutSentinel() && this.knowsAboutLaboratory
+        && !Lore.isSentinelResolved() && !this.dialog.npc.script.sentinelResolved;
   }
 
   canStumbleUponSentinel() {
-    return this.sentinelQuest && this.sentinelQuest.hasVariable("knowsAboutSentinel") && !this.dialog.npc.hasVariable("foundAboutSentinel");
+    return Lore.knowsAboutSentinel() && !this.dialog.npc.hasVariable("foundAboutSentinel");
+  }
+
+  onSentinelFilesFound() {
+    this.dialog.npc.setVariable("foundAboutSentinel", 1);
   }
 
   rathianAccompanying() {
@@ -40,7 +50,7 @@ class Dialog {
   }
 
   rathianConvinced() {
-    return this.sentinelQuest.hasVariable("rathianConvinced");
+    return Lore.isRathianConvinced();
   }
 
   rathianOpposes(action) {
@@ -69,11 +79,21 @@ class Dialog {
       return "sentinel-lookup/imprint-failure";
 
     this.sentinelTerminal.script.sentinelResolved = true;
-    this.sentinelQuest.setVariable("sentinelOutcome", SentinelOutcome.AppliedToPlayer);
-    if (this.rathianAccompanying())
-      this.sentinelQuest.setVariable("rathianConsented", 1);
-    this.sentinelQuest.completeObjective("dealWithRathian");
+    Lore.setSentinelOutcome(SentinelOutcome.AppliedToPlayer);
+    this.onSentinelDealtWith();
     return "sentinel-lookup/imprint-success";
+  }
+
+  // Without the Rathian quest (it starts after the Celestial Device, and never does if the Herd falls first) there is nothing to close
+  onSentinelDealtWith() {
+    const quest = this.sentinelQuest;
+
+    if (!quest)
+      return ;
+    if (this.rathianAccompanying())
+      quest.setVariable("rathianConsented", 1);
+    if (Lore.isRathianQuestStarted())
+      quest.completeObjective("dealWithRathian");
   }
 
   attemptDestroySentinel() {
@@ -83,10 +103,8 @@ class Dialog {
     }
 
     this.sentinelTerminal.script.sentinelResolved = true;
-    this.sentinelQuest.setVariable("sentinelOutcome", SentinelOutcome.Destroyed);
-    if (this.rathianAccompanying())
-      this.sentinelQuest.setVariable("rathianConsented", 1);
-    this.sentinelQuest.completeObjective("dealWithRathian");
+    Lore.setSentinelOutcome(SentinelOutcome.Destroyed);
+    this.onSentinelDealtWith();
     return "sentinel-lookup/destroyed";
   }
 
@@ -111,7 +129,7 @@ class Dialog {
       const success = skillCheck(game.player, "science", { target: 110 });
       if (success)
         return "sentinel-lookup/searched";
-    } else if (!this.canFindScrollLogs()) {
+    } else if (this.canFindScrollLogs()) {
       const success = skillCheck(game.player, "science", {
         target: 160,
         bonus: this.labQuestScrollConfessed ? 50 : 0

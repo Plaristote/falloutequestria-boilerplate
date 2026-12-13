@@ -1,0 +1,10 @@
+{
+  "quests": {
+    "steel-rangers/powerArmor": {
+      "title": "Acier sacré",
+      "description": "L'Ancien Ironquill a promis une armure assistée, que seuls les membres de l'ordre peuvent porter.",
+      "join": "Rejoindre les Steel Rangers",
+      "collect": "Récupérer l'armure assistée auprès de l'Intendant Rivet"
+    }
+  }
+}

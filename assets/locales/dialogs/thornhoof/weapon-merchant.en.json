@@ -4,7 +4,12 @@
             "bye": "Nothing, bye.",
             "entry": "{{npc}}'s the name. Don't let it fool you: my guns are anything but tiny. What do you need ?",
             "startTrade": "I'm looking for weapons and ammo.",
-            "trade": "With the Herd at our doors, I can't be too picky about customers. Have a look."
+            "trade": "With the Herd at our doors, I can't be too picky about customers. Have a look.",
+            "ask-parts": "I need parts to repair a prospecting receiver.",
+            "parts": "Valves and a coil for one of those old units ? I've got them. 400 caps.",
+            "buy-parts": "[400 caps] Sold.",
+            "no-parts": "Maybe later.",
+            "parts-sold": "There you go. Beryl will know where they fit."
         }
     }
 }

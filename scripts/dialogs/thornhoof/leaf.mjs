@@ -1,5 +1,6 @@
 import {skillContest} from "../../cmap/helpers/checks.mjs";
 import {Flags as CrystalsQuestFlags} from "../../quests/thornhoof/refugeesCrystals.mjs";
+import * as Support from "../../behaviour/thornhoof/rangerSupport.mjs";
 
 function tryToStartShadowQuest() {
   const quest = game.quests.getQuest("thornhoof/besiegedWalls");
@@ -18,6 +19,17 @@ class Dialog {
       return "crystals-quest/entry";
     if (this.dialog.npc.script.hasHiddenRefugeesInOffice)
       return "fight-quest/hideout-brought";
+    if (this.shouldThankForRangers)
+      return Support.batteryGivenToRangers() ? "rangers/thanks-battery" : "rangers/thanks";
+  }
+
+  // Reaction to the Iron Column's arrival, said only once
+  get shouldThankForRangers() {
+    return Support.rangersArrived() && this.dialog.npc.getVariable("thankedRangers", 0) == 0;
+  }
+
+  onRangersThanked() {
+    this.dialog.npc.setVariable("thankedRangers", 1);
   }
 
   hasMoreQuests() {

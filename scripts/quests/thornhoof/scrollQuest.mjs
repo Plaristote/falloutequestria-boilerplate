@@ -60,7 +60,8 @@ export default class extends QuestHelper {
 
   onSuccess() {
     super.onSuccess();
-    this.oppositeQuest.failed = true;
+    if (!this.oppositeQuest.completed)
+      this.oppositeQuest.failed = true;
     game.dataEngine.addReputation("thornhoof", 25);
   }
 
@@ -70,7 +71,8 @@ export default class extends QuestHelper {
 
   get xpReward() {
     let total = 2950;
-    if (this.model.isObjectiveFailed("give-battery"))
+    const rangerQuest = game.quests.getQuest("steel-rangers/hoarfrostQuest");
+    if (rangerQuest && rangerQuest.completed)
       total -= 1000;
     if (this.model.hasVariable("confessedInIntro"))
       total += 150;

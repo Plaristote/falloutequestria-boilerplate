@@ -30,7 +30,7 @@
             "report-thornhoof-device": "I'm supposed to give you a magical device from Thornhoof.",
             "thornhoof-device-ask-payment#2": "So, what about my reward ?",
             "thornhoof-device-leave": "The pleasure is all mine.",
-            "thornhoof-device/delivered": "Well, the Elders are quite happy with your contribution. Hoarforst promised Thornhoof military assistance against the device, so a squad of Paladins is getting ready, as we speak, to join the war effort along with the good people of Thornhoof. You've done a great service to everypony by doing this, lad.",
+            "thornhoof-device/delivered": "Well, the Elders are quite happy with your contribution. As for the military help Hoarfrost talked about, that offer was made to Thornhoof's council. Whether any Paladin marches is for the Elder to decide. Still, you've done the order a great service, lad.",
             "thornhoof-device/entry": "<p>A device from Thornhoof ? Can it be… does that mean Scribe Hoarfrost successfully concluded his diplomatic mission at Thornhoof ?</p>\n<p>Good job ! Pass it here, I'll forward it to the elders.</p>",
             "thornhoof-device/payment-accepted": "Alright, alright. It's not really up to me, but I'll ask the Elders about giving you proper compensation. They're reasonable, I'm sure they'll agree to send something your way.",
             "thornhoof-device/payment-asked": "Wow. You've got guts, that's for sure. Look, I don't mean to be a douche, but this thing you're carrying is too dangerous for you to handle. We know how to properly confine it and safely use it. It's unlikely that you do. Give it here before somepony gets hurt.",
@@ -40,7 +40,16 @@
             "thornhoof-shipment/entry": "A shipment for Thornhoof ? I supposed Scribe Hoarfrost is the one making the request ?\n<br><br>\nI'm gonna need some kind of paper. A holodisk. A tablet, I dunno, some proof that he sent you there.",
             "thornhoof-shipment/holodisk-given": "Ah ! There it is ! Scribe Hoarfrost himself. Yup, that's from him, no doubt.<br><br>\nI'll take that up to my superiors. If everything's in order, we'll bring the crates to the caravan. You can wait right here.",
             "thornhoof-shipment/no-holodisk": "Are you kidding me ? You lost a signed order from a sciribe ? Do you take me for a fool ?\n<br><br>\nLook, I'm a nice guy, but I can't bring out crates of ammo just because you asked nicely. No orders from Hoarfrost, no shipment for Thornhoof. Sorry.",
-            "wait-for-thornhoof-shipment": "Okay, I'll be waiting right here."
+            "wait-for-thornhoof-shipment": "Okay, I'll be waiting right here.",
+            "ask-to-see-elder": "Scribe Hoarfrost promised Thornhoof some Paladins. Who do I talk to about that ?",
+            "follow-to-elder": "Take me to him.",
+            "see-elder-later": "I see. Later, then.",
+            "elder/summons": "Paladins are the Elder's business. Elder Ironquill will see you in the council room, if you want.\n<br><br>\nWeapons stay at the door, and you don't leave that room on your own. Seriously. Don't.",
+            "elder/member": "That's the Elder's call. Council room, third floor. You know the way, brother.",
+            "ask-about-squad": "About the squad you lost…",
+            "join/briefing": "Three Paladins, sent to the Capital's Ruins to recover something that was emitting an odd signal.\n<br><br>\nHead south-west and bring back all three identification plaques.",
+            "give-plaques": "I found your missing Rangers. All dead. Here are their plaques.",
+            "join/accepted": "<i>Cabbit watches each plaque attentively.</i>\n<br><br>\nSo they're really gone… we expected as much, but still.\n<br><br>\nHow the hell did you make it all the way back and there when even our Paladins couldn't ? I don't want to alarm you, but truthfully, I think the Elder was kinda expecting you to die out there. We don't really take recruits, that mission seemed like some kind of sick joke to me. Joke's on him though. You're one of us now. Welcome to the Steel Rangers, Initiate."
         }
     }
 }

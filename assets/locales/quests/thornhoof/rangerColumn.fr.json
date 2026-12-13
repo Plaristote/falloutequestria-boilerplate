@@ -1,0 +1,13 @@
+{
+  "quests": {
+    "thornhoof/rangerColumn": {
+      "title": "La colonne de fer",
+      "description": "Six Paladins doivent marcher du bunker des Steel Rangers jusqu'à Sabairain. Leur sergent attend à l'entrée.",
+      "march": "Conduire les Paladins à Sabairain",
+      "desc-arrived": "La colonne a atteint Sabairain. Paladins encore debout : {{count}}.",
+      "desc-abandoned": "Vous avez abandonné la colonne. Elle a tout de même atteint Sabairain. Paladins encore debout : {{count}}.",
+      "desc-wiped-out": "Aucun Paladin n'a atteint Sabairain.",
+      "desc-cancelled": "La colonne a été annulée."
+    }
+  }
+}

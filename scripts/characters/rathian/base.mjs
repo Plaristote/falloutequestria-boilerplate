@@ -20,12 +20,20 @@ export default class Rathian extends CompanionCharacter {
     return game.quests.getQuest("stable-103/rathian");
   }
 
+  // The quest exists only once the Overmare has sent the player after him. A hidden copy of it must not count:
+  // until the player has been given the quest, Rathian is in Junkville and nowhere else.
+  get questStarted() {
+    const quest = this.trackingQuest;
+
+    return !!quest && !quest.hidden;
+  }
+
   get shouldBeAtJunkville() {
-    return this.trackingQuest == null || gaveUpSentinel(this.model);
+    return !this.questStarted || gaveUpSentinel(this.model);
   }
 
   get shouldBeAtGoldenHerd() {
-    return this.trackingQuest && !this.trackingQuest.isObjectiveCompleted("trackCulprit");
+    return this.questStarted && !this.trackingQuest.failed && !this.trackingQuest.isObjectiveCompleted("trackCulprit");
   }
 
   get shouldGetSentinelWithPlayer() {

@@ -1,12 +1,9 @@
 import {SentinelOutcome} from "../../characters/rathian/flags.mjs";
+import * as Lore from "../../quests/stable-103/sentinelLore.mjs";
 
 export default class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
-  }
-
-  get rathianQuest() {
-    return game.quests.getQuest("stable-103/rathian");
   }
 
   get overmare() {
@@ -14,7 +11,7 @@ export default class Dialog {
   }
 
   get sentinelOutcome() {
-    return this.rathianQuest.getVariable("sentinelOutcome", 0);
+    return Lore.sentinelOutcome();
   }
 
   get sentinelActivated() {
@@ -34,6 +31,10 @@ export default class Dialog {
   }
 
   getEntryPoint() {
+    if (this.dialog.npc.hasVariable("justHacked")) {
+      this.dialog.npc.unsetVariable("justHacked");
+      return "hacked/entry";
+    }
     if (this.isResolved)
       return "already-resolved";
     if (this.overmareWillActivate)

@@ -1,0 +1,9 @@
+{
+  "quests": {
+    "thornhoof/berylResearch": {
+      "title": "Banc d'essai",
+      "description": "Vellum Scroll a la batterie. C'est à Beryl d'en tirer quelque chose.",
+      "talk-beryl": "Parler de la batterie à Beryl"
+    }
+  }
+}

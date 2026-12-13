@@ -2,13 +2,14 @@ import {isJinxed, getValueFromRange} from "./behaviour/random.mjs";
 import {generateHostileEncounter} from "./worldmap/hostileEncounters.mjs";
 import {isLaurieDead} from "./behaviour/cristal-den/caravanLeadership.mjs";
 import goldenHerdWarParty from "./worldmap/goldenHerdWarParty.mjs";
+import {isHerdUndefeated} from "./quests/thornhoof/herdState.mjs";
 import {generateEncounterLevel} from "./worldmap/encounterLevels.mjs";
 import loadCaravansIntoLevel from "./worldmap/caravanEncounterPlacement.mjs";
 import inventoryCaravaneer, {inventoryFighter} from "./equipments/caravaneers.mjs";
 
 const caravanPartyName = "caravan-escort";
 
-const goldenHerdAmbushRatio = 0.9; // TODO should depend on whether the Herd was vainquished or not
+const goldenHerdAmbushRatio = 0.9; // how far along the road the war party waits. Only while the Herd is still a threat
 const goldenHerdAmbushSize = 12;
 
 function shouldHaveEncounter() {
@@ -267,7 +268,7 @@ export default class CaravanProcess {
   get pendingGoldenHerdAmbushAt() {
     const quest = this.thornhoofQuest;
 
-    if (!quest || this.goingTo !== "thornhoof" || quest.hasVariable("goldenHerdAmbush"))
+    if (!quest || this.goingTo !== "thornhoof" || quest.hasVariable("goldenHerdAmbush") || !isHerdUndefeated())
       return null;
     return this.duration * goldenHerdAmbushRatio;
   }

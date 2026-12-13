@@ -22,7 +22,12 @@
             "refugees/fight/answer-fight-followup#2": "So the refugees ran for it. Did anypony run after them ?",
             "refugees/fight/entry": "Oh, that damn story… yeah, it took off with some heated words, as usual. They were talking among themselves. Then Barlow got himself into the conversation, he wanted to remind them their place.",
             "refugees/fight/exit": "I see. Thank you for your answers.",
-            "refugees/prompt": "That again. What do you want to know ?"
+            "refugees/prompt": "That again. What do you want to know ?",
+            "levy/ask": "I'm looking for hired hooves to strike at the Golden Herd.",
+            "levy/offer": "Me and my drinking partner ? We'd do it for 600 caps, paid now.",
+            "levy/pay": "[600 caps] You're hired.",
+            "levy/decline": "I'll think about it.",
+            "levy/hired": "Pleasure. We'll be at the gate when it's time."
         }
     }
 }

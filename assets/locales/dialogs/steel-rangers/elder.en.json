@@ -1,0 +1,42 @@
+{
+    "dialogs": {
+        "steel-rangers/elder": {
+            "after-accepted": "You have your Paladins. Bring back as many as you can.",
+            "after-refused": "The matter of Thornhoof is closed.",
+            "ask-who": "Who am I talking to ?",
+            "idle": "I have nothing to discuss with you.",
+            "leave": "[Leave]",
+            "thornhoof-council/armor-join": "A Power Armor is sacred. It is reserved for members of the order, so you would have to be one of us.\n<br><br>\nHmm. I will accept you, if you complete a mission first : we lost three Rangers in the Capital Ruins. Find out what happened to them. Bring back their identification plaques to Cabbit. Then we'll talk.",
+            "thornhoof-council/armor-member": "A fair request. You are one of us after all, and even if not everypony here is pleased by the fact. Go and see Quartermaster Rivet, on the first floor. I will send word.",
+            "thornhoof-council/ask-armor": "I can think of another way to repay me. I'd really like to get my hooves in one of those Power Armor of yours.",
+            "thornhoof-council/assassin-heard": "<p>They assassinated one of ours ? Hm. It would indeed set a bad precedent for us not to react accordingly.</p>\n<p>Yet if  we escalate, we are only going to lose more. And we cannot afford it. It's a tough choice to make.</p>",
+            "thornhoof-council/death-heard": "Then we have lost a good Scribe, and I will want to know how. Whatever happened, Thornhoof failed to provide security to our envoy. That does not bode well for our relationship.\n<br><br>\nWhat else did you come to tell me ?",
+            "thornhoof-council/disapproved": "The council voted against giving you the battery. I brought it anyway.",
+            "thornhoof-council/entry": "<p>Ah. The poney who brought us the infamous Inverted Flux Mana Battery ! You did a good thing today. Good, and also very dangerous. I was curious to speak with you. So, what news do you bring from Thornhoof ? How's Hoarfrost ?</p>",
+            "thornhoof-council/entry-member": "An Initiate, speaking for a town. Hoarfrost made her offer to Thornhoof's council, and you are not it.\n<br><br>\nYou wear our colors, so I will listen once. Tell me why I should spend Paladins on this.",
+            "thornhoof-council/farmers": "This bunker doesn't look like a good place to grow food. You live on trade. Even if the Herd never comes for you, it will come for the farmers who feed you.",
+            "thornhoof-council/hoarfrost-assassin": "Hoarfrost is dead. The Golden Herd sent an assassin after her.",
+            "thornhoof-council/hoarfrost-unknown": "Hoarfrost is dead. I don't know who did it.",
+            "thornhoof-council/hoarfrost-well": "She's well, and still arguing with the council.",
+            "thornhoof-council/hoarfrost-well-reply": "Good. She writes less than she should. I suppose it is hard finding a mailpony willing to break the siege. She did find you though.\n<br><br>\nIs there anything else ?",
+            "thornhoof-council/join-accept": "I'll bring back those plaques.",
+            "thornhoof-council/join-accepted": "Then the armor will wait for you. Once you wear our colors, see Quartermaster Rivet.",
+            "thornhoof-council/join-decline": "I'd rather choose something else.",
+            "thornhoof-council/lie": "[Lie] The council voted. They give you the battery in exchange for your help.",
+            "thornhoof-council/lie-accepted": "A vote. In everpony's best interest. I have to confess, I didn't think they'd ever come around it. I guess I was wrong about them.\n<br><br>\nVery well. I will send a full squad of Paladins. You've done a lot for us already, but I would like to ask you to join the convoy. You've made the trip several times, and your advices could be valuable in going through the enemy lines. The squad's sergeant will wait for you at the bunker's gate.",
+            "thornhoof-council/lie-refused": "The Thornhoof council voted, and sent no seal, no letter, only you ? An outsider to boot ?\n<br><br>\nYou disappoint me. I will pretend I did not hear that. Do you have anything true to tell me ?",
+            "thornhoof-council/next-target": "You are the Herd's next target. After Thornhoof, they come for this bunker.",
+            "thornhoof-council/no-money": "Keep the caps. I'm not doing this for money.",
+            "thornhoof-council/nothing-more": "That's all I have.",
+            "thornhoof-council/offer-again": "Then what will it be ?",
+            "thornhoof-council/plea-accepted": "That is an astute assessment. Despite our superior firepower, we do not have the means to hold a siege the way Thornhoof has been.\n<br><br>\nVery well. I will send a full squad of Paladins. You've done a lot for us already, but I would like to ask you to join the convoy. You've made the trip several times, and your advices could be valuable in going through the enemy lines. The squad's sergeant will wait for you at the bunker's gate.",
+            "thornhoof-council/refused": "I am sorry. The order is spread thin as it is, and I cannot afford to sacrifice our own for the sake of Thornhoof. Shall I give away the life of my brethren, for a town that wouldn't even barter a Mana Battery to ensure its own survival ? I cannot.\n<br><br>\nBut you have served us well, and I will not send you away empty-hooved. Name your reward. Would 15,000 caps do ?",
+            "thornhoof-council/refused-disapproved": "Then Thornhoof has made its choice, and my order cannot afford to sacrifice its own for it.\n<br><br>\nYou, however, have served us well. Name your reward. Would 15,000 caps do ?",
+            "thornhoof-council/reward-caps": "Done. The caps are yours.\n<br><br>\n<i>[You receive 15,000 caps]</i>",
+            "thornhoof-council/reward-honor": "Few ponies turn down that much. The order will remember it.",
+            "thornhoof-council/take-caps": "15,000 caps will do.",
+            "thornhoof-council/target-heard": "Raiders at our door. It is possible. Possible is not enough to bury Paladins for, in a far-away land, for a battle that is not even ours.",
+            "who": "Elder Ironquill. Currently in charge of the Crystal Steel Ranger chapter."
+        }
+    }
+}

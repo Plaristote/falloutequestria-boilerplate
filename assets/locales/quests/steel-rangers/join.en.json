@@ -1,0 +1,11 @@
+{
+  "quests": {
+    "steel-rangers/join": {
+      "title": "Lost Plaques",
+      "find-ranger-plaques": "Search the Capital Ruins for the lost Rangers",
+      "find-plaques": "Retrieve the identification plaques ({{currentCount}}/{{count}})",
+      "bring-to-cabbit": "Bring the plaques to Cabbit",
+      "description": "Cabbit says the Steel Rangers lost a squad of three on a retrieval mission in the Capital's Ruins. Bringing back their identification plaques would earn you a place among them as an Initiate."
+    }
+  }
+}

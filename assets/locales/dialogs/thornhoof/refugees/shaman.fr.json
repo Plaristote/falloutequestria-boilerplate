@@ -88,7 +88,22 @@
             "wounded-pony/S1A3": "Les gens cherchent un réfugié blessé par balle. Ca pourrait être dangereux, pour lui, de rester ici.",
             "wounded-pony/S2A1": "Quelqu'un est mort. Justice doit être rendue.",
             "wounded-pony/S2A2": "Je ne lui souhaite aucun mal. Mais si lui et ses amis continuent à se cacher, les habitants de Thornhoof agiront contre vous. Vous ne pouvez pas faire disparaître ce qui s'est déjà passé.",
-            "wounded-pony/S2A3": "Met ma patience à l'épreuve, et vous le regretterez."
+            "wounded-pony/S2A3": "Met ma patience à l'épreuve, et vous le regretterez.",
+            "siege/ask-stone": "Beryl a besoin d'une pierre d'accord pour trouver le camp du Troupeau. Un de vos cristaux ferait l'affaire ?",
+            "siege/ask-lullaby": "Y a-t-il un moyen d'endormir les sentinelles du Troupeau ?",
+            "siege/ask-lattice": "L'ancien laboratoire travaillait sur un sort de soin. Vos cristaux pourraient-ils le faire tenir ?",
+            "siege/ask-volunteers": "Thornhoof a besoin de sabots pour frapper le Troupeau. Certains des vôtres viendraient-ils ?",
+            "siege/plead": "[Discours] Le Troupeau a aussi brûlé votre maison. Vous me détesterez plus tard.",
+            "siege/hostile": "Après ce que tu as fait ici, tu viens demander de l'aide ?",
+            "siege/refused": "Non. Pas pour toi.",
+            "siege/stone-friendly": "Prends celle-ci. Elle a la voix claire. Ramène-la si tu peux.",
+            "siege/stone-grudging": "Une seule. Elle est prêtée, pas donnée, même si je ne compte pas la revoir.",
+            "siege/lullaby-friendly": "Ma mère endormait les poulains avec. Dis à ta licorne de la fredonner tout bas dans sa jarre, et de ne pas trop l'écouter.",
+            "siege/lullaby-grudging": "Il y a un chant. Je l'apprendrai à ta licorne, une fois, parce que ces pillards méritent de se réveiller trop tard.",
+            "siege/lattice-friendly": "Un soin sans cadre se répand partout, et c'est ainsi que la chair oublie ce qu'elle était. Voici le cadre. Donne-le à ton érudit.",
+            "siege/lattice-grudging": "Ton érudit a brisé des poneys faute de ce motif. Prends-le, pour qu'il n'en brise plus.",
+            "siege/volunteers": "Trois des nôtres cherchaient une raison de ne plus se cacher sous les tentes. Tu leur en as donné une.",
+            "siege/volunteers-refused": "Ils ne te connaissent pas assez pour mourir à tes côtés."
         }
     }
 }

@@ -1,4 +1,5 @@
 import {QuestHelper} from "../helpers.mjs";
+import * as Herd from "./herdState.mjs";
 
 export default class extends QuestHelper {
   initialize() {
@@ -6,11 +7,32 @@ export default class extends QuestHelper {
     this.model.addObjective("meet-council", this.tr("go-to-council-room"));
   }
 
+  getDescription() {
+    const lines = ["description"];
+
+    if (this.model.isObjectiveCompleted("meet-council"))
+      lines.push("desc-council-offices");
+    if (Herd.isCampLocated())
+      lines.push("desc-camp-located");
+    if (Herd.isManpowerReady())
+      lines.push("desc-forces-ready");
+    else if (Herd.isRangerSupportLost())
+      lines.push("desc-no-rangers");
+    if (Herd.isBattleStarted())
+      lines.push("desc-battle");
+    if (Herd.hasHerdRetreated())
+      lines.push("desc-retreat");
+    else if (Herd.isHerdBeaten())
+      lines.push("desc-victory");
+    return lines.map(line => "<p>" + this.tr(line) + "</p>").join("");
+  }
+
+  // Called at the end of the council meeting
   startGroupedQuest() {
-    this.model.addObjective("talk-to-beryl", this.tr("talk-to-beryl"));
-    this.model.addObjective("talk-to-scribe", this.tr("talk-to-scribe"));
-    this.model.addObjective("talk-to-emissary", this.tr("talk-to-emissary"));
-    this.model.addObjective("talk-to-leaf", this.tr("talk-to-leaf"));
-    this.model.addObjective("talk-to-scroll", this.tr("talk-to-scroll"));
+    Herd.syncSiegeObjectives();
+  }
+
+  get xpReward() {
+    return 5000;
   }
 }

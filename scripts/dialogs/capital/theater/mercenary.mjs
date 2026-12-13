@@ -1,11 +1,12 @@
+import {areShadowPoniesCulled} from "../../../quests/cristal-den/ghoulExpedition.mjs";
+
 export default class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
   }
 
   canClaimShadowKnightsFell() {
-    const quest = game.getQuest("cristal-den/ghoulExpedition");
-    return quest && quest.completed;
+    return areShadowPoniesCulled();
   }
 
   toldAboutFellShadowNight() {
@@ -22,7 +23,7 @@ export default class Dialog {
 
   buyDrink() {
     [game.player, this.dialog.npc].forEach(character => character.addBuff("drunk"));;
-    game.dataEngine.addReputation("ash-haven", 1);
+    game.dataEngine.addReputation("ash-aven", 1);
     game.player.inventory.remoteItemOfType("bottlecaps", 10);
     level.findObject("barmaid").inventory.addItemOfType("bottlecaps", 10);
   }

@@ -110,7 +110,10 @@
             "leave-entry": "Je ne fais que passer.",
             "prompt-leave": "Je vous contacterai si je trouve du nouveau.",
             "quest-intro-continue": "Je vois.",
-            "quest-intro-question-housing": "Attendez. Les gens qui vivent sous les tentes à l'entrée de la ville ? C'est ça que vous appelez héberger ?"
+            "quest-intro-question-housing": "Attendez. Les gens qui vivent sous les tentes à l'entrée de la ville ? C'est ça que vous appelez héberger ?",
+            "rangers/leaf-answer": "Je n'ai fait que ce qui était nécessaire.",
+            "rangers/thanks": "<p>J'ai vu les Paladins dans les rues. Je ne sais pas comment tu t'y es pris, mais tu as amené les Steel Rangers jusqu'à nos murs, et tu as ma gratitude.</p>\n<p>L'institution a besoin de ses règles, et je les défendrai jusqu'au bout. Mais un jour comme celui-ci, je suis heureux que quelqu'un ait pris l'initiative alors que le conseil ne savait que parler.</p>",
+            "rangers/thanks-battery": "<p>J'ai vu les Paladins dans les rues. Voilà donc ce qu'est devenue la batterie… et ta mission.</p>\n<p>Je tiens à te remercier. Sincèrement. Le conseil a passé des semaines à tourner en rond pendant que le camp du Troupeau d'Or grandissait, et aucun de nous n'a osé faire ce que tu as fait. Je sais ce que cela a coûté, et je sais que les plus rigides d'entre nous, Scroll le premier, ne te le pardonneront jamais.</p>\n<p>L'institution a besoin de ses règles, et je les défendrai jusqu'au bout : une république qui viole chaque loi quand cela l'arrange ne reste pas une république bien longtemps. Mais les institutions ordinaires sont faites pour les jours ordinaires. Un jour comme celui-ci, je suis heureux que quelqu'un ait pris l'initiative et fait un choix pragmatique quand le conseil en était incapable.</p>"
         }
     }
 }

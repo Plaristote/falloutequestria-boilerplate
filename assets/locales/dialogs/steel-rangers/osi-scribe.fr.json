@@ -1,0 +1,16 @@
+{
+    "dialogs": {
+        "steel-rangers/osi-scribe": {
+            "entry": "Merci de ne toucher à rien. La moitié de tout ça a demandé des années de réglages.",
+            "entry-after": "J'ai relu mes notes sur ton engin. J'ai plus de questions qu'avant. Fais attention avec ça.",
+            "alarm": "Pas un geste. Toutes les aiguilles de la pièce viennent de bondir, pile quand tu es entré. Il faut que je te fouille.",
+            "found": "<i>Le scribe retourne l'appareil dans tous les sens, en évitant de toucher le cristal.</i>\n<br><br>\nOù as-tu trouvé ça ? Non, attends. Laisse-moi d'abord prendre mes mesures.",
+            "analysis": "Le cristal est accordé sur quelque chose qu'on classerait dans la magie noire. Sa pulsation ressemble beaucoup au signal que notre escouade est partie chercher. La marque ne figure dans aucun registre équestrien que je possède.\n<br><br>\nIl a l'air conçu pour émettre, pas pour recevoir. Émettre quoi, et vers qui… impossible à dire. Reprends-le. Je ne veux pas qu'il tourne ici.",
+            "refused": "Alors sors ce truc de mon laboratoire. Tout de suite.",
+            "allow-search": "Vas-y.",
+            "refuse-search": "Personne ne me fouille.",
+            "what-is-it": "Alors, c'est quoi ?",
+            "leave": "J'y vais."
+        }
+    }
+}

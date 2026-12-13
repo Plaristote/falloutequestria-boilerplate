@@ -1,5 +1,6 @@
 import {QuestHelper} from "../helpers.mjs";
 import {DealWithRathian} from "../../characters/rathian/flags.mjs";
+import * as Lore from "./sentinelLore.mjs";
 
 export default class extends QuestHelper {
   get xpReward() {
@@ -8,6 +9,7 @@ export default class extends QuestHelper {
 
   initialize() {
     this.model.location = "stable-103";
+    Lore.copyLoreToQuest(this.model); // what the player learned about Sentinel before being given the quest
     this.model.addObjective("overmareBrief", this.tr("overmare-briefing"));
     game.appendToConsole(this.tr("desc-called-to-overmare-office"));
   }

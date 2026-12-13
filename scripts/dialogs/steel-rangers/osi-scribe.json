@@ -1,0 +1,60 @@
+{
+    "answers": {
+        "allow-search": {
+            "state": "found",
+            "text": "allow-search"
+        },
+        "refuse-search": {
+            "state": "refused",
+            "text": "refuse-search"
+        },
+        "what-is-it": {
+            "state": "analysis",
+            "text": "what-is-it"
+        },
+        "leave": {
+            "text": "leave"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "answers": [
+                "leave"
+            ],
+            "mood": "neutral",
+            "text": "entry",
+            "hook": "entryText"
+        },
+        "alarm": {
+            "answers": [
+                "allow-search",
+                "refuse-search"
+            ],
+            "mood": "shocked",
+            "text": "alarm"
+        },
+        "found": {
+            "answers": [
+                "what-is-it"
+            ],
+            "mood": "dubious",
+            "text": "found",
+            "hook": "onSearched"
+        },
+        "analysis": {
+            "answers": [
+                "leave"
+            ],
+            "mood": "neutral",
+            "text": "analysis"
+        },
+        "refused": {
+            "answers": [
+                "leave"
+            ],
+            "mood": "angry",
+            "text": "refused"
+        }
+    }
+}

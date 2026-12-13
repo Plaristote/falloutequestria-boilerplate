@@ -3,6 +3,7 @@ import Caravan from "./caravan.mjs";
 import GhoulHunterExpedition from "./behaviour/cristal-den/ghoulHunterExpedition.mjs";
 import SlaveConvoy from "./behaviour/cristal-den/slaveConvoy.mjs";
 import cristalDenPatrol from "./behaviour/cristal-den/copper-patrol.mjs";
+import rangerColumn from "./behaviour/thornhoof/rangerColumn.mjs";
 import {getValueFromRange} from "./behaviour/random.mjs";
 import makeEndGameSlides from "./slides/endGame.mjs";
 import {applyDiplomacyGroups} from "./behaviour/diplomacyGroups.mjs";
@@ -30,7 +31,7 @@ export default class extends RandomEncounterComponentWithQuestsEvents {
   set rathianTrack(value) { game.setVariable("rathianTrack", value); }
 
   get activeCaravans() {
-    return [this.caravan, this.ghoulHunterExpedition, this.slaveConvoy, cristalDenPatrol()]
+    return [this.caravan, this.ghoulHunterExpedition, this.slaveConvoy, cristalDenPatrol(), rangerColumn()]
       .filter(caravan => caravan.hasCaravan);
   }
   get activeProcesses() {
@@ -40,6 +41,8 @@ export default class extends RandomEncounterComponentWithQuestsEvents {
   outdoorsTick(minute) {
     if (this.rathianTrack)
       game.quests.getQuest("stable-103/rathian").script.updateRathianTrack();
+    if (game.hasVariable("resonatorBearings"))
+      game.quests.getQuest("thornhoof/resonator").script.updateBearings();
     if (this.activeCaravans.length > 0)
       return ;
     super.outdoorsTick(minute);

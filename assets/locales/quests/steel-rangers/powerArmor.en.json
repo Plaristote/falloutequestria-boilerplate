@@ -1,0 +1,10 @@
+{
+  "quests": {
+    "steel-rangers/powerArmor": {
+      "title": "Sacred Steel",
+      "description": "Elder Ironquill promised a Power Armor, which only members of the order may wear.",
+      "join": "Join the Steel Rangers",
+      "collect": "Collect the Power Armor from Quartermaster Rivet"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+    "dialogs": {
+        "steel-rangers/osi-scribe": {
+            "entry": "Please don't touch anything. Half of this took years to calibrate.",
+            "entry-after": "I've been going over my notes about that thing of yours. I have more questions than before. Be careful with it.",
+            "alarm": "Stop right there. Every needle in this room just jumped, and it started when you walked in. I need to search you.",
+            "found": "<i>The scribe turns the device over and over, careful not to touch the crystal.</i>\n<br><br>\nWhere did you get this? No, wait. Let me take my readings first.",
+            "analysis": "The crystal is tuned to something we'd file under dark magic. Its pulse looks a lot like the signal our squad went after. The mark isn't in any Equestrian registry I have.\n<br><br>\nIt seems built to send, not to receive. Send what, to whom… I couldn't say. Take it back. I don't want it running in here.",
+            "refused": "Then take whatever it is out of my laboratory. Now.",
+            "allow-search": "Go ahead.",
+            "refuse-search": "Nopony's searching me.",
+            "what-is-it": "So, what is it?",
+            "leave": "I'll be going."
+        }
+    }
+}

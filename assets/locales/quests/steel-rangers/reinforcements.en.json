@@ -1,0 +1,14 @@
+{
+  "quests": {
+    "steel-rangers/reinforcements": {
+      "title": "Terms of Engagement",
+      "description": "Scribe Hoarfrost spoke of Paladins for Thornhoof. Only Elder Ironquill can send them.",
+      "meet-elder": "Meet Elder Ironquill in the bunker's council room",
+      "convince": "Convince the Elder to send reinforcements",
+      "desc-accepted": "The Elder agreed to send six Paladins.",
+      "desc-attacked": "After the violence in the bunker, the Rangers will not come.",
+      "desc-refused": "The Elder was not convinced. The Rangers will not come.",
+      "desc-disapproved": "You told the Elder that Thornhoof's council voted against giving up the battery. The Rangers will not come."
+    }
+  }
+}

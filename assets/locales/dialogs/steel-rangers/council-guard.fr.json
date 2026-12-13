@@ -1,0 +1,13 @@
+{
+    "dialogs": {
+        "steel-rangers/council-guard": {
+            "entry": "L'Ancien en a fini avec vous. Nous vous raccompagnons, et vous récupérerez vos affaires à la porte.",
+            "accept": "Je vous suis.",
+            "refuse": "Je ne pars pas encore.",
+            "refused": "Ce n'était pas une question. Marchez, ou on vous porte.",
+            "attack": "[Attaquer] Alors venez me porter.",
+            "idle": "Soyez bref. Je suis de service.",
+            "leave": "[Partir]"
+        }
+    }
+}

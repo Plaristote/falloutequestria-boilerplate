@@ -137,7 +137,13 @@
         },
         "lab-quest/report/tell-found-device": {
             "availableHook": "labQuestCanGiveDevice",
+            "state": "officeMeeting/lab-quest/report/receive-battery",
             "text": "lab-quest/report/tell-found-device"
+        },
+        "lab-quest/report/tell-holodisk-done": {
+            "availableHook": "labQuestCanReportHolodisk",
+            "state": "officeMeeting/lab-quest/report/report-holodisk",
+            "text": "lab-quest/confirm-holodisk-task"
         },
         "meeting-heroic-1": {
             "hook": "onCouncilMeetingEntryResponse",
@@ -155,11 +161,44 @@
             "hook": "onCouncilMeetingEntryResponse",
             "text": "meeting-sarcasm-1"
         },
+        "mend/drop": {
+            "text": "mend/drop"
+        },
+        "mend/lattice": {
+            "state": "officeMeeting/mend/agreed",
+            "text": "mend/lattice"
+        },
+        "mend/propose": {
+            "availableHook": "canProposeMend",
+            "state": "officeMeeting/mend/refusal",
+            "text": "mend/propose"
+        },
         "office-exit-entry": {
             "text": "office-exit-entry"
         },
+        "rangers/answer-apologize": {
+            "hook": "rangersClosing",
+            "state": "rangers/closing",
+            "text": "rangers/answer-apologize"
+        },
+        "rangers/answer-defend": {
+            "state": "rangers/rebuke-defense",
+            "text": "rangers/answer-defend"
+        },
+        "rangers/answer-next": {
+            "hook": "rangersClosing",
+            "state": "rangers/closing",
+            "text": "rangers/answer-next"
+        },
+        "rangers/answer-task": {
+            "text": "rangers/answer-task"
+        },
+        "rangers/leave": {
+            "text": "rangers/leave"
+        },
         "report-lab-quest": {
             "availableHook": "labQuestCanReport",
+            "hook": "labQuestOpenReport",
             "state": "officeMeeting/lab-quest/report/prompt",
             "text": "report-lab-quest"
         }
@@ -203,10 +242,12 @@
         },
         "officeMeeting/entry": {
             "answers": [
+                "mend/propose",
                 "report-lab-quest",
                 "ask-about-job",
                 "office-exit-entry"
             ],
+            "hook": "onOfficeEntry",
             "text": "officeMeeting/entry"
         },
         "officeMeeting/lab-quest/accepted": {
@@ -374,6 +415,16 @@
             "mood": "dubious",
             "text": "officeMeeting/lab-quest/report/followup-holodisk"
         },
+        "officeMeeting/lab-quest/report/followup-holodisk-cold": {
+            "answers": [
+                "lab-quest/confirm-holodisk-task",
+                "lab-quest/lie-holodisk-task",
+                "lab-quest/holodisk-task-not-done",
+                "lab-quest/holodisk-task-refuse"
+            ],
+            "mood": "angry",
+            "text": "officeMeeting/lab-quest/report/followup-holodisk-cold"
+        },
         "officeMeeting/lab-quest/report/give-reward": {
             "answers": [
             ],
@@ -385,7 +436,7 @@
             "answers": [
                 "lab-quest/report/tell-device-given-to-rangers",
                 "lab-quest/report/tell-found-device",
-                "lab-quest/confirm-holodisk-task",
+                "lab-quest/report/tell-holodisk-done",
                 "lab-quest/holodisk-task-refuse"
             ],
             "text": "officeMeeting/lab-quest/report/prompt"
@@ -419,11 +470,56 @@
             "mood": "angry",
             "text": "officeMeeting/lab-quest/report/undone-main-terminal"
         },
+        "officeMeeting/mend/agreed": {
+            "answers": [
+            ],
+            "hook": "agreeToMend",
+            "mood": "sad",
+            "text": "officeMeeting/mend/agreed"
+        },
+        "officeMeeting/mend/refusal": {
+            "answers": [
+                "mend/lattice",
+                "mend/drop"
+            ],
+            "mood": "angry",
+            "text": "officeMeeting/mend/refusal"
+        },
         "officeMeeting/not-ready": {
             "answers": [
             ],
             "mood": "smile",
             "text": "officeMeeting/not-ready"
+        },
+        "rangers/closing": {
+            "answers": [
+                "rangers/leave"
+            ],
+            "mood": "angry",
+            "text": "rangers/closing"
+        },
+        "rangers/closing-task": {
+            "answers": [
+                "rangers/answer-task"
+            ],
+            "mood": "angry",
+            "text": "rangers/closing-task"
+        },
+        "rangers/rebuke": {
+            "answers": [
+                "rangers/answer-defend",
+                "rangers/answer-apologize"
+            ],
+            "hook": "onRangersRebuked",
+            "mood": "angry",
+            "text": "rangers/rebuke"
+        },
+        "rangers/rebuke-defense": {
+            "answers": [
+                "rangers/answer-next"
+            ],
+            "mood": "angry",
+            "text": "rangers/rebuke-defense"
         }
     }
 }

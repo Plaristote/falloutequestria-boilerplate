@@ -1,4 +1,6 @@
+import * as Research from "../../behaviour/thornhoof/research.mjs";
 import {requireQuest, QuestFlags} from "../../quests/helpers.mjs";
+import * as Support from "../../behaviour/thornhoof/rangerSupport.mjs";
 
 class Dialog {
   constructor(dialog) {
@@ -11,8 +13,40 @@ class Dialog {
       this.dialog.npc.unsetVariable("dialogEntry");
       return value;
     }
+    if (this.shouldRebukeRangers)
+      return "rangers/rebuke";
     if (this.dialog.npc.script.isInOffice)
       return "officeMeeting/entry";
+  }
+
+  // --- Reaction to the player handing the battery to the Steel Rangers.
+  // Thornhoof is a free and independent city: Scroll takes the player's decision as a trespass on its destiny.
+  get rangersRebuked() {
+    return this.dialog.npc.getVariable("rebukedRangers", 0) == 1;
+  }
+
+  get shouldRebukeRangers() {
+    return Support.rangersArrived() && Support.batteryGivenToRangers() && !this.rangersRebuked;
+  }
+
+  onRangersRebuked() {
+    this.dialog.npc.setVariable("rebukedRangers", 1);
+  }
+
+  // The only thing left to do for him: the data about him in the laboratory terminal (only if the quest was taken)
+  get labQuestDataPending() {
+    return !this.labQuest.hidden && this.labQuest.inProgress
+        && !this.labQuest.isObjectiveCompleted("holodisk")
+        && !this.labQuest.hasVariable("holodiskRejected");
+  }
+
+  rangersClosing() {
+    return this.labQuestDataPending ? "rangers/closing-task" : "rangers/closing";
+  }
+
+  onOfficeEntry() {
+    if (this.rangersRebuked)
+      return { textKey: "officeMeeting/entry-cold", mood: "angry" };
   }
 
   onCouncilMeetingEntryResponse() {
@@ -75,8 +109,9 @@ class Dialog {
     return requireQuest("thornhoof/scrollQuest", QuestFlags.HiddenQuest);
   }
 
+  // Once the Rangers have the battery, there is nothing left he could ask
   labQuestCanAsk() {
-    return this.labQuest.hidden;
+    return this.labQuest.hidden && !this.labQuestRangersHaveDevice;
   }
 
   labQuestTryToStart() {
@@ -161,16 +196,41 @@ class Dialog {
   }
 
   labQuestCanGiveDevice() {
-    return this.labQuest.inProgress && game.player.inventory.count("thornhoof-laboratory-device");
+    return this.labQuest.inProgress && game.player.inventory.count("thornhoof-laboratory-device") > 0;
+  }
+
+  get labQuestRangersHaveDevice() {
+    const quest = game.quests.getQuest("steel-rangers/hoarfrostQuest");
+    return !!(quest && quest.completed);
+  }
+
+  get labQuestRebukedForDevice() {
+    return this.rangersRebuked && this.labQuestRangersHaveDevice;
+  }
+
+  get labQuestDeviceSettled() {
+    return this.labQuest.hasVariable("reportedDevice") || this.labQuestRangersHaveDevice;
   }
 
   labQuestDeviceGivenToRangers() {
-    return this.labQuest.inProgress && this.labQuest.isObjectiveFailed("give-battery");
+    return this.labQuest.inProgress && this.labQuestRangersHaveDevice;
+  }
+
+  labQuestOpenReport() {
+    if (this.labQuestRebukedForDevice)
+      return "officeMeeting/lab-quest/report/followup-holodisk-cold";
+    if (this.labQuestDeviceSettled)
+      return "officeMeeting/lab-quest/report/followup-holodisk";
   }
 
   labQuestReportedDevice() {
+    game.player.inventory.removeItemOfType("thornhoof-laboratory-device");
     this.labQuest.setVariable("reportedDevice", 1);
-    this.labQuest.completeObjective("give-battery");
+    Research.onBatteryGivenToScroll();
+  }
+
+  labQuestCanReportHolodisk() {
+    return this.labQuestCanConfirmHolodiskTask && !this.labQuest.hasVariable("reportedHolodisk");
   }
 
   labQuestReportedHolodisk() {
@@ -178,7 +238,10 @@ class Dialog {
   }
 
   labQuestReportFollowup() {
-    if (this.labQuest.hasVariable("reportedHolodisk") && this.labQuest.hasVariable("reportedDevice"))
+    const holodiskSettled = this.labQuest.hasVariable("reportedHolodisk")
+                         || this.labQuest.hasVariable("holodiskRejected");
+
+    if (holodiskSettled && this.labQuestDeviceSettled)
       return "officeMeeting/lab-quest/report/done";
   }
 
@@ -186,10 +249,18 @@ class Dialog {
     game.player.inventory.addItemOfType("bottlecaps", this.labQuestPayment);
   }
 
-  labQuestConfirmed() {
-    game.player.inventory.removeItemOfType("thornhoof-laboratory-device");
+  labQuestCompleteReport() {
+    // The report objective is only added once both tasks are done, which a lie or a refusal skips
+    if (!this.labQuest.hasObjective("report"))
+      this.labQuest.addObjective("report", this.labQuest.script.tr("report"));
     this.labQuest.completeObjective("report");
-    if (this.labQuest.isObjectiveFailed("give-battery"))
+  }
+
+  labQuestConfirmed() {
+    const rangersHaveDevice = this.labQuestRangersHaveDevice;
+
+    this.labQuestCompleteReport();
+    if (rangersHaveDevice)
       return { textKey: "officeMeeting/lab-quest/report/done-half" };
   }
 
@@ -207,11 +278,25 @@ class Dialog {
 
   labQuestCanRejectHolodisk() {
     return !this.labQuest.isObjectiveCompleted("holodisk")
+        && !this.labQuest.hasVariable("holodiskRejected")
         && this.labQuest.hasVariable("foundScrollLogs"); // TODO maybe something else checking the logs were actually read
   }
 
+  // With the shaman's lattice, he can be talked into resuming the work which went wrong
+  canProposeMend() {
+    return !!game.quests.getQuest("thornhoof/batteryCharge")?.inProgress
+      && game.getVariable("shamanGaveLattice", 0) == 1 && game.getVariable("scrollRetriesMend", 0) != 1
+      && !Research.isResearchWiped();
+  }
+
+  agreeToMend() {
+    game.setVariable("scrollRetriesMend", 1);
+  }
+
   labQuestRejectHolodisk() {
-    this.labQuest.setVariable("holodiskStatus", 1);
+    this.labQuest.setVariable("holodiskRejected", 1);
+    if (this.labQuestDeviceSettled)
+      this.labQuestCompleteReport();
   }
 }
 

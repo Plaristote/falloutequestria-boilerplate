@@ -1,4 +1,5 @@
 import {DealWithRathian} from "../characters/rathian/flags.mjs";
+import * as Lore from "../quests/stable-103/sentinelLore.mjs";
 
 class Dialog {
   constructor(dialog) {
@@ -100,7 +101,7 @@ class Dialog {
   }
 
   sentinelIntro() {
-    this.quest.setVariable("knowsAboutSentinel", 1);
+    Lore.learnAboutSentinel();
   }
 
   laboratoryIntro() {

@@ -1,0 +1,15 @@
+{
+  "quests": {
+    "thornhoof/parley": {
+      "title": "Terms Before Blood",
+      "description": "The Golden Herd's three chiefs will hear one argument each. If all three give in, the Herd leaves.",
+      "highcrest": "Convince Highcrest of the Tall Manes",
+      "cinderjaw": "Convince Cinderjaw of the Ashed Manes",
+      "stormhide": "Convince Stormhide of the Grass Manes",
+      "desc-agreed": "The chiefs agreed. The Golden Herd is leaving the Wastes.",
+      "desc-refused-highcrest": "Highcrest refused, and the parley ended. Only the battle is left.",
+      "desc-refused-cinderjaw": "Cinderjaw refused, and the parley ended. Only the battle is left.",
+      "desc-refused-stormhide": "Stormhide refused, and the parley ended. Only the battle is left."
+    }
+  }
+}

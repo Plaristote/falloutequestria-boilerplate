@@ -256,6 +256,10 @@
         "quest-intro-question-housing": {
             "state": "crystals-quest/intro/housing",
             "text": "quest-intro-question-housing"
+        },
+        "rangers/leaf-answer": {
+            "state": "entry",
+            "text": "rangers/leaf-answer"
         }
     },
     "entryPoint": "entry",
@@ -645,6 +649,24 @@
             "hook": "fightQuestIncreaseReward",
             "mood": "sad",
             "text": "fight-quest/reward/negociate-success"
+        },
+        "rangers/thanks": {
+            "answers": [
+                "rangers/leaf-answer",
+                "leave-entry"
+            ],
+            "hook": "onRangersThanked",
+            "mood": "smile",
+            "text": "rangers/thanks"
+        },
+        "rangers/thanks-battery": {
+            "answers": [
+                "rangers/leaf-answer",
+                "leave-entry"
+            ],
+            "hook": "onRangersThanked",
+            "mood": "smile",
+            "text": "rangers/thanks-battery"
         }
     }
 }

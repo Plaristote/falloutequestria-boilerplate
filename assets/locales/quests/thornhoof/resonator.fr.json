@@ -1,0 +1,16 @@
+{
+  "quests": {
+    "thornhoof/resonator": {
+      "title": "Pierres sœurs",
+      "description": "Beryl veut restaurer un résonateur de prospection pour trouver le camp du Troupeau d'Or.",
+      "desc-skipped": "Le camp du Troupeau d'Or a été trouvé sans le résonateur de Beryl.",
+      "find-receiver": "Récupérer le récepteur dans le bureau à l'arrière de l'entrepôt",
+      "repair-receiver": "Faire réparer le récepteur (Réparation, ou pièces de l'armurerie)",
+      "tuning-stone": "Apporter à Beryl un cristal pour servir de pierre d'accord",
+      "bearing-siege": "Relever un azimut dans les lignes de siège du Troupeau",
+      "bearing-ridge": "Relever un azimut sur la crête à l'est de Thornhoof, route de Basalburg",
+      "bearing-taken": "Le résonateur bourdonne : azimut relevé.",
+      "report": "Rapporter les azimuts à Beryl"
+    }
+  }
+}

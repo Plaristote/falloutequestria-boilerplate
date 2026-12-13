@@ -1,0 +1,22 @@
+{
+    "answers": {
+        "march": {
+            "text": "march",
+            "hook": "march"
+        },
+        "wait": {
+            "text": "wait"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "text": "entry",
+            "answers": [
+                "march",
+                "wait"
+            ],
+            "mood": "neutral"
+        }
+    }
+}

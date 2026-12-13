@@ -14,6 +14,11 @@ class Silvertide extends CharacterBehaviour {
     return !this.metPlayer;
   }
 
+  onDied() {
+    game.setVariable("silvertideDead", 1);
+    super.onDied();
+  }
+
   get shouldBeAtThornhoofEntrance() {
     return this.model.isAlive();
   }

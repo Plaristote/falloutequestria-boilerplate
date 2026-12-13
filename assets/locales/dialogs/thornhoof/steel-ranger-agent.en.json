@@ -26,9 +26,13 @@
             "lab-quest/thornhoof-help": "<p>We've already offered our help to the people of Thornhoof, in exchange for the device.</p>\n<p>Regardless of how it happens, if we acquire the device, my offer still stand. Bring the device to our headquarters, and our Elder will send a tactical squad to help this town fight back. It might seem like it isn't much, but our Paladins are heavily equipped and very well trained: a few of them will be more than enough to kick the Golden Herd's flanks back to wherever they came from.</p>",
             "leave": "Bye !",
             "prompt": "You wanted to speak with me, {{playerUsedName}} ?",
+            "rangers-arrived-reply": "The Rangers keep their word. I'm only glad it worked.",
+            "rangers-arrived/battery-given": "<p>I've had a talk with the Paladins that arrived to support Thornhoof. You did the right thing, {{playerUsedName}}. I'm glad you convinced the Elder to help.</p>\n<p>The council is not pleased, mind you. They wanted that battery to stay here, and you gave it to us instead. But it is for the best.</p>\n<p>At last, the Crystal Wasteland will make a stand, and present a united front against the Golden Herd.</p>",
+            "rangers-arrived/help": "<p>I've had a talk with the Paladins that arrived to support Thornhoof. You did the right thing, {{playerUsedName}}. I'm glad you convinced the Elder to help.</p>\n<p>At last, the Crystal Wasteland will make a stand, and present a united front against the Golden Herd.</p>",
             "report-lab-quest": "I found the mana battery you were looking for.",
             "steel-ranger-aknowledged": "Is that so ? It's a rare occurence for us to take new recruits. You must've done us a great service.\n<br><br>\nIf you're interested, I can think of a way for you to help the Steel Rangers and prove your worth again.",
-            "waiting-to-leave": "Since it has now become impossible for me to acquire Thornhoof's mana battery, I am now merely waiting for the next opportunity to go back and report to my order. I have nothing else to discuss with the council."
+            "waiting-to-leave": "Since it has now become impossible for me to acquire Thornhoof's mana battery, I am now merely waiting for the next opportunity to go back and report to my order. I have nothing else to discuss with the council.",
+            "war-liaison/prompt": "The battery is where it belongs. My mission is complete. Still, until word arrives, I remain the order's liaison to this council."
         }
     }
 }

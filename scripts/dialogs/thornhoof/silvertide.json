@@ -91,14 +91,40 @@
             "state": "meeting/not-a-hero",
             "text": "say-im-not-a-hero"
         },
-        "tell-laurie-dead": {
-            "availableHook": "isLaurieDead",
-            "state": "meeting/laurie-dead",
-            "text": "tell-laurie-dead"
+        "siege/ask-status": {
+            "availableHook": "isSiegeActive",
+            "state": "siege/status",
+            "text": "siege/ask-status"
+        },
+        "siege/battle-confirm": {
+            "state": "siege/battle-started",
+            "text": "siege/battle-confirm"
+        },
+        "siege/battle-not-yet": {
+            "text": "siege/battle-not-yet"
+        },
+        "siege/leave": {
+            "availableHook": "isSiegeActive",
+            "text": "siege/leave"
+        },
+        "siege/report-camp": {
+            "availableHook": "canReportHerdCamp",
+            "state": "siege/camp-reported",
+            "text": "siege/report-camp"
+        },
+        "siege/start-battle": {
+            "availableHook": "canStartBattle",
+            "state": "siege/battle-warning",
+            "text": "siege/start-battle"
         },
         "tell-breaking-siege-risky": {
             "state": "meeting/about-risks",
             "text": "tell-breaking-siege-risky"
+        },
+        "tell-laurie-dead": {
+            "availableHook": "isLaurieDead",
+            "state": "meeting/laurie-dead",
+            "text": "tell-laurie-dead"
         }
     },
     "entryPoint": "meeting/introduction",
@@ -199,7 +225,11 @@
         },
         "entry": {
             "answers": [
+                "siege/ask-status",
+                "siege/report-camp",
+                "siege/leave"
             ],
+            "hook": "entryText",
             "text": "entry"
         },
         "meeting/about-reward": {
@@ -250,6 +280,12 @@
             ],
             "text": "meeting/introduction"
         },
+        "meeting/laurie-dead": {
+            "answers": [
+            ],
+            "mood": "sad",
+            "text": "meeting/laurie-dead"
+        },
         "meeting/not-a-hero": {
             "answers": [
                 "not-a-hero-accept",
@@ -257,12 +293,6 @@
             ],
             "mood": "cocky",
             "text": "meeting/not-a-hero"
-        },
-        "meeting/laurie-dead": {
-            "answers": [
-            ],
-            "mood": "sad",
-            "text": "meeting/laurie-dead"
         },
         "meeting/quest-accepted": {
             "answers": [
@@ -297,6 +327,55 @@
                 "ask-about-caravan"
             ],
             "text": "meeting/wanted-to-help"
+        },
+        "siege/battle-started": {
+            "answers": [
+            ],
+            "hook": "startBattle",
+            "mood": "cocky",
+            "text": "siege/battle-started"
+        },
+        "siege/battle-warning": {
+            "answers": [
+                "siege/battle-confirm",
+                "siege/battle-not-yet"
+            ],
+            "hook": "battleWarningText",
+            "mood": "dubious",
+            "text": "siege/battle-warning"
+        },
+        "siege/camp-known": {
+            "answers": [
+            ],
+            "text": "siege/camp-known"
+        },
+        "siege/camp-known-sr": {
+            "answers": [
+            ],
+            "text": "siege/camp-known-sr"
+        },
+        "siege/camp-reported": {
+            "answers": [
+                "siege/ask-status",
+                "siege/start-battle",
+                "siege/leave"
+            ],
+            "hook": "reportHerdCamp",
+            "mood": "smile",
+            "text": "siege/camp-reported"
+        },
+        "siege/camp-unknown": {
+            "answers": [
+            ],
+            "text": "siege/camp-unknown"
+        },
+        "siege/status": {
+            "answers": [
+                "siege/report-camp",
+                "siege/start-battle",
+                "siege/leave"
+            ],
+            "text": "siege/status"
         }
     }
 }

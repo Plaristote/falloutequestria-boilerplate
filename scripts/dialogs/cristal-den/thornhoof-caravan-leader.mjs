@@ -30,7 +30,7 @@ export default class extends DialogHelper {
     const success = result >= 0.5;
     if (success)
       game.playerParty.addExperience(75); // TODO addExperience message ?
-    return `thornhoof-caravan/combat-success-${success ? "success" : "failed"}`;
+    return `thornhoof-caravan/combat-${success ? "success" : "failed"}`;
   }
 
   thornhoofCaravanAccepted() {

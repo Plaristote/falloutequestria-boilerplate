@@ -33,6 +33,8 @@ export class EntityVat {
   }
 
   onDamaged() {
+    if (this.destroyed)
+      return ;
     game.player.statistics.addExperience(150);
     this.model.setAnimation("vat-computer-destroyed-right");
     this.destroyed = true;

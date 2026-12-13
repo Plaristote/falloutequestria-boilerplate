@@ -1,0 +1,24 @@
+{
+  "quests": {
+    "thornhoof/besiegedWalls": {
+      "title": "Le siège de Sabairain",
+      "description": "La Troupeau d'Or assiège Sabairain. Le Conseil des Gardiens doit décider de la réponse de la ville, et Silvertide veut que tu sois présent à ce moment-là.",
+      "go-to-council-room": "Assister à la réunion du conseil à l'hôtel de ville",
+      "talk-to-beryl": "Parler avec Beryl",
+      "talk-to-scribe": "Parler avec le Scribe Hoarfrost",
+      "talk-to-emissary": "Parler avec l'émissaire de la Troupeau d'Or",
+      "talk-to-leaf": "Parler avec la Conseillère Rime Leaf",
+      "talk-to-scroll": "Parler avec Vellum Scroll",
+      "locate-herd": "Trouver le camp de la Troupeau d'Or",
+      "gather-forces": "Réunir assez de combattants pour un assaut",
+      "battle": "Remporter la bataille de Sabairain",
+      "desc-council-offices": "Les membres du conseil ont d'autres choses à dire en privé. Silvertide peut te dire où en est le siège.",
+      "desc-camp-located": "L'emplacement du camp de la Troupeau d'Or est connu.",
+      "desc-forces-ready": "Sabairain a les combattants nécessaires pour attaquer.",
+      "desc-no-rangers": "Aucun renfort ne viendra. Il faudra se contenter de la milice.",
+      "desc-battle": "L'assaut contre la Troupeau d'Or a commencé.",
+      "desc-victory": "La Troupeau d'Or a été vaincu. Sabairain est libre.",
+      "desc-retreat": "La Troupeau d'Or a accepté de partir. Sabairain est libre."
+    }
+  }
+}

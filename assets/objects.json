@@ -574,6 +574,46 @@
         "value": 125,
         "weight": 1
     },
+    "ranger-plaque-1": {
+        "icon": "sherif-star.png",
+        "isGroupable": false,
+        "sprite": "misc",
+        "type": "quests",
+        "value": 0,
+        "weight": 0.1
+    },
+    "ranger-plaque-2": {
+        "icon": "sherif-star.png",
+        "isGroupable": false,
+        "sprite": "misc",
+        "type": "quests",
+        "value": 0,
+        "weight": 0.1
+    },
+    "ranger-plaque-3": {
+        "icon": "sherif-star.png",
+        "isGroupable": false,
+        "sprite": "misc",
+        "type": "quests",
+        "value": 0,
+        "weight": 0.1
+    },
+    "osi-strange-device": {
+        "icon": "celestial-device-arm.png",
+        "isGroupable": false,
+        "sprite": "misc",
+        "type": "quests",
+        "value": 25,
+        "weight": 1
+    },
+    "osi-testimony-holodisk": {
+        "icon": "holodisk.webp",
+        "isGroupable": false,
+        "sprite": "misc",
+        "type": "quests",
+        "value": 25,
+        "weight": 0.1
+    },
     "quest-holodisk-founder": {
         "icon": "holodisk.webp",
         "isGroupable": false,
@@ -581,6 +621,14 @@
         "type": "quests",
         "value": 25,
         "weight": 0.1
+    },
+    "resonator-receiver": {
+        "icon": "celestial-device-arm.png",
+        "isGroupable": false,
+        "sprite": "misc",
+        "type": "quests",
+        "value": 0,
+        "weight": 5
     },
     "quest-holodisk-hoarfrost": {
         "icon": "holodisk.webp",

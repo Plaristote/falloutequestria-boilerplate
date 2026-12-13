@@ -42,7 +42,6 @@ export default class extends QuestHelper {
 
   onSuccess() {
     super.onSuccess();
-    this.oppositeQuest.failObjective("give-battery");
     game.dataEngine.addReputation("steel-rangers", 35);
   }
 

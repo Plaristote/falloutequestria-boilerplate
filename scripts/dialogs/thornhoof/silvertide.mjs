@@ -1,12 +1,14 @@
-import DialogHelper from "../helpers.mjs";
+import SiegeHub from "./siegeHub.mjs";
 import {isLaurieDead} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
-export default class extends DialogHelper {
+export default class extends SiegeHub {
   get caravanQuest() {
     return game.quests.getQuest("thornhoof/caravan");
   }
 
   getEntryPoint() {
+    if (this.isLieutenant)
+      return "entry";
     if (this.firstMeetingCheck())
       return "meeting/introduction";
     else if (!this.caravanQuest)
@@ -94,6 +96,8 @@ export default class extends DialogHelper {
   }
 
   entryText() {
+    if (this.isLieutenant)
+      return { textKey: "lieutenant/entry" };
     if (game.dataEngine.getReputation("thornhoof") > 100)
       return { textKey: "entry-liked" };
     return { textKey: "entry" };

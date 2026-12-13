@@ -1,0 +1,20 @@
+{
+  "quests": {
+    "thornhoof/battle": {
+      "title": "La bataille de Sabairain",
+      "description": "L'assaut contre le camp du Troupeau d'Or a commencé. Il n'y a plus de retour en arrière avant la fin. Trois tribus, trois camps, et une sortie uniquement après chaque chef.",
+      "stormhide": "Vaincre Stormhide",
+      "rout": "Disperser ce qui reste du Troupeau d'Or",
+      "desc-victory": "Le Troupeau d'Or est brisé.",
+      "highcrest": "Briser la ligne de Highcrest, dans le camp des Crinières Hautes",
+      "cinderjaw": "Vaincre Cinderjaw, dans le camp des Crinières Cendrées",
+      "desc-highcrest": "Les Crinières Hautes sont brisées. Leur camp est derrière vous.",
+      "desc-highcrest-yielded": "Highcrest a cédé le duel, et les Crinières Hautes se sont retirées avec leur honneur.",
+      "desc-cinderjaw": "Les Crinières Cendrées sont brisées.",
+      "captives-freed": "Les gardes tombent. Les captifs de Basalburg s'enfuient vers la route de Sabairain.",
+      "captive-executed": "Un cri monte des enclos d'esclaves. Quelqu'un vient d'y mourir.",
+      "duel-yielded": "Highcrest baisse son fusil. « Tu es le meilleur. Les Crinières Hautes ne trahissent pas leur parole : nous quittons ce champ. » Ses guerriers le suivent.",
+      "duel-killed": "Highcrest tombe. Les Crinières Hautes tiennent parole et quittent le champ."
+    }
+  }
+}

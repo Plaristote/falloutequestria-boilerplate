@@ -1,4 +1,5 @@
 import Terminal from "../terminal.mjs";
+import * as Lore from "../../quests/stable-103/sentinelLore.mjs";
 
 export default class extends Terminal {
   constructor(model) {
@@ -12,12 +13,23 @@ export default class extends Terminal {
     this.enabled = true;
   }
 
-  get rathianQuest() {
-    return game.quests.getQuest("stable-103/rathian");
+  get canBeUsed() {
+    return Lore.knowsAboutSentinel() || this.model.hasVariable("justHacked");
   }
 
-  get canBeUsed() {
-    return this.rathianQuest.hasVariable("knowsAboutSentinel");
+  get terminalDifficulty() {
+    return 3;
+  }
+
+  get hackable() {
+    return !Lore.knowsAboutSentinel();
+  }
+
+  onHackingSuccess() {
+    super.onHackingSuccess();
+    Lore.learnAboutSentinel();
+    this.model.setVariable("justHacked", 1);
+    level.initializeDialog(this.model, this.dialog);
   }
 
   get sprite() {

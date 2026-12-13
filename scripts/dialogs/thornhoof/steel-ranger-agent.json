@@ -46,6 +46,10 @@
         "leave": {
             "text": "leave"
         },
+        "rangers-arrived-reply": {
+            "state": "prompt",
+            "text": "rangers-arrived-reply"
+        },
         "report-lab-quest": {
             "availableHook": "canReportLabQuest",
             "state": "lab-quest/report",
@@ -141,6 +145,22 @@
             ],
             "hook": "prompt",
             "text": "prompt"
+        },
+        "rangers-arrived/battery-given": {
+            "answers": [
+                "rangers-arrived-reply"
+            ],
+            "hook": "onRangersCongratulated",
+            "mood": "smile",
+            "text": "rangers-arrived/battery-given"
+        },
+        "rangers-arrived/help": {
+            "answers": [
+                "rangers-arrived-reply"
+            ],
+            "hook": "onRangersCongratulated",
+            "mood": "smile",
+            "text": "rangers-arrived/help"
         },
         "steel-ranger-aknowledged": {
             "answers": [

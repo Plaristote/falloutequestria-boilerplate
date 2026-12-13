@@ -1,0 +1,13 @@
+{
+  "quests": {
+    "thornhoof/rangerColumn": {
+      "title": "The Iron Column",
+      "description": "Six Paladins are to march from the Steel Ranger bunker to Thornhoof. Their sergeant waits at the gate.",
+      "march": "Lead the Paladins to Thornhoof",
+      "desc-arrived": "The column reached Thornhoof. Paladins left standing: {{count}}.",
+      "desc-abandoned": "You left the column behind. It still reached Thornhoof. Paladins left standing: {{count}}.",
+      "desc-wiped-out": "None of the Paladins reached Thornhoof.",
+      "desc-cancelled": "The column was called off."
+    }
+  }
+}

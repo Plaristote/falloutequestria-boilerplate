@@ -1,3 +1,5 @@
+import * as Lore from "../quests/stable-103/sentinelLore.mjs";
+
 class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
@@ -8,7 +10,7 @@ class Dialog {
   }
 
   get rathianQuest() {
-    return game.quests.getQuest("stable-103/rathian");
+    return Lore.isRathianQuestStarted() ? Lore.getRathianQuest() : null;
   }
 
   getEntryPoint() {

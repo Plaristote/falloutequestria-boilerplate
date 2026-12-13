@@ -23,6 +23,12 @@
             ],
             "text": "already-resolved"
         },
+        "hacked/entry": {
+            "answers": [
+                "terminal-leave"
+            ],
+            "text": "hacked/entry"
+        },
         "not-yours/entry": {
             "answers": [
             ],

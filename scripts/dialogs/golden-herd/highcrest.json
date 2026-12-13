@@ -1,0 +1,43 @@
+{
+    "answers": {
+        "accept": {
+            "text": "accept",
+            "hook": "beginDuel",
+            "state": "accepted"
+        },
+        "decline": {
+            "text": "decline",
+            "state": "declined"
+        },
+        "leave": {
+            "text": "leave"
+        }
+    },
+    "entryPoint": "offer",
+    "states": {
+        "offer": {
+            "text": "offer",
+            "answers": [
+                "accept",
+                "decline"
+            ],
+            "mood": "neutral",
+            "hook": "offerText"
+        },
+        "accepted": {
+            "text": "accepted",
+            "answers": [
+                "leave"
+            ],
+            "mood": "cocky"
+        },
+        "declined": {
+            "text": "declined",
+            "answers": [
+                "leave"
+            ],
+            "mood": "dubious",
+            "hook": "declined"
+        }
+    }
+}

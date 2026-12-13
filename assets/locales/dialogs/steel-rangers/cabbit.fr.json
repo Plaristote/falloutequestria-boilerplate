@@ -29,7 +29,7 @@
             "report-thornhoof-device": "Je suis censé vous confier un appareil magique venant de Sabairain.",
             "thornhoof-device-ask-payment#2": "Et ma récompense ?",
             "thornhoof-device-leave": "Tout le plaisir est pour moi.",
-            "thornhoof-device/delivered": "Bien, les Anciens sont très impressionnés par ta contribution. Hoarforst a promis une assistance militaire à Sabairain en échange de cet appareil, et une unité de Paladins se prépare, en ce moment même, à rejoindre l'effort de guerre des bonnes gens de Sabairain. T'as fait une sacrément bonne action, aujourd'hui. Merci.",
+            "thornhoof-device/delivered": "Bien, les Anciens sont très satisfaits de ta contribution. Pour ce qui est de l'aide militaire dont parlait Hoarfrost, cette offre a été faite au conseil de Sabairain. C'est à l'Ancien de décider si des Paladins se mettront en marche. En tout cas, tu as rendu un fier service à l'ordre.",
             "thornhoof-device/entry": "<p>Une technologie venue de Sabairain ? Est-ce que Hoarfrost a finalement réussi à accomplir sa mission diplomatique ?</p>\n<p>Bon travail. Donne-moi l'appareil, je vais le faire suivre aux anciens.</p>",
             "thornhoof-device/payment-accepted": "D'accord, d'accord. Ca ne dépend pas de moi, mais je demanderai aux Anciens de te donner une compensation. Ce sont des types raisonnables, je suis sûr qu'ils paieront bien.",
             "thornhoof-device/payment-asked": "Éh beh. Tu manque pas de souffle, on peut le dire. Écoute, je veux pas être un connard, mais le bidule que tu transporte est bien trop dangereux pour t'être laissé. Ici, nous savons comment correctement le stocker et l'utiliser. Il y a peu de chance que ce soit ton cas. Maintenant, donne-moi ça avant que quelqu'un se blesse.",
@@ -39,7 +39,16 @@
             "thornhoof-shipment/entry": "Une livraison pour Sabairain ? J'imagine que c'est Scribe Hoarfrost qui en fait la requête ?\n<br><br>\nTu vas devoir me montrer un papier. Ou un holodisque. Ou un ordre gravé dans la roche, peu importe. Une preuve que c'est bien lui qui t'envoi ici.",
             "thornhoof-shipment/holodisk-given": "Ah ! Effectivement, ça vient de Scribe Hoarfrost, aucun doute là-dessus.<br><br>\nJe vais amener ça à mes supérieurs. Si tout est en ordre, nous chargerons les munitions dans la caravane. Tu peux attendre ici.",
             "thornhoof-shipment/no-holodisk": "Tu plaisantes ? T'avais un ordre signé d'un scribe, et tu l'as paumé ? Tu me prendrais pas un peu pour un jambon ?\n<br><br>\nÉcoute, je peux être sympa, mais je peux pas sortir une caisse de munitions juste parce qu'un poney me le demande gentiment. Sans preuve, c'est non. Désolé.",
-            "wait-for-thornhoof-shipment": "Ok, j'attends ici."
+            "wait-for-thornhoof-shipment": "Ok, j'attends ici.",
+            "ask-to-see-elder": "La Scribe Hoarfrost a promis des Paladins à Thornhoof. À qui dois-je en parler ?",
+            "follow-to-elder": "Menez-moi à lui.",
+            "see-elder-later": "Je vois. Plus tard, alors.",
+            "elder/summons": "Les Paladins, c'est l'affaire de l'Ancien. L'Ancien Ironquill peut vous recevoir dans la salle du conseil, si vous voulez.\n<br><br>\nLes armes restent à la porte, et vous ne sortez pas de cette salle tout seul. Sérieusement. Ne le faites pas.",
+            "elder/member": "C'est à l'Ancien d'en décider. Salle du conseil, troisième étage. Tu connais le chemin.",
+            "ask-about-squad": "À propos de l'escouade que vous avez perdue…",
+            "join/briefing": "Trois Paladins, envoyés dans les Ruines de la Capitale pour récupérer quelque chose qui émettait un signal inconnu.\n<br><br>\nVa au Sud-Ouest, et rapporte chacune de leurs plaques d'identification.",
+            "give-plaques": "J'ai trouvé vos Rangers disparus. Voici leurs plaques.",
+            "join/accepted": "<i>Cabbit contemple longuement les plaques.</i>\n<br><br>\nAlors ils sont vraiment morts… on s'y attendait tousm, mais quand même.\n<br><br>\nComment t'as réussi à pister leur trace et à revenir de là ou nos Paladins eux-mêmes ne sont pas revenus ? Je veux pas t'alamer, mais je crois que l'Ancien s'attendait pas à ce que tu revienne. En tout cas, pas vivant. On prend pas vraiment de recrues, chez nous, et cette mission avait tout l'air d'une mauvaise blague, selon moi. Tant pis pour l'Ancien. T'es l'un des nôtres, maintenant. Bienvenue chez les Steel Rangers, Initié."
         }
     }
 }

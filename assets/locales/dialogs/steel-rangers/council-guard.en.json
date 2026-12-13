@@ -1,0 +1,13 @@
+{
+    "dialogs": {
+        "steel-rangers/council-guard": {
+            "entry": "The Elder is done with you. We'll walk you out, and you get your things back at the door.",
+            "accept": "Lead the way.",
+            "refuse": "I'm not leaving yet.",
+            "refused": "That wasn't a question. Walk, or be carried.",
+            "attack": "[Attack] Come and carry me, then.",
+            "idle": "Keep it short. I'm on duty.",
+            "leave": "[Leave]"
+        }
+    }
+}

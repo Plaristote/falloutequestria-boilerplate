@@ -1,3 +1,4 @@
+import {requireQuest, QuestFlags} from "../../quests/helpers.mjs";
 import ThornhoofCaravanComponent from "./thornhoof-caravan-leader.mjs";
 import {isShadowPonySourceRemoved} from "../../quests/cristal-den/ghoulExpedition.mjs";
 
@@ -162,8 +163,8 @@ export default class extends ThornhoofCaravanComponent {
 
   startGhoulExpeditionQuestForReal() {
     game.unsetVariable("expeditionDebriefPending");
-    if (!game.quests.getQuest("cristal-den/ghoulExpedition"))
-      game.quests.addQuest("cristal-den/ghoulExpedition");
+    // Unhides the quest if a kill or a clue had already created it
+    requireQuest("cristal-den/ghoulExpedition", QuestFlags.NormalQuest);
   }
 
   // --- Reporting the threat as dealt with ---

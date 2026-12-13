@@ -71,7 +71,7 @@
             "fight-quest/accepted": "You'll be paid for your troubles, of course. I expect you to find the culprits and bring them to justice. Do not kill them: that would only increase tensions. Go and talk to Silvertide if you want more details.",
             "fight-quest/hideout-brought": "By Celestia… you really brought them here willingly ? It's excellent news, and will surely serve as a token of their good faith. I hope you understand, this could calm or ignite the whole town depending on how we handle it.",
             "fight-quest/hideout-cleared": "Well. It didn't turn out so well. I don't know where they got it from, but the kids were armed. They fired at the milita, and the milita fired back.<br>\nOn one hoof, I guess the situation is solved. On the other hoof, this is going to increase tensions between locals and refugees. Pity we didn't see this coming.",
-            "fight-quest/hideout-grabbed": "<i>Leaf comes back, with the fugitive and a couple milita at his side.</i>\n<br><br>\nYour information was on point. The militia dragged them out of that cave. It was quite a spectacle for the town.<br>\nNow the question is what to do with them. I believe you've looked into this thorougly, traveler. Now, let's see what we ought to do with them.",
+            "fight-quest/hideout-grabbed": "<i>Leaf comes back, with the fugitive and a couple milita at her side.</i>\n<br><br>\nYour information was on point. The militia dragged them out of that cave. It was quite a spectacle for the town.<br>\nNow the question is what to do with them. I believe you've looked into this thorougly, traveler. Now, let's see what we ought to do with them.",
             "fight-quest/increase-reward": "I'm happy to help, but considering the risks I went through, I find the reward a bit light.",
             "fight-quest/intro": "You've proven resourceful so far. I think I may have another task fit for your skillset.<br>\nNot long ago, there was an altercation between refugees and locals at the tavern. One of the local died, and the incriminated refugees have vanished.",
             "fight-quest/judgement/alt-1": "Everypony should work anyway. I'm sure this will be satisfying to the refugees, but the citizens of Thornoof will probably see this as a half-assed job from our part.",
@@ -115,7 +115,10 @@
             "leave-entry": "Just going through.",
             "prompt-leave": "I'll be in touch if I find anything else.",
             "quest-intro-continue": "I see.",
-            "quest-intro-question-housing": "Wait, the people living under tents ? That's what you call housing ?"
+            "quest-intro-question-housing": "Wait, the people living under tents ? That's what you call housing ?",
+            "rangers/leaf-answer": "I only did what was needed.",
+            "rangers/thanks": "<p>I have seen the Paladins in the streets. I do not know how you did it, but you brought the Steel Rangers to our walls, and you have my thanks.</p>\n<p>The institution needs its rules, and I will defend them to the last. But on a day like this one, I am glad someone took the initiative when the council could only talk.</p>",
+            "rangers/thanks-battery": "<p>I have seen the Paladins in the streets. So that is what became of the battery… and of your errand.</p>\n<p>I want to thank you. Truly. The council spent weeks arguing in circles while the Golden Herd's camp grew, and not one of us dared to do what you did. I know what it cost, and I know that the more rigid among us, Scroll first of all, will never forgive it.</p>\n<p>The institution needs its rules, and I will defend them to the last: a republic that bends every law when it is convenient does not stay a republic for long. But rules are made for ordinary days. On a day like this one, I am glad someone took the initiative and made a pragmatic decision when the council could not.</p>"
         }
     }
 }

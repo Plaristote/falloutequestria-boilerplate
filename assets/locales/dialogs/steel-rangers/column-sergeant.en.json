@@ -1,0 +1,9 @@
+{
+    "dialogs": {
+        "steel-rangers/column-sergeant": {
+            "entry": "Six of us, and the Elder says you know the road. The Herd has war parties out between here and Thornhoof, so expect one.\n<br><br>\nStay with the column. If you slip away mid-fight, we push on without you, and we bury more of ours for it.",
+            "march": "Let's march.",
+            "wait": "Not yet."
+        }
+    }
+}

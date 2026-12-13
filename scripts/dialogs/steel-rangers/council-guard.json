@@ -1,0 +1,43 @@
+{
+    "answers": {
+        "accept": {
+            "text": "accept",
+            "hook": "acceptEscort",
+            "availableHook": "isVisiting"
+        },
+        "refuse": {
+            "text": "refuse",
+            "state": "refused",
+            "availableHook": "isVisiting"
+        },
+        "attack": {
+            "text": "attack",
+            "hook": "attack"
+        },
+        "leave": {
+            "text": "leave",
+            "availableHook": "!isVisiting"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "text": "entry",
+            "answers": [
+                "accept",
+                "refuse",
+                "leave"
+            ],
+            "mood": "neutral",
+            "hook": "entryText"
+        },
+        "refused": {
+            "text": "refused",
+            "answers": [
+                "accept",
+                "attack"
+            ],
+            "mood": "angry"
+        }
+    }
+}

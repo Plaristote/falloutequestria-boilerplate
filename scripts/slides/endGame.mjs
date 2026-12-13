@@ -1,5 +1,10 @@
 import getStableSlides from "./stable103.mjs";
 import getJunkvilleSlides from "./junkville.mjs";
+import getCristalDenSlides from "./cristalDen.mjs";
+import getHillburrowSlides from "./hillburrow.mjs";
+import getGoldenHerdSlides from "./goldenHerd.mjs";
+import getFederationSlides from "./federation.mjs";
+import getDarkMagicSlides from "./darkMagic.mjs";
 
 export default function() {
   console.log("DEBUG: MAKE END GAME SLIDES CALLED");
@@ -15,7 +20,12 @@ export default function() {
       duration: 2700
     },
     ...getStableSlides(),
-    ...getJunkvilleSlides()
+    ...getJunkvilleSlides(),
+    ...getCristalDenSlides(),
+    ...getHillburrowSlides(),
+    ...getGoldenHerdSlides(),
+    ...getFederationSlides(),
+    ...getDarkMagicSlides()
   ];
 
   result.forEach(slide => {

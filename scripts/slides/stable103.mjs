@@ -1,15 +1,21 @@
 import getRathianFate from "./rathian.mjs";
 import {SentinelOutcome} from "../characters/rathian/flags.mjs";
+import * as Lore from "../quests/stable-103/sentinelLore.mjs";
 
+// Without the Rathian quest there is no Sentinel plot to tell, unless the game ended on it anyway:
+// the Golden Herd fell before the Device came home (Rathian takes Sentinel, or the player wiped it out)
 function rathianDiedBeforeSentinelPlotline() {
-  return !game.quests.hasQuest("stable-103/rathian") && game.getVariable("gameEnding") != "stable-hostile";
+  const ending = game.getVariable("gameEnding");
+
+  return !Lore.isRathianQuestStarted()
+      && !["stable-hostile", "sentinel-rathian", "sentinel-destroyed"].includes(ending);
 }
 
 function getStableEndingState() {
   const celestialDevice = game.quests.getQuest("celestialDevice");
   const rathianQuest = game.quests.getQuest("stable-103/rathian");
   const gameEnding = game.getVariable("gameEnding", null);
-  const sentinelOutcome = rathianQuest ? rathianQuest.getVariable("sentinelOutcome", 0) : 0;
+  const sentinelOutcome = Lore.sentinelOutcome();
   const rathianFate = getRathianFate(rathianQuest);
   const rathianClaimedSentinel = sentinelOutcome === SentinelOutcome.AppliedToRathian;
   const overmareAlive = game.getVariable("overmareDead", 0) == 0;
@@ -22,6 +28,7 @@ function getStableEndingState() {
 
   return {
     gameEnding,
+    rathianQuestStarted: Lore.isRathianQuestStarted(),
     celestialDevice: celestialDevice.completed,
     sentinelOutcome,
     rathianFate,
@@ -39,20 +46,35 @@ function getStableSentinelSlides(state) {
     "sentinel-player": state.overmareAlive
       ? "Sentinel woke, and chose to answer to you. The Overmare stepped aside, whatever she truly felt about it kept carefully to herself, and an army built for a purpose nopony alive still remembered finally had somepony to serve."
       : "Sentinel woke to a master who'd taken it by force. Whatever it was originally built to become was yours to decide now, with nopony left who remembered it any other way.",
-    "sentinel-rathian": "Sentinel woke for the first time in centuries. Under the command of Rathian, it conqueered the Crystal Wasteland, and helped him build an authoritarian state.",
+    "sentinel-rathian": "Sentinel woke for the first time in centuries. Under the command of Rathian, it conquered the Crystal Wasteland, and helped him build an authoritarian state.",
     "sentinel-destroyed": "Sentinel was gone, and with it, any hope - or threat - of the old world ever coming back to claim the Crystal Wasteland. For better or for worse, its long forgotten promises are never to be fulfilled."
   };
   const subtitle = texts[state.gameEnding];
+  const slides = [];
 
+  // The player never went looking for Rathian: nothing told them he knew about Sentinel
+  if (state.gameEnding === "sentinel-rathian" && !state.rathianQuestStarted) {
+    slides.push({
+      image,
+      subtitle: "One day, Rathian came to Stable 103. He knew what the Overmares had kept hidden for a century: a security system called Sentinel, asleep beneath the Stable. It answered to him. Robots rose from the underground, took the corridors, the reactor and the Overmare's office, and the Stable was his before anypony had finished sounding the alarm.",
+      duration: 14000
+    });
+  }
   if (subtitle != undefined)
-    return [{ image, subtitle, duration: 8000 }];
-  return [];
+    slides.push({ image, subtitle, duration: 8000 });
+  return slides;
 }
 
 function getStableOvermareSlides(state) {
   const image = "http://leponeyblanc.fr//media/uploads/news/5d90938b505c1.jpg"; // TODO: replace with Overmare art
   let subtitle;
 
+  if (state.gameEnding === "sentinel-rathian") {
+    subtitle = state.overmareAlive
+      ? "Rathian's first decree stripped the Overmare of her post. Stable 103 was reorganized under his rule: its engineers, its reserves and its dwellers were put to work for the New Crystal Empire."
+      : "With the Overmare gone, nopony stood between Rathian and Stable 103. He reorganized it under his rule, and its engineers, its reserves and its dwellers were put to work for the New Crystal Empire.";
+    return [{ image, subtitle, duration: 9000 }];
+  }
   if (state.overmareAlive) {
     switch (state.gameEnding) {
       case "sentinel-overmare":
@@ -84,7 +106,7 @@ function getStableFutureSlides(state) {
     case "sentinel-rathian":
       return [{
         image,
-        subtitle: "With Sentinel's power, Rathian founded the New Crystal Empire. The Steel Rangers accepted the new statu-quo and joined the empire: they stopped hoarding what they knew and started teaching it. Within a few years, schools opened in settlements that had never seen one; within a decade, apprentices who'd once scavenged for scrap were fixing generators, filtering water, printing books. None of it came free - Rathian's word was law, and Sentinel's patrols made sure everypony remembered it - but for a wasteland that had spent generations losing knowledge instead of gaining it, order paid for with obedience was, for many ponies, still worth the price.",
+        subtitle: "With Sentinel's power, Rathian founded the New Crystal Empire. The Steel Rangers accepted the new status quo and joined the empire: they stopped hoarding what they knew and started teaching it. Within a few years, schools opened in settlements that had never seen one; within a decade, apprentices who'd once scavenged for scrap were fixing generators, filtering water, printing books. None of it came free - Rathian's word was law, and Sentinel's patrols made sure everypony remembered it - but for a wasteland that had spent generations losing knowledge instead of gaining it, order paid for with obedience was, for many ponies, still worth the price.",
         duration: 20000
       }];
 
@@ -105,11 +127,18 @@ function getStableFutureSlides(state) {
       }
       return [{
         image,
-        subtitle: "What became of Sentinel, and of you, was never fully written down - not in any account that survived, at least. Rumors travelled faster and further than facts ever could: a protector, a warlord, a ghost story told to frighten foals, depending on who was doing the telling, and how far from Stable 103 they lived. Whatever you built with Sentinel at your side, only you would ever really know the whole of it.",
-        duration: 11000
+        subtitle: "You did not replace the Crystal Wasteland's towns. You bound them: with Sentinel as its shield, you founded the Crystal Federation, a council in which each member kept its own laws and its own ponies. Whoever joined, and whoever refused, was a matter of what you had done for them. Rumors travelled faster than facts about the rest: a protector, a warlord, a ghost story told to frighten foals, depending on who was telling it, and how far from Stable 103 they lived.",
+        duration: 14000
       }];
 
     case "sentinel-destroyed":
+      if (state.overmareAlive) {
+        return [{
+          image,
+          subtitle: "Stable 103 never learned how close Sentinel had come to waking. It was gone before the Overmare could decide what to do with it, and the door stayed shut, as it always had.",
+          duration: 8000
+        }];
+      }
       return [{
         image,
         subtitle: "Without Sentinel, and without the Overmare who might have decided its fate, Stable 103 fell to whoever could hold onto her office next. The door survived. What waited behind it, from then on, was up to whichever Overmare came after her.",

@@ -1,0 +1,207 @@
+{
+    "answers": {
+        "about-search": {
+            "text": "about-search",
+            "state": "search",
+            "availableHook": "canTalkSearch"
+        },
+        "about-charge": {
+            "text": "about-charge",
+            "state": "charge",
+            "availableHook": "canTalkCharge"
+        },
+        "about-levy": {
+            "text": "about-levy",
+            "state": "levy",
+            "availableHook": "canTalkLevy"
+        },
+        "leave": {
+            "text": "leave"
+        },
+        "back": {
+            "text": "back",
+            "state": "entry-again"
+        },
+        "repair": {
+            "text": "repair",
+            "state": "repaired",
+            "availableHook": "canRepair"
+        },
+        "give-parts": {
+            "text": "give-parts",
+            "state": "repaired",
+            "availableHook": "canGiveParts"
+        },
+        "give-stone": {
+            "text": "give-stone",
+            "state": "stone-given",
+            "availableHook": "canGiveStone"
+        },
+        "report-bearings": {
+            "text": "report-bearings",
+            "state": "camp-plotted",
+            "availableHook": "canReportBearings"
+        },
+        "tell-camp": {
+            "text": "tell-camp",
+            "state": "camp-told",
+            "availableHook": "canTellCamp"
+        },
+        "pick-frost": {
+            "text": "pick-frost",
+            "state": "confirm-frost"
+        },
+        "pick-lullaby": {
+            "text": "pick-lullaby",
+            "state": "confirm-lullaby",
+            "availableHook": "canChargeLullaby"
+        },
+        "pick-mend": {
+            "text": "pick-mend",
+            "state": "confirm-mend",
+            "availableHook": "canChargeMend"
+        },
+        "confirm-frost": {
+            "text": "confirm",
+            "state": "charged",
+            "hook": "chargeFrost"
+        },
+        "confirm-lullaby": {
+            "text": "confirm",
+            "state": "charged",
+            "hook": "chargeLullaby"
+        },
+        "confirm-mend": {
+            "text": "confirm",
+            "state": "charged",
+            "hook": "chargeMend"
+        },
+        "not-yet": {
+            "text": "not-yet",
+            "state": "charge"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "text": "entry",
+            "answers": [
+                "about-search",
+                "about-charge",
+                "about-levy",
+                "leave"
+            ],
+            "mood": "neutral",
+            "hook": "entryText"
+        },
+        "entry-again": {
+            "text": "entry",
+            "answers": [
+                "about-search",
+                "about-charge",
+                "about-levy",
+                "leave"
+            ],
+            "mood": "neutral"
+        },
+        "search": {
+            "text": "search",
+            "answers": [
+                "repair",
+                "give-parts",
+                "give-stone",
+                "report-bearings",
+                "tell-camp",
+                "back"
+            ],
+            "mood": "neutral"
+        },
+        "repaired": {
+            "text": "repaired",
+            "answers": [
+                "give-stone",
+                "back"
+            ],
+            "mood": "smile",
+            "hook": "repair"
+        },
+        "stone-given": {
+            "text": "stone-given",
+            "answers": [
+                "repair",
+                "give-parts",
+                "back"
+            ],
+            "mood": "smile",
+            "hook": "giveStone"
+        },
+        "camp-plotted": {
+            "text": "camp-plotted",
+            "answers": [
+                "back",
+                "leave"
+            ],
+            "mood": "smile",
+            "hook": "plotCamp"
+        },
+        "camp-told": {
+            "text": "camp-told",
+            "answers": [
+                "back",
+                "leave"
+            ],
+            "mood": "dubious",
+            "hook": "tellCamp"
+        },
+        "charge": {
+            "text": "charge",
+            "answers": [
+                "pick-frost",
+                "pick-lullaby",
+                "pick-mend",
+                "back"
+            ],
+            "mood": "neutral"
+        },
+        "confirm-frost": {
+            "text": "about-frost",
+            "answers": [
+                "confirm-frost",
+                "not-yet"
+            ],
+            "mood": "neutral"
+        },
+        "confirm-lullaby": {
+            "text": "about-lullaby",
+            "answers": [
+                "confirm-lullaby",
+                "not-yet"
+            ],
+            "mood": "neutral"
+        },
+        "confirm-mend": {
+            "text": "about-mend",
+            "answers": [
+                "confirm-mend",
+                "not-yet"
+            ],
+            "mood": "sad"
+        },
+        "charged": {
+            "text": "charged",
+            "answers": [
+                "back",
+                "leave"
+            ],
+            "mood": "smile"
+        },
+        "levy": {
+            "text": "levy",
+            "answers": [
+                "back",
+                "leave"
+            ],
+            "mood": "neutral"
+        }
+    }
+}

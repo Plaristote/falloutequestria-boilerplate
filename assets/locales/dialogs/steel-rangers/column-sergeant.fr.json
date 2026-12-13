@@ -1,0 +1,9 @@
+{
+    "dialogs": {
+        "steel-rangers/column-sergeant": {
+            "entry": "Nous sommes six, et l'Ancien dit que vous connaissez la route. Le Troupeau a des bandes de guerre entre ici et Thornhoof, attendez-vous à en croiser une.\n<br><br>\nRestez avec la colonne. Si vous filez en plein combat, nous continuerons sans vous, et nous enterrerons davantage des nôtres.",
+            "march": "En marche.",
+            "wait": "Pas encore."
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "dialogs": {
+        "golden-herd/highcrest": {
+            "offer": "<p>You have broken my line and walked through my ridge, and I haven't seen a pony yet who did it without fear. I will not have my warriors die for a chief's roof which is not mine, nor yours for a town which doesn't deserve them.</p><p>Varka told us of you, and had no complaint to make. That counts. So here is how the Tall Manes settle a quarrel : you and I, in the open, one against one, until one of us yields. If you win, we leave this field with our weapons, and none of us will stand in your way. If I win, you leave with nothing.</p>",
+            "offer-again": "Have you changed your mind ? One against one, in the open. The offer still stands.",
+            "accept": "[Accept the duel] One against one. Let's settle this.",
+            "decline": "No. This ends the way battles end.",
+            "accepted": "Then let nopony touch us. Whoever lifts a weapon against either of us breaks the word of the Tall Manes.\n<br><br>\nCome. Show me what you are worth.",
+            "declined": "Then it ends with blood. A pity. I would have enjoyed knowing you.",
+            "leave": "<i>[Leave]</i>"
+        }
+    }
+}

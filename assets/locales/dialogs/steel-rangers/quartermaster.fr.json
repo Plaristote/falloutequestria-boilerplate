@@ -1,0 +1,11 @@
+{
+    "dialogs": {
+        "steel-rangers/quartermaster": {
+            "entry": "Rivet, intendant. Rien ne quitte ces étagères sans la parole de l'Ancien.",
+            "entry-promised": "Alors c'est vous. L'Ancien m'a fait prévenir.",
+            "ask-armor": "Je viens chercher mon armure assistée.",
+            "given": "La voici. Traitez-la mieux que vous ne vous traitez.\n<br><br>\n<i>[Vous recevez une armure assistée]</i>",
+            "leave": "[Partir]"
+        }
+    }
+}

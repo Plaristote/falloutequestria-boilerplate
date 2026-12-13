@@ -1,0 +1,265 @@
+{
+    "answers": {
+        "leave": {
+            "text": "leave"
+        },
+        "thornhoof-council/ask-armor": {
+            "hook": "askForArmor",
+            "state": "thornhoof-council/armor-join",
+            "text": "thornhoof-council/ask-armor"
+        },
+        "thornhoof-council/ask-who": {
+            "availableHook": "canAskWho",
+            "hook": "askedWho",
+            "state": "thornhoof-council/who",
+            "text": "ask-who"
+        },
+        "thornhoof-council/disapproved": {
+            "availableHook": "canTalkAboutCouncil",
+            "hook": "admitDisapproval",
+            "state": "thornhoof-council/refused",
+            "text": "thornhoof-council/disapproved"
+        },
+        "thornhoof-council/farmers": {
+            "availableHook": "canArgueFarmers",
+            "hook": "argueFarmers",
+            "state": "thornhoof-council/plea-accepted",
+            "text": "thornhoof-council/farmers"
+        },
+        "thornhoof-council/hoarfrost-assassin": {
+            "availableHook": "canReportHoarfrostDeath",
+            "hook": "blameAssassin",
+            "state": "thornhoof-council/assassin-heard",
+            "text": "thornhoof-council/hoarfrost-assassin"
+        },
+        "thornhoof-council/hoarfrost-unknown": {
+            "availableHook": "canReportHoarfrostDeath",
+            "hook": "reportHoarfrostDeath",
+            "state": "thornhoof-council/death-heard",
+            "text": "thornhoof-council/hoarfrost-unknown"
+        },
+        "thornhoof-council/hoarfrost-well": {
+            "availableHook": "canSayHoarfrostIsWell",
+            "hook": "sayHoarfrostIsWell",
+            "state": "thornhoof-council/hoarfrost-well",
+            "text": "thornhoof-council/hoarfrost-well"
+        },
+        "thornhoof-council/join-accept": {
+            "hook": "acceptJoining",
+            "state": "thornhoof-council/join-accepted",
+            "text": "thornhoof-council/join-accept"
+        },
+        "thornhoof-council/join-decline": {
+            "state": "thornhoof-council/refused",
+            "text": "thornhoof-council/join-decline"
+        },
+        "thornhoof-council/leave": {
+            "hook": "endAudience",
+            "text": "leave"
+        },
+        "thornhoof-council/lie": {
+            "availableHook": "canTalkAboutCouncil",
+            "hook": "tellLie",
+            "state": "thornhoof-council/lie-refused",
+            "text": "thornhoof-council/lie"
+        },
+        "thornhoof-council/next-target": {
+            "availableHook": "canArgueNextTarget",
+            "hook": "argueNextTarget",
+            "state": "thornhoof-council/target-heard",
+            "text": "thornhoof-council/next-target"
+        },
+        "thornhoof-council/no-money": {
+            "hook": "declineReward",
+            "state": "thornhoof-council/reward-honor",
+            "text": "thornhoof-council/no-money"
+        },
+        "thornhoof-council/nothing-more": {
+            "hook": "giveUp",
+            "state": "thornhoof-council/refused",
+            "text": "thornhoof-council/nothing-more"
+        },
+        "thornhoof-council/take-caps": {
+            "hook": "takeCaps",
+            "state": "thornhoof-council/reward-caps",
+            "text": "thornhoof-council/take-caps"
+        }
+    },
+    "entryPoint": "idle",
+    "states": {
+        "idle": {
+            "answers": [
+                "leave"
+            ],
+            "hook": "idleText",
+            "mood": "neutral",
+            "text": "idle"
+        },
+        "thornhoof-council/armor-join": {
+            "answers": [
+                "thornhoof-council/join-accept",
+                "thornhoof-council/join-decline"
+            ],
+            "mood": "dubious",
+            "text": "thornhoof-council/armor-join"
+        },
+        "thornhoof-council/armor-member": {
+            "answers": [
+                "thornhoof-council/leave"
+            ],
+            "mood": "smile",
+            "text": "thornhoof-council/armor-member"
+        },
+        "thornhoof-council/assassin-heard": {
+            "answers": [
+                "thornhoof-council/hoarfrost-well",
+                "thornhoof-council/hoarfrost-assassin",
+                "thornhoof-council/hoarfrost-unknown",
+                "thornhoof-council/lie",
+                "thornhoof-council/disapproved",
+                "thornhoof-council/next-target",
+                "thornhoof-council/farmers",
+                "thornhoof-council/ask-who",
+                "thornhoof-council/nothing-more"
+            ],
+            "mood": "angry",
+            "text": "thornhoof-council/assassin-heard"
+        },
+        "thornhoof-council/death-heard": {
+            "answers": [
+                "thornhoof-council/hoarfrost-well",
+                "thornhoof-council/hoarfrost-assassin",
+                "thornhoof-council/hoarfrost-unknown",
+                "thornhoof-council/lie",
+                "thornhoof-council/disapproved",
+                "thornhoof-council/next-target",
+                "thornhoof-council/farmers",
+                "thornhoof-council/ask-who",
+                "thornhoof-council/nothing-more"
+            ],
+            "mood": "neutral",
+            "text": "thornhoof-council/death-heard"
+        },
+        "thornhoof-council/entry": {
+            "answers": [
+                "thornhoof-council/hoarfrost-well",
+                "thornhoof-council/hoarfrost-assassin",
+                "thornhoof-council/hoarfrost-unknown",
+                "thornhoof-council/lie",
+                "thornhoof-council/disapproved",
+                "thornhoof-council/next-target",
+                "thornhoof-council/farmers",
+                "thornhoof-council/ask-who",
+                "thornhoof-council/nothing-more"
+            ],
+            "hook": "entryText",
+            "mood": "neutral",
+            "text": "thornhoof-council/entry"
+        },
+        "thornhoof-council/hoarfrost-well": {
+            "answers": [
+                "thornhoof-council/hoarfrost-well",
+                "thornhoof-council/hoarfrost-assassin",
+                "thornhoof-council/hoarfrost-unknown",
+                "thornhoof-council/lie",
+                "thornhoof-council/disapproved",
+                "thornhoof-council/next-target",
+                "thornhoof-council/farmers",
+                "thornhoof-council/ask-who",
+                "thornhoof-council/nothing-more"
+            ],
+            "mood": "neutral",
+            "text": "thornhoof-council/hoarfrost-well-reply"
+        },
+        "thornhoof-council/join-accepted": {
+            "answers": [
+                "thornhoof-council/leave"
+            ],
+            "mood": "neutral",
+            "text": "thornhoof-council/join-accepted"
+        },
+        "thornhoof-council/lie-accepted": {
+            "answers": [
+                "thornhoof-council/leave"
+            ],
+            "mood": "dubious",
+            "text": "thornhoof-council/lie-accepted"
+        },
+        "thornhoof-council/lie-refused": {
+            "answers": [
+                "thornhoof-council/hoarfrost-well",
+                "thornhoof-council/hoarfrost-assassin",
+                "thornhoof-council/hoarfrost-unknown",
+                "thornhoof-council/lie",
+                "thornhoof-council/disapproved",
+                "thornhoof-council/next-target",
+                "thornhoof-council/farmers",
+                "thornhoof-council/ask-who",
+                "thornhoof-council/nothing-more"
+            ],
+            "mood": "angry",
+            "text": "thornhoof-council/lie-refused"
+        },
+        "thornhoof-council/plea-accepted": {
+            "answers": [
+                "thornhoof-council/leave"
+            ],
+            "mood": "neutral",
+            "text": "thornhoof-council/plea-accepted"
+        },
+        "thornhoof-council/refused": {
+            "answers": [
+                "thornhoof-council/take-caps",
+                "thornhoof-council/no-money",
+                "thornhoof-council/ask-armor"
+            ],
+            "hook": "refusedText",
+            "mood": "neutral",
+            "text": "thornhoof-council/refused"
+        },
+        "thornhoof-council/reward-caps": {
+            "answers": [
+                "thornhoof-council/leave"
+            ],
+            "mood": "neutral",
+            "text": "thornhoof-council/reward-caps"
+        },
+        "thornhoof-council/reward-honor": {
+            "answers": [
+                "thornhoof-council/leave"
+            ],
+            "mood": "smile",
+            "text": "thornhoof-council/reward-honor"
+        },
+        "thornhoof-council/target-heard": {
+            "answers": [
+                "thornhoof-council/hoarfrost-well",
+                "thornhoof-council/hoarfrost-assassin",
+                "thornhoof-council/hoarfrost-unknown",
+                "thornhoof-council/lie",
+                "thornhoof-council/disapproved",
+                "thornhoof-council/next-target",
+                "thornhoof-council/farmers",
+                "thornhoof-council/ask-who",
+                "thornhoof-council/nothing-more"
+            ],
+            "mood": "neutral",
+            "text": "thornhoof-council/target-heard"
+        },
+        "thornhoof-council/who": {
+            "answers": [
+                "thornhoof-council/hoarfrost-well",
+                "thornhoof-council/hoarfrost-assassin",
+                "thornhoof-council/hoarfrost-unknown",
+                "thornhoof-council/lie",
+                "thornhoof-council/disapproved",
+                "thornhoof-council/next-target",
+                "thornhoof-council/farmers",
+                "thornhoof-council/ask-who",
+                "thornhoof-council/nothing-more"
+            ],
+            "mood": "neutral",
+            "text": "who"
+        }
+    }
+}

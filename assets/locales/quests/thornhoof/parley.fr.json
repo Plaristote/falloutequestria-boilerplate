@@ -1,0 +1,15 @@
+{
+  "quests": {
+    "thornhoof/parley": {
+      "title": "Les termes avant le sang",
+      "description": "Les trois chefs du Troupeau d'Or entendront un argument chacun. Si les trois cèdent, le Troupeau s'en va.",
+      "highcrest": "Convaincre Highcrest des Crinières Hautes",
+      "cinderjaw": "Convaincre Cinderjaw des Crinières Cendrées",
+      "stormhide": "Convaincre Stormhide des Crinières Vertes",
+      "desc-agreed": "Les chefs ont accepté. Le Troupeau d'Or quitte les Terres Désolées.",
+      "desc-refused-highcrest": "Highcrest a refusé, et la discussion s'est terminée. Il ne reste que la bataille.",
+      "desc-refused-cinderjaw": "Cinderjaw a refusé, et la discussion s'est terminée. Il ne reste que la bataille.",
+      "desc-refused-stormhide": "Stormhide a refusé, et la discussion s'est terminée. Il ne reste que la bataille."
+    }
+  }
+}

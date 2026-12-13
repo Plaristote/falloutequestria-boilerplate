@@ -1,0 +1,20 @@
+{
+  "quests": {
+    "thornhoof/battle": {
+      "title": "The Battle of Thornhoof",
+      "description": "The assault on the Golden Herd's camp has begun. There is no turning back until it is over. Three tribes, three camps, and a way out only past each chief.",
+      "stormhide": "Defeat Stormhide",
+      "rout": "Break what is left of the Golden Herd",
+      "desc-victory": "The Golden Herd is broken.",
+      "highcrest": "Break Highcrest's line, in the camp of the Tall Manes",
+      "cinderjaw": "Defeat Cinderjaw, in the camp of the Ashed Manes",
+      "desc-highcrest": "The Tall Manes are broken. Their camp lies behind.",
+      "desc-highcrest-yielded": "Highcrest yielded the duel, and the Tall Manes withdrew with their honor.",
+      "desc-cinderjaw": "The Ashed Manes are broken.",
+      "captives-freed": "The guards fall. The captives from Basalburg run for the road to Thornhoof.",
+      "captive-executed": "A scream carries from the slave pens. Somepony just died there.",
+      "duel-yielded": "Highcrest lowers his rifle. \"You are the better pony. The Tall Manes do not break their word: we are leaving this field.\" His warriors follow him out.",
+      "duel-killed": "Highcrest falls. The Tall Manes keep their word, and leave the field."
+    }
+  }
+}

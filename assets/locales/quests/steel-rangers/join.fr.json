@@ -1,0 +1,11 @@
+{
+  "quests": {
+    "steel-rangers/join": {
+      "title": "Les plaques perdues",
+      "find-ranger-plaques": "Chercher les Rangers disparus dans les ruines de la Capitale",
+      "find-plaques": "Récupérer les plaques d'identification ({{currentCount}}/{{count}})",
+      "bring-to-cabbit": "Rapporter les plaques à Cabbit",
+      "description": "D'après Cabbit, les Steel Rangers ont perdu une escouade de trois soldats lors d'une mission de récupération dans les Ruines de la Capitale. Rapporter leurs plaques d'identification te vaudrait une place parmi eux, au grade d'Initié."
+    }
+  }
+}

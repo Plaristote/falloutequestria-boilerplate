@@ -1,0 +1,24 @@
+{
+  "quests": {
+    "thornhoof/besiegedWalls": {
+      "title": "The Siege of Thornhoof",
+      "description": "The Golden Herd is besieging Thornhoof. The Council of Guardians has to decide how the town will answer, and Silvertide wants you there when it does.",
+      "go-to-council-room": "Attend the council meeting at the town hall",
+      "talk-to-beryl": "Speak with Beryl",
+      "talk-to-scribe": "Speak with Scribe Hoarfrost",
+      "talk-to-emissary": "Speak with the Golden Herd's emissary",
+      "talk-to-leaf": "Speak with Councilmare Rime Leaf",
+      "talk-to-scroll": "Speak with Vellum Scroll",
+      "locate-herd": "Find the Golden Herd's camp",
+      "gather-forces": "Gather enough fighters for an assault",
+      "battle": "Win the battle of Thornhoof",
+      "desc-council-offices": "The council members have more to say in private. Silvertide can tell you where the siege stands.",
+      "desc-camp-located": "The location of the Golden Herd's camp is known.",
+      "desc-forces-ready": "Thornhoof has the fighters it needs to attack.",
+      "desc-no-rangers": "No reinforcements are coming. The militia will have to do.",
+      "desc-battle": "The assault on the Golden Herd has begun.",
+      "desc-victory": "The Golden Herd has been defeated. Thornhoof is free.",
+      "desc-retreat": "The Golden Herd agreed to leave. Thornhoof is free."
+    }
+  }
+}

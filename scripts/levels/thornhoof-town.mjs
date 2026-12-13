@@ -11,4 +11,8 @@ export default class extends LevelBase {
     super.onLoaded();
     this.hiddenRefugees.onLevelLoaded("thornhoof-town");
   }
+
+  get interiorAmbiance() {
+    return "town-tech-interior";
+  }
 }

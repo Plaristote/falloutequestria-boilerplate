@@ -203,7 +203,7 @@ export default class extends Helper {
     return quest && !quest.isObjectiveCompleted("convince-narbi-fargo");
   }
 
-  thornhoofCaravanCost() {
+  get thornhoofCaravanCost() {
     return 5000;
   }
 

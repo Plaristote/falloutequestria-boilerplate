@@ -1,0 +1,28 @@
+{
+    "dialogs": {
+        "golden-herd/stormhide": {
+            "entry": "Tu as fait un long chemin à travers mes sentinelles. Assieds-toi. Un poney capable de ça mérite une conversation.",
+            "again": "Demande ce que tu es venu demander.",
+            "ask-why": "Que voulez-vous à Sabairain ?",
+            "why": "Ma mère est née sur la route et elle y est morte. J'aimerais que mes poulains sachent ce qu'est un toit.",
+            "ask-slaves": "Et qui construira votre cité ? Des esclaves ?",
+            "slaves": "Toute cité a besoin de sabots. Je refuse seulement de mentir sur l'endroit où je trouve les miens.",
+            "back": "Parlons d'autre chose.",
+            "leave": "[Partir]",
+            "ask-parley": "Je voudrais parler aux trois chefs. Ensemble.",
+            "parley/council": "<p>Le bataillon de Sabairain est en route, et vous le savez. Les Crinières Hautes et les Crinières Cendrées ont été convoquées ; elles siègent avec moi sous ce toit, et aucun de nous ne lèvera une arme tant que vous parlez.</p><p>Un argument pour chacun de nous, si vous en avez. Et si l'un de nous refuse, c'est terminé.</p>",
+            "argue-highcrest": "[Discours] Highcrest. Il n'y a aucun honneur à mourir pour le toit d'un autre chef.",
+            "argue-cinderjaw": "[Discours] Cinderjaw. Sabairain a désormais la force de vous faire mal.",
+            "argue-stormhide": "[Discours] Stormhide. Un royaume ne peut pas commencer avec la moitié de ses guerriers morts.",
+            "parley-withdraw": "Laissez-moi y réfléchir.",
+            "parley/yes-highcrest": "<i>Highcrest hoche lentement la tête.</i> Un toit qui n'est pas le nôtre. Il a raison. Les Crinières Hautes ne saigneront pas pour lui.\n<br><br>\nLes deux autres ?",
+            "parley/yes-cinderjaw": "<i>Cinderjaw crache dans les braises.</i> Faire mal. Oui. Je compte mes morts, pas mes vantardises. Mes guerriers ne mourront pas sur un mur pour le rêve d'un gamin.\n<br><br>\nEt le dernier ?",
+            "parley/yes-stormhide": "<i>Stormhide reste silencieux un long moment.</i> Un foyer se bâtit avec ceux qui vivent assez pour s'y asseoir. Un demi-Troupeau serait un cimetière avec une bannière.\n<br><br>\nContinuez. J'écoute.",
+            "parley/no-highcrest": "<i>Highcrest se lève.</i> Vous ne me parlerez pas d'honneur. J'en ai assez entendu, nous avons fini.\n<br><br>\nVous êtes venu en invité, vous repartez en invité. Ne revenez pas redemander.",
+            "parley/no-cinderjaw": "<i>Cinderjaw rit, bas et cruel.</i> Me faire mal ? Poney, j'ai brûlé des villes plus riches que la vôtre. Nous avons fini.\n<br><br>\nVous êtes venu en invité, vous repartez en invité. Ne revenez pas redemander.",
+            "parley/no-stormhide": "<i>Stormhide croise les sabots.</i> Vous avez fait un long chemin pour dire ce que j'avais déjà compté. Nous avons fini.\n<br><br>\nVous êtes venu en invité, vous repartez en invité. Ne revenez pas redemander.",
+            "parley/failed": "Nous avons fini.",
+            "parley/agreed": "<i>Stormhide se lève, et les deux autres avec lui.</i>\n<br><br>\nLe Troupeau quitte les Terres Désolées, alors. Nous levons le camp à l'aube, et nous ne reviendrons pas à Sabairain. Vous avez sauvé une ville, et un grand nombre des miens. Je n'oublierai pas lesquels méritaient d'être sauvés."
+        }
+    }
+}

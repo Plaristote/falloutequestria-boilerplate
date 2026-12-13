@@ -1,0 +1,15 @@
+{
+  "quests": {
+    "thornhoof/batteryCharge": {
+      "title": "Stored Mercy",
+      "description": "The battery can carry a single spell into battle.",
+      "choose-spell": "Choose the spell with Beryl",
+      "desc-frost": "The battery holds a frost ward.",
+      "desc-lullaby": "The battery holds a lullaby.",
+      "desc-mend": "The battery holds Vellum Scroll's field mend.",
+      "release-frost": "The battery cracks open: frost settles over your allies.",
+      "release-lullaby": "The battery cracks open: a low song drifts over the nearest sentries.",
+      "release-mend": "The battery cracks open: your side's wounds close."
+    }
+  }
+}

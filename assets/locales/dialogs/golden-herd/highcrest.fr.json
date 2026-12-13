@@ -1,0 +1,13 @@
+{
+    "dialogs": {
+        "golden-herd/highcrest": {
+            "offer": "<p>Vous avez brisé ma ligne et traversé ma crête, et je n'ai encore jamais vu un poney le faire sans peur. Je ne veux pas que mes guerriers meurent pour le toit d'un autre chef, ni les vôtres pour une ville qui ne les mérite pas.</p><p>Varka nous a parlé de vous, et n'avait aucun reproche à faire. Cela compte. Voici comment les Crinières Hautes règlent une querelle : vous et moi, à découvert, un contre un, jusqu'à ce que l'un de nous cède. Si vous gagnez, nous quittons ce champ avec nos armes, et aucun de nous ne vous barrera la route. Si je gagne, vous repartez sans rien.</p>",
+            "offer-again": "Avez-vous changé d'avis ? Un contre un, à découvert. L'offre tient toujours.",
+            "accept": "[Accepter le duel] Un contre un. Réglons ça.",
+            "decline": "Non. Ça finit comme finissent les batailles.",
+            "accepted": "Alors que personne ne nous touche. Quiconque lève une arme contre l'un de nous brise la parole des Crinières Hautes.\n<br><br>\nVenez. Montrez-moi ce que vous valez.",
+            "declined": "Alors ça finira dans le sang. Dommage. J'aurais aimé vous connaître.",
+            "leave": "<i>[Partir]</i>"
+        }
+    }
+}

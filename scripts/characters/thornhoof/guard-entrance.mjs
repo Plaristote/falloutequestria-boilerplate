@@ -1,4 +1,5 @@
 import GuardBehaviour from "./guard.mjs";
+import {isSiegeActive} from "../../quests/thornhoof/herdState.mjs";
 
 export default class extends GuardBehaviour {
   constructor(model) {

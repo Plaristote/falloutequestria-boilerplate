@@ -2,6 +2,7 @@
     "dialogs": {
         "stable103/overmare-terminal": {
             "already-resolved": "<i>Le terminal ne répond plus.</i>",
+            "hacked/entry": "<p><i>La sécurité du terminal cède. Il contient surtout la correspondance privée de l'Overmare et des journaux de maintenance, mais un protocole est régulièrement mentionné, sous accès restreint : <b>Sentinel</b>. Le système demande continuellement à la Superviseuse d'activer le protocole, mais il semble qu'elle ait continuellement ignoré cette demande.</i></p>",
             "not-yours/entry": "<i>Le terminal ne répond pas.</i>",
             "nothing-to-do/entry": "<i>Ce terminal semble être en veille. Tu ne trouve pas comment l'activer.</i>",
             "player-options/activate": "<p>Une lumière arcanique envahit la console. Des lignes de textes défilent pendant quelques instants. Soudainement, le sol se met à trembler. L'écran devient noir. Puis une notification apparait. Sentinel est activé. Son armée se réveille. Elle n'attend plus que tes ordres.</p>",

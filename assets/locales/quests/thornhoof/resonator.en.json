@@ -1,0 +1,16 @@
+{
+  "quests": {
+    "thornhoof/resonator": {
+      "title": "Sister Stones",
+      "description": "Beryl wants to restore a prospecting resonator to find the Golden Herd's camp.",
+      "desc-skipped": "The Golden Herd's camp was found without Beryl's resonator.",
+      "find-receiver": "Recover the receiver from the desk in the warehouse back room",
+      "repair-receiver": "Have the receiver repaired (Repair, or parts from the weapon shop)",
+      "tuning-stone": "Bring Beryl a crystal to use as a tuning stone",
+      "bearing-siege": "Take a bearing inside the Herd's siege lines",
+      "bearing-ridge": "Take a bearing on the ridge east of Thornhoof, on the Basalburg road",
+      "bearing-taken": "The resonator hums: bearing taken.",
+      "report": "Bring the bearings to Beryl"
+    }
+  }
+}

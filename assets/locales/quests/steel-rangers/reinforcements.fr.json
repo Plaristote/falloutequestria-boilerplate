@@ -1,0 +1,14 @@
+{
+  "quests": {
+    "steel-rangers/reinforcements": {
+      "title": "Conditions d'engagement",
+      "description": "La Scribe Hoarfrost a parlé de Paladins pour Thornhoof. Seul l'Ancien Ironquill peut les envoyer.",
+      "meet-elder": "Rencontrer l'Ancien Ironquill dans la salle du conseil du bunker",
+      "convince": "Convaincre l'Ancien d'envoyer des renforts",
+      "desc-accepted": "L'Ancien a accepté d'envoyer six Paladins.",
+      "desc-attacked": "Après les violences dans le bunker, les Rangers ne viendront pas.",
+      "desc-refused": "L'Ancien n'a pas été convaincu. Les Rangers ne viendront pas.",
+      "desc-disapproved": "Vous avez dit à l'Ancien que le conseil de Thornhoof avait refusé de céder la batterie. Les Rangers ne viendront pas."
+    }
+  }
+}

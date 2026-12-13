@@ -55,7 +55,8 @@
         },
         "join-quest-accept": {
             "state": "about-joining-accepted",
-            "text": "join-quest-accept"
+            "text": "join-quest-accept",
+            "hook": "addSteelRangerQuest"
         },
         "join-quest-unsure": {
             "state": "about-joining-unsure",
@@ -91,19 +92,41 @@
         "wait-for-thornhoof-shipment": {
             "hook": "waitForThornhoofShipment",
             "text": "wait-for-thornhoof-shipment"
+        },
+        "ask-to-see-elder": {
+            "text": "ask-to-see-elder",
+            "state": "elder/summons",
+            "hook": "askForElder",
+            "availableHook": "canSeeElder"
+        },
+        "follow-to-elder": {
+            "text": "follow-to-elder",
+            "hook": "followToElder"
+        },
+        "see-elder-later": {
+            "text": "see-elder-later"
+        },
+        "ask-about-squad": {
+            "availableHook": "canAskAboutSquad",
+            "state": "join/briefing",
+            "text": "ask-about-squad"
+        },
+        "give-plaques": {
+            "availableHook": "canGivePlaques",
+            "state": "join/accepted",
+            "hook": "givePlaques",
+            "text": "give-plaques"
         }
     },
     "entryPoint": "entry",
     "states": {
         "about-bunker": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "smile",
             "text": "about-bunker"
         },
         "about-getting-in": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "laugh",
             "text": "about-getting-in"
         },
@@ -128,53 +151,54 @@
                 "join-quest-accept",
                 "join-quest-unsure"
             ],
-            "hook": "addSteelRangerQuest",
             "mood": "neutral",
             "text": "about-joining-3"
         },
         "about-joining-accepted": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "dubious",
             "text": "about-joining-accepted"
         },
         "about-joining-unsure": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "smile",
             "text": "about-joining-unsure"
         },
         "about-rangers": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "smile",
             "text": "about-rangers"
         },
         "about-self": {
-            "answers": [
-            ],
+            "answers": [],
             "mood": "smile",
             "text": "about-self"
         },
         "entry": {
             "answers": [
+                "ask-to-see-elder",
                 "report-thornhoof-device",
                 "ask-about-thornhoof-shipment",
                 "ask-about-guards",
                 "ask-about-place",
                 "ask-about-steel-rangers",
                 "ask-to-join",
+                "ask-about-squad",
+                "give-plaques",
                 "entry-leave"
             ],
             "text": "entry"
         },
         "entry-alt": {
             "answers": [
+                "ask-to-see-elder",
                 "ask-about-thornhoof-shipment",
                 "ask-about-guards",
                 "ask-about-place",
                 "ask-about-steel-rangers",
                 "ask-to-join",
+                "ask-about-squad",
+                "give-plaques",
                 "entry-alt-leave"
             ],
             "hook": "entryAlt",
@@ -183,6 +207,7 @@
         },
         "thornhoof-device/delivered": {
             "answers": [
+                "ask-to-see-elder",
                 "thornhoof-device-leave",
                 "thornhoof-device-ask-payment#2"
             ],
@@ -215,8 +240,7 @@
             "text": "thornhoof-device/payment-asked"
         },
         "thornhoof-device/reward": {
-            "answers": [
-            ],
+            "answers": [],
             "hook": "giveThornhoofDeviceReward",
             "mood": "cocky",
             "text": "thornhoof-device/reward"
@@ -236,9 +260,33 @@
             "text": "thornhoof-shipment/holodisk-given"
         },
         "thornhoof-shipment/no-holodisk": {
-            "answers": [
-            ],
+            "answers": [],
             "text": "thornhoof-shipment/no-holodisk"
+        },
+        "elder/summons": {
+            "text": "elder/summons",
+            "answers": [
+                "follow-to-elder",
+                "see-elder-later"
+            ],
+            "mood": "dubious"
+        },
+        "elder/member": {
+            "text": "elder/member",
+            "answers": [
+                "see-elder-later"
+            ],
+            "mood": "smile"
+        },
+        "join/briefing": {
+            "answers": [],
+            "mood": "neutral",
+            "text": "join/briefing"
+        },
+        "join/accepted": {
+            "answers": [],
+            "mood": "smile",
+            "text": "join/accepted"
         }
     }
 }
