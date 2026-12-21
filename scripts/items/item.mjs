@@ -84,7 +84,7 @@ export class ItemBehaviour {
     if (!target && !this.requiresTarget)
       return this.attemptToUseActionPointsOn(target);
     else if (target && this.isValidTarget(target)) {
-      if (!this.user.hasLineOfSight(target))
+      if (!this.hasSightOf(target))
         this.logFailure(i18n.t("messages.no-line-of-sight"));
       else if (!this.model.isInRange(target))
         this.logFailure(i18n.t("messages.out-of-range"));
@@ -94,6 +94,14 @@ export class ItemBehaviour {
     else
       this.logFailure(i18n.t("messages.invalid-target"));
     return false;
+  }
+
+  hasSightOf(target) {
+    const range = this.getRange ? this.getRange() : 1;
+
+    if (target.getObjectType() == "Doorway" && range <= 1)
+      return true;
+    return this.user.hasLineOfSight(target);
   }
 
   triggerUseOn(target, criticalSuccess = false) {
