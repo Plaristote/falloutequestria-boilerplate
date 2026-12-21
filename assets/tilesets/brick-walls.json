@@ -36,8 +36,36 @@
                  "type":"bool",
                  "value":true
                 }]
+        }, 
+        {
+         "id":30,
+         "properties":[
+                {
+                 "name":"cover",
+                 "type":"int",
+                 "value":10
+                }, 
+                {
+                 "name":"doorway",
+                 "type":"bool",
+                 "value":true
+                }]
+        }, 
+        {
+         "id":31,
+         "properties":[
+                {
+                 "name":"cover",
+                 "type":"int",
+                 "value":10
+                }, 
+                {
+                 "name":"doorway",
+                 "type":"bool",
+                 "value":true
+                }]
         }],
  "tilewidth":72,
  "type":"tileset",
- "version":"1.8"
+ "version":"1.10"
 }
