@@ -30,7 +30,8 @@ function fallProne(character) {
 export class CharacterBehaviour extends SceneActorComponent {
   constructor(model) {
     super(model);
-    this.xpBaseValue = 25;
+    if (this.xpBaseValue == undefined)
+      this.xpBaseValue = 25;
     this.canPush = true;
     this.canPushInCombat = true;
   }
