@@ -88,7 +88,7 @@ export class TheaterGhoul extends CharacterBehaviour {
   }
 
   get speakOnDetection() {
-    return !this.isRefusingToTalk;
+    return false;
   }
 
   isAtWork() {

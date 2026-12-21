@@ -5,13 +5,28 @@
             "hacked/entry": "<p><i>La sécurité du terminal cède. Il contient surtout la correspondance privée de l'Overmare et des journaux de maintenance, mais un protocole est régulièrement mentionné, sous accès restreint : <b>Sentinel</b>. Le système demande continuellement à la Superviseuse d'activer le protocole, mais il semble qu'elle ait continuellement ignoré cette demande.</i></p>",
             "not-yours/entry": "<i>Le terminal ne répond pas.</i>",
             "nothing-to-do/entry": "<i>Ce terminal semble être en veille. Tu ne trouve pas comment l'activer.</i>",
+            "overmare-activates/done": "<p>L'Overmare pose un sabot sur la console. Des lignes de texte défilent à l'écran, et le sol se met à trembler. Une notification apparait. Sentinel est activé. Son armée se réveille. Elle répond à l'Overmare.</p>",
+            "overmare-activates/entry": "<p>La console luit doucement. Elle a reconnu l'empreinte de l'Overmare, et attend son ordre. Elle se tient à côté, et te regarde.</p>",
             "player-options/activate": "<p>Une lumière arcanique envahit la console. Des lignes de textes défilent pendant quelques instants. Soudainement, le sol se met à trembler. L'écran devient noir. Puis une notification apparait. Sentinel est activé. Son armée se réveille. Elle n'attend plus que tes ordres.</p>",
             "player-options/destroy": "<p>Une lumière arcanique envahit la console. Des lignes de texte défilent pendant quelques instants. Soudainement, toute l'étable se met à trembler, pendant un moment qui semble une eternité. Le tremblement se calme. L'écran devient noir. Un message te le confirme: Sentinel a été désactivée de manière permanente.",
             "player-options/entry": "<p>Le terminal semble reconnaître l'emprunte dès que tu t'en approche. Sentinel attends d'être activée.</p>",
+            "protest-cursed-kill": "La faire taire.",
+            "protest-cursed-kill-final": "La tuer.",
+            "protest-cursed-refuse": "Non. Je ne ferai pas ça.",
+            "protest-cursed/entry": "<p>La console s'éveille à ton contact, et quelque chose remue derrière tes yeux. Les portes s'ouvrent à la volée. L'Overmare se tient dans l'embrasure, entourée de deux gardes.</p><p>« Éloigne-toi de ce terminal. Sentinel reste endormi. Tu n'es plus celui qui a quitté cette Étable. Je le vois dans tes yeux. »</p>",
+            "protest-cursed/glitch": "<p><i>L'écran glitch. Le texte se brouille, puis un nouveau apparaît :</i></p><p><font color=\"red\">Tu ne peux plus revenir en arrière.<br/>Tu dois t'occuper d'elle.</font></p>",
+            "protest-cursed/killed": "<p>La superviseuse meure de tes sabots.</p><p>Une lumière arcanique envahit la console, et le sol se met à trembler. Une notification apparait. Sentinel est activé. Son armée se réveille. Elle n'attend plus que tes ordres.</p>",
+            "protest-ignore": "L'ignorer, et réveiller Sentinel.",
+            "protest-speech": "S'adresser aux habitants : plaider ta cause.",
+            "protest/entry": "<p>La console s'éveille à ton contact. Avant que tu ne confirmes, les portes s'ouvrent à la volée. L'Overmare se tient dans l'embrasure, entourée de deux gardes, blême de rage.</p><p>« Éloigne-toi de ce terminal. Sentinel reste endormi. Il a toujours été destiné à le rester. Tu n'as aucune idée de ce que tu t'apprêtes à déchaîner sur ces poneys. »</p>",
+            "protest/lost": "<p>Tu t'adresses aux gardes, et aux habitants rassemblés dans le couloir. Ça ne suffit pas. Ils se dandinent et regardent l'Overmare, qui n'a pas besoin de dire un mot. Mais la console a déjà reconnu ton empreinte, et la sienne. Tu ne peux pas commander Sentinel sans elle, et elle ne peut pas le commander sans toi.</p><p>Le sol se met à trembler. Une notification apparait. Sentinel est activé. Son armée se réveille. Elle répond à vous deux.</p>",
+            "protest/overruled": "<p>Tu l'ignores, et tu confirmes. L'Overmare se jette sur la console, mais elle a déjà reconnu ton empreinte, et la sienne. Tu ne peux pas commander Sentinel sans elle, et elle ne peut pas le commander sans toi.</p><p>Le sol se met à trembler. Une notification apparait. Sentinel est activé. Son armée se réveille. Elle répond à vous deux.</p>",
+            "protest/won": "<p>Tu tournes le dos au terminal et tu t'adresses aux gardes, et aux habitants rassemblés dans le couloir : du Wasteland, de ce que tu as vu là-bas, d'une Étable qui attend depuis cent ans derrière une porte. Personne ne t'interrompt. Quand tu as terminé, les gardes baissent leurs armes. L'Overmare ne dit rien. Elle regarde les poneys qu'elle a dirigés toute sa vie, et s'écarte.</p><p>Une lumière arcanique envahit la console, et le sol se met à trembler. Une notification apparait. Sentinel est activé. Son armée se réveille. Elle n'attend plus que tes ordres.</p>",
             "terminal-activate-self": "Activer Sentinel",
+            "terminal-continue": "Continuer.",
             "terminal-destroy": "Détruire Sentinel",
             "terminal-leave": "Ne rien faire pour l'instant.",
-            "terminal-let-overmare-proceed": "Do it."
+            "terminal-let-overmare-proceed": "Vas-y."
         }
     }
 }

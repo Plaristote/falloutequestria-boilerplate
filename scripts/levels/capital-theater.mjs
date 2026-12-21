@@ -10,6 +10,10 @@ export default class extends LevelBase {
     return "ash-aven";
   }
 
+  get interiorAmbiance() {
+    return "dirty-room";
+  }
+
   get exteriorAmbiance() {
     return "town-ruins";
   }

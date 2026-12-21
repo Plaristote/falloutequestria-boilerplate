@@ -12,7 +12,7 @@ export default class extends DialogHelper {
 
     if (research.inProgress) {
       research.script.meetBeryl();
-      return { textKey: "intro", mood: "smile" };
+      return { textKey: Herd.isCampLocated() ? "intro-camp-known" : "intro", mood: "smile" };
     }
     return { textKey: "entry" };
   }
@@ -21,7 +21,6 @@ export default class extends DialogHelper {
 
   canTalkSearch() { return !!this.resonator?.inProgress; }
   canTalkCharge() { return !!quest("batteryCharge")?.inProgress; }
-  canTalkLevy() { return !!quest("levy") && !Herd.isBattleStarted(); }
 
   needsReceiverRepair() {
     return this.canTalkSearch() && this.resonator.hasObjective("repair-receiver")
@@ -77,8 +76,4 @@ export default class extends DialogHelper {
   chargeFrost() { quest("batteryCharge").script.choose("frost"); }
   chargeLullaby() { quest("batteryCharge").script.choose("lullaby"); }
   chargeMend() { quest("batteryCharge").script.choose("mend"); }
-
-  get volunteerCount() {
-    return Research.volunteerCount();
-  }
 }

@@ -1,0 +1,21 @@
+{
+  "scenes": {
+    "water-carrier-interrogation": {
+      "introduction/1": "Tiens, tiens. Mighty Hobo.",
+      "introduction/2": "Entre, fais comme chez toi.",
+      "introduction/3": "Tu sais pourquoi tu es là ?",
+      "interrogation/1": "Ne fais pas l'innocent.",
+      "interrogation/2": "Quelqu'un fait sauter ma mine.",
+      "interrogation/3": "Mes poneys ont trouvé de la dynamite dans ta cabane. Qui te l'a donnée ?",
+      "confession/1": "Arrêtez ! Arrêtez de me frapper !",
+      "confession/2": "Ce n'était pas mon idée, je le jure !",
+      "confession/3": "C'est Bibin, de Cristal Den ! Il me paie, et m'envoie la dynamite.",
+      "confession/4": "Il disait que c'était pour les esclaves ! Je n'ai jamais voulu faire de mal !",
+      "murder-A/1": "Bibin… Ce sale rat des bas-fonds.",
+      "murder-A/2": "Merci, Hobo. Tu m'as été très utile.",
+      "murder-B/1": "Maintenant, tu n'as plus d'utilité.",
+      "orderBodyDisposal/1": "Débarrassez-vous de ça. Jetez-le dans la mine,",
+      "orderBodyDisposal/2": "et assurez-vous que personne ne le retrouve."
+    }
+  }
+}

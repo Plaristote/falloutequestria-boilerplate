@@ -110,6 +110,8 @@ class Rathian extends CharacterBehaviour {
       this.model.actionQueue.pushMovement(22, 75);
     if (this.model.position.y > 45)
       this.model.actionQueue.pushMovement(28, 45);
+    if (this.model.position.y > 31)
+      this.model.actionQueue.pushMovement(20, 31);
     this.model.actionQueue.pushReach(backdoor);
     this.model.actionQueue.pushReach(computer);
     this.model.actionQueue.pushScript(this.onFirstTerminalReached.bind(this));

@@ -1,18 +1,24 @@
 {
     "dialogs": {
         "capital/obsidian/scavenger": {
-            "entry": "Oh ! Doucement, doucement. Juste une vieille goule qui fouille les ordures. Tu m'as fait une peur à en mourir… enfin. Une deuxième fois.",
-            "who": "Moi ? Personne. Je vais de ruine en ruine, je prends ce qui brille encore un peu, et je file avant qu'on me remarque.",
-            "rangers": "Des grands gaillards en armure ? Ils sont passés il y a quelque temps. Ils sont montés en parlant de leurs mesures. Je ne les ai pas vus redescendre.",
-            "warning": "<i>Il se penche vers toi, et sa voix n'est plus qu'un murmure.</i>\n<br><br>\nNe monte pas dans les étages. Là-haut, l'obscurité a des crocs, et elle connaît le bruit des sabots dans l'escalier. Elle a entendu les derniers. En ce moment même, elle t'écoute.",
-            "caught": "<i>Son sourire ne bouge pas, mais il n'y a plus rien derrière.</i>\n<br><br>\nTu poses beaucoup de questions, pour un être vivant. Monte, alors. Ils seront ravis d'avoir de la compagnie.",
-            "ask-who": "Qui es-tu ?",
-            "ask-upstairs": "Qu'est-ce qu'il y a là-haut ?",
             "ask-rangers": "Tu as vu des Steel Rangers ?",
+            "ask-upstairs": "Qu'est-ce qu'il y a là-haut ?",
+            "ask-who": "Qui es-tu ?",
             "brush-off": "Je ne suis pas là pour bavarder.",
+            "brushed": "<i>Il hausse les épaules.</i>\n<br><br>\nÇa me va. Je n'avais rien à dire de toute façon. Je partais déjà.",
+            "bubble-1": "Laisse-moi tranquille.",
+            "bubble-2": "Rien à voir ici.",
+            "bubble-3": "Je te l'ai dit, je ne fais que passer.",
+            "bubble-4": "Va embêter quelqu'un d'autre.",
             "call-out": "Tu en sais long, pour quelqu'un qui ne fait que passer.",
+            "caught": "Deux siècles à fouiller dans les restes des autres, l'ami. On apprend la prudence. Il n'y a rien ici qui mérite ta peine, ni la mienne. Maintenant, si tu veux bien m'excuser, je m'en vais.",
+            "entry": "Oh ! Doucement, doucement. Juste une vieille goule qui fouille les ordures. Vous m'avez fait peur !",
+            "going-up": "Je monte quand même.",
             "leave-him": "…",
-            "going-up": "Je monte quand même."
+            "rangers": "Non. Je n'ai vu personne. Les ruines de la capitale reçoivent rarement des visiteurs.",
+            "shrug": "Comme tu veux. Mais ne viens pas te plaindre si un plancher cède sous tes sabots. Moi, je m'en vais.",
+            "upstairs": "Là-haut ? Rien. Des plafonds pourris, des bureaux rouillés, du papier brûlé. Le plus dangereux dans ce bâtiment, c'est l'escalier. Crois-en quelqu'un qui en a fouillé une centaine comme celui-ci : ça ne vaut pas la montée.",
+            "who": "Moi ? Personne. Un fouineur. Je vais de ruine en ruine, je prends ce qui brille encore un peu et je file avant qu'on me remarque. Je suis entré, j'ai jeté un œil, rien qui vaille la peine. J'étais sur le point de repartir."
         }
     }
 }

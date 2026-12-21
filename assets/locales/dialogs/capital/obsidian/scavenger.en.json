@@ -1,18 +1,24 @@
 {
     "dialogs": {
         "capital/obsidian/scavenger": {
-            "entry": "Oh! Easy, easy. Just an old ghoul picking through the junk. You scared me half to… well. More than half.",
-            "who": "Me? Nopony. I drift from ruin to ruin, take what still has a bit of shine, and move on before anything notices me.",
-            "rangers": "Big fellows in metal suits? Came through a while back. Went up those stairs talking about their readings. Didn't see them come down.",
-            "warning": "<i>He leans in. His voice drops to a whisper.</i>\n<br><br>\nStay off the upper floors. The dark up there has teeth, and it knows the sound of hooves on those stairs. It heard the last ones. It's listening to you right now.",
-            "caught": "<i>His smile does not move, but nothing is left behind it.</i>\n<br><br>\nYou ask a lot for a living thing. Go up, then. They'll be glad of the company.",
-            "ask-who": "Who are you?",
-            "ask-upstairs": "What's upstairs?",
             "ask-rangers": "Have you seen any Steel Rangers?",
+            "ask-upstairs": "What's upstairs?",
+            "ask-who": "Who are you?",
             "brush-off": "I'm not here to chat.",
+            "brushed": "<i>He shrugs.</i>\n<br><br>\nSuits me. I had nothing to say anyway. I was already leaving.",
+            "bubble-1": "Leave me alone.",
+            "bubble-2": "Nothing to see here.",
+            "bubble-3": "I told you, I'm just passing through.",
+            "bubble-4": "Go bother somepony else.",
             "call-out": "You know a lot for somepony who's just passing through.",
+            "caught": "Two centuries picking through other ponies' leftovers, friend. You learn to be careful. There's nothing here worth your trouble, or mine. Now, if you'll excuse me, I'm leaving.",
+            "entry": "Oh! Easy, easy. Just an old ghoul picking through the junk. You gave me a start.",
+            "going-up": "I'm going up anyway.",
             "leave-him": "…",
-            "going-up": "I'm going up anyway."
+            "rangers": "No. I didn't see anyone. Few people ever visit the ruins of the capital.",
+            "shrug": "Suit yourself. But don't blame me when a floor gives way under your hooves. I'm off.",
+            "upstairs": "Upstairs? Nothing. Rotten ceilings, rusty desks, burnt paper. The stairs are the most dangerous thing in the building. Take it from somepony who's been through a hundred places like this one: it's not worth the climb.",
+            "who": "Me? Nopony. A scavenger. I go from ruin to ruin, take what still has a bit of shine, and leave before anypony notices. I walked in, had a look around, found nothing worth the trouble. I was just on my way out."
         }
     }
 }

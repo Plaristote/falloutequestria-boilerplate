@@ -96,7 +96,7 @@ function getJunkvilleDogsSlides(state) {
 function getJunkvilleBanditsSlides(state) {
   const image = "http://leponeyblanc.fr//media/uploads/news/5d90938b505c1.jpg"; // TODO: replace with cavern bandits art
   const texts = {
-    "junkville-help": "The cavern bandits who preyed on the roads around Junkville were wiped out by a joint raid of townsfolk and travelers. For weeks afterward, caravans moved through without paying a single toll of blood.",
+    "junkville-help": "The cavern bandits who preyed on the roads around Junkville were wiped out by a joint raid of townsfolk and travelers. For years afterward, caravans moved through without paying a single toll of blood.",
     "dogs-help": "In an alliance few would have predicted, diamond dogs and ponies fought side by side to clear the bandit nest terrorizing the roads. It wasn't peace - not yet - but it was a start neither side quite expected.",
     "player-solo": "The cavern bandits vanished from the roads around Junkville, and no one in town ever quite figured out how. Just another mystery of the wasteland, as far as Junkville was concerned.",
     "cleared-unknown": "The cavern bandits stopped being a problem for Junkville, one way or another."

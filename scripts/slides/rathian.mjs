@@ -1,11 +1,21 @@
 import {DealWithRathian, SentinelOutcome} from "../characters/rathian/flags.mjs";
 import getSentinelController from "./sentinel.mjs";
+import * as Lore from "../quests/stable-103/sentinelLore.mjs";
 
 export default function getRathianFate() {
   const rathianQuest = game.quests.getQuest("stable-103/rathian");
   const rathianCharacter = game.getCharacter("rathian");
   const flag = rathianCharacter ? rathianCharacter.getVariable("dealWithRathian", 0) : 0;
 
+  // The quest never started: Rathian was never caught. When the player took Sentinel or destroyed it before it did,
+  // he is left to his workshop, as if he had been talked out of it, and the slides do not mention Sentinel
+  if (!Lore.isRathianQuestStarted()) {
+    const ending = game.getVariable("gameEnding", null);
+
+    if ((ending === "sentinel-player" || ending === "sentinel-destroyed") && rathianCharacter && rathianCharacter.isAlive())
+      return "returned-to-junkville";
+    return "unknown";
+  }
   if (!rathianQuest || !rathianQuest.isObjectiveCompleted("dealWithRathian"))
     return "unknown";
 

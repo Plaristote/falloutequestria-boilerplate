@@ -42,7 +42,9 @@ class Level extends LevelBase {
       game.uniqueCharacterStorage.detachCharacter(rathian);
       isHere = false;
     }
-    if (rathian.scriptName == "rathian/meeting.mjs") {
+    // Still under the escort script AND with the player: he is being dropped off here. Escorted to another town
+    // (Hillburrow, say), he already left and is waiting for the player at home: he is loaded below instead.
+    if (rathian.scriptName == "rathian/meeting.mjs" && game.playerParty.containsCharacter(rathian)) {
       rathian.script.insertedIntoZone();
     }
     else if (shouldBeHere && rathian.isAlive()) {

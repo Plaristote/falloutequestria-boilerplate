@@ -4,12 +4,9 @@ import {LevelBase} from "../base.mjs";
 import * as Herd from "../../quests/thornhoof/herdState.mjs";
 import * as Battle from "../../behaviour/thornhoof/battle.mjs";
 import {spawnCharacter} from "../../behaviour/spawn.mjs";
-import {paladinInventory} from "../../equipments/steel-paladins.mjs";
-import militiaInventory from "../../equipments/thornhoof-militia.mjs";
 import {batterySpell} from "../../behaviour/thornhoof/research.mjs";
 import {releaseOnAssault, releaseWhenHurt} from "../../behaviour/thornhoof/batterySpell.mjs";
 
-export const alliesName = "battle-allies";
 const warriorGear = { armor: "metal-armor", saddle: "saddle", "use-1": "assault-rifle", "use-2": "combat-knife" };
 
 export default class HerdBattleLevel extends LevelBase {
@@ -113,25 +110,13 @@ export default class HerdBattleLevel extends LevelBase {
       this.spawnWarrior(`reinforcement#${i + 1}`, i, positions[i]);
   }
 
-  // The militia, plus whoever each route brought: Paladins or volunteers. Whoever survived the previous map marches on.
+  // The militia, plus whoever each route brought: Paladins or volunteers. The same characters march from one map to the next.
   deployAllies() {
-    const members = [];
-    const add = (count, sheet, inventory) => {
-      for (let i = 0 ; i < count ; ++i)
-        members.push({ "sheet": sheet, "script": "thornhoof/battle-ally.mjs", "inventory": inventory() });
-    };
-    const roster = Battle.roster();
-
-    add(roster.militia, "thornhoof/milita", militiaInventory);
-    add(roster.paladin, "steel-rangers/paladin", paladinInventory);
-    if (members.length == 0)
-      return ;
-    const group = game.createNpcGroup({ name: alliesName, members: members, faction: "player" });
-    level.insertPartyIntoZone(group, "thornhoof-army");
+    Battle.deployArmy(this.stageIndex == 0);
   }
 
   get allies() {
-    return level.find(object => object.objectName.indexOf(alliesName) == 0 && object.type == "Character");
+    return Battle.findAllies();
   }
 
   // No way back while the battle is on, and no way forward before the chief is down
@@ -166,7 +151,6 @@ export default class HerdBattleLevel extends LevelBase {
       return ;
     releaseWhenHurt(batterySpell());
     this.onBattleTick();
-    Battle.saveRoster(this.allies);
     if (this.isStageWon && !Battle.isStageCleared(this.stageIndex)) {
       Battle.clearStage(this.stageIndex);
       this.updateExits();
@@ -181,8 +165,7 @@ export default class HerdBattleLevel extends LevelBase {
   onBattleTick() {}
 
   onExit() {
-    if (Battle.isBattleRunning())
-      Battle.saveRoster(this.allies);
+    Battle.onLevelExit(this.stageIndex);
     super.onExit();
   }
 }

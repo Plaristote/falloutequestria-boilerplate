@@ -1,7 +1,68 @@
 {
     "answers": {
+        "end-activateAndKillOvermare": {
+            "hook": "activateAndKillOvermare",
+            "text": "terminal-continue"
+        },
+        "end-activateAndWinOverStable": {
+            "hook": "activateAndWinOverStable",
+            "text": "terminal-continue"
+        },
+        "end-activateOvermareKeepsSeat": {
+            "hook": "activateOvermareKeepsSeat",
+            "text": "terminal-continue"
+        },
+        "end-activateSentinelAsPlayer": {
+            "hook": "activateSentinelAsPlayer",
+            "text": "terminal-continue"
+        },
+        "end-destroySentinelAtTerminal": {
+            "hook": "destroySentinelAtTerminal",
+            "text": "terminal-continue"
+        },
+        "end-overmareActivatesSentinel": {
+            "hook": "overmareActivatesSentinel",
+            "text": "terminal-continue"
+        },
+        "protest-cursed-kill": {
+            "state": "protest-cursed/killed",
+            "text": "protest-cursed-kill"
+        },
+        "protest-cursed-kill-final": {
+            "state": "protest-cursed/killed",
+            "text": "protest-cursed-kill-final"
+        },
+        "protest-cursed-refuse": {
+            "state": "protest-cursed/glitch",
+            "text": "protest-cursed-refuse"
+        },
+        "protest-ignore": {
+            "state": "protest/overruled",
+            "text": "protest-ignore"
+        },
+        "protest-speech-lose": {
+            "availableHook": "cannotWinOverStable",
+            "state": "protest/lost",
+            "text": "protest-speech"
+        },
+        "protest-speech-win": {
+            "availableHook": "canWinOverStable",
+            "state": "protest/won",
+            "text": "protest-speech"
+        },
         "terminal-activate-self": {
+            "availableHook": "overmareOutOfTheWay",
             "state": "player-options/activate",
+            "text": "terminal-activate-self"
+        },
+        "terminal-activate-self-cursed": {
+            "availableHook": "overmareWillProtestCursed",
+            "state": "protest-cursed/entry",
+            "text": "terminal-activate-self"
+        },
+        "terminal-activate-self-protest": {
+            "availableHook": "overmareWillProtest",
+            "state": "protest/entry",
             "text": "terminal-activate-self"
         },
         "terminal-destroy": {
@@ -41,8 +102,8 @@
         },
         "overmare-activates/done": {
             "answers": [
+                "end-overmareActivatesSentinel"
             ],
-            "hook": "overmareActivatesSentinel",
             "mood": "smile",
             "text": "overmare-activates/done"
         },
@@ -56,25 +117,80 @@
         },
         "player-options/activate": {
             "answers": [
+                "end-activateSentinelAsPlayer"
             ],
-            "hook": "activateSentinelAsPlayer",
             "mood": "cocky",
             "text": "player-options/activate"
         },
         "player-options/destroy": {
             "answers": [
+                "end-destroySentinelAtTerminal"
             ],
-            "hook": "destroySentinelAtTerminal",
             "mood": "cocky",
             "text": "player-options/destroy"
         },
         "player-options/entry": {
             "answers": [
                 "terminal-activate-self",
+                "terminal-activate-self-protest",
+                "terminal-activate-self-cursed",
                 "terminal-destroy",
                 "terminal-leave"
             ],
             "text": "player-options/entry"
+        },
+        "protest-cursed/entry": {
+            "answers": [
+                "protest-cursed-kill",
+                "protest-cursed-refuse"
+            ],
+            "mood": "sad",
+            "text": "protest-cursed/entry"
+        },
+        "protest-cursed/glitch": {
+            "answers": [
+                "protest-cursed-kill-final"
+            ],
+            "mood": "sad",
+            "text": "protest-cursed/glitch"
+        },
+        "protest-cursed/killed": {
+            "answers": [
+                "end-activateAndKillOvermare"
+            ],
+            "mood": "cocky",
+            "text": "protest-cursed/killed"
+        },
+        "protest/entry": {
+            "answers": [
+                "protest-speech-win",
+                "protest-speech-lose",
+                "protest-ignore",
+                "terminal-leave"
+            ],
+            "mood": "sad",
+            "text": "protest/entry"
+        },
+        "protest/lost": {
+            "answers": [
+                "end-activateOvermareKeepsSeat"
+            ],
+            "mood": "cocky",
+            "text": "protest/lost"
+        },
+        "protest/overruled": {
+            "answers": [
+                "end-activateOvermareKeepsSeat"
+            ],
+            "mood": "cocky",
+            "text": "protest/overruled"
+        },
+        "protest/won": {
+            "answers": [
+                "end-activateAndWinOverStable"
+            ],
+            "mood": "cocky",
+            "text": "protest/won"
         }
     }
 }

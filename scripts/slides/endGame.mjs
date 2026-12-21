@@ -2,6 +2,10 @@ import getStableSlides from "./stable103.mjs";
 import getJunkvilleSlides from "./junkville.mjs";
 import getCristalDenSlides from "./cristalDen.mjs";
 import getHillburrowSlides from "./hillburrow.mjs";
+import getThornhoofSlides from "./thornhoof.mjs";
+import getThornhoofCaptiveSlides from "./thornhoofCaptives.mjs";
+import getSilvertideSlides from "./thornhoofSilvertide.mjs";
+import getResearchSlides from "./thornhoofResearch.mjs";
 import getGoldenHerdSlides from "./goldenHerd.mjs";
 import getFederationSlides from "./federation.mjs";
 import getDarkMagicSlides from "./darkMagic.mjs";
@@ -23,6 +27,10 @@ export default function() {
     ...getJunkvilleSlides(),
     ...getCristalDenSlides(),
     ...getHillburrowSlides(),
+    ...getThornhoofSlides(),
+    ...getThornhoofCaptiveSlides(),
+    ...getSilvertideSlides(),
+    ...getResearchSlides(),
     ...getGoldenHerdSlides(),
     ...getFederationSlides(),
     ...getDarkMagicSlides()

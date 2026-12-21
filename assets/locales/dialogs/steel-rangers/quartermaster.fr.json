@@ -1,11 +1,41 @@
 {
     "dialogs": {
         "steel-rangers/quartermaster": {
+            "armor-1-barter": "Qu'est-ce que ça change ? Une Armure Assistée quitte tes étagères, et un Initié reconnaissant se souvient de celui qui a facilité les choses.",
+            "armor-1-speech": "J'ai rapporté les plaques de l'escouade perdue. L'Ancien dit que ça vaut plus que des années de service.",
+            "armor-2-science": "Le terminal perd les sceaux à la synchronisation du registre. Une panne connue. Regarde les journaux.",
+            "armor-2-speech": "Le sceau est apposé à la livraison. C'est la procédure que l'Ancien a fixée pour celle-ci.",
+            "armor-3-barter": "Note-la comme livrée et n'en parlons plus. Je suis sûr que ton dérangement peut être récompensé.",
+            "armor-3-speech": "Réveiller l'Ancien pour une réquisition ? Fais donc. Il a dit pas de dérangement pour celle-ci.",
+            "armor-abandon": "Réflexion faite, je reviendrai plus tard.",
+            "armor-retry": "[Réessayer]",
+            "armor/caught": "Ça suffit. J'ai entendu trois mensonges et je n'en ai cru aucun. Un Initié n'obtient pas une Armure Assistée avec une réquisition pareille, et il n'y a aucun ordre de l'Ancien. Il n'y en a jamais eu.\n<br><br>\nTu n'es pas un Ranger. Plus maintenant.",
+            "armor/convinced": "<i>Rivet se frotte les yeux.</i>\n<br><br>\nSoit. Signe ici. Prends-la, et si l'Ancien demande, je ne t'ai jamais vu.\n<br><br>\n<i>[Vous recevez une Armure Assistée]</i>",
+            "armor/round-1": "Une Armure Assistée, attribuée à un <b>Initié</b> ? Les paladins la méritent après des années de service, et tu es des nôtres depuis quelques jours. L'Ancien ne m'a rien dit. Pourquoi ferait-il ça ?",
+            "armor/round-2": "Hm. La réquisition n'a aucun sceau de la salle du conseil, et je ne trouve pas le numéro de série dans mon registre. Explique-moi ça.",
+            "armor/round-3": "Un dernier point. Je pourrais monter lui demander moi-même. Il confirmerait tout ça, n'est-ce pas ?",
+            "armor/strike": "Ça ne tient pas debout. Réfléchis bien avant de répondre.",
+            "ask-armor": "Je viens chercher mon armure assistée.",
+            "ask-orders": "Comment fonctionnent les réquisitions ?",
+            "ask-power-armor": "Comment fait-on pour mettre les sabots sur une Armure Assistée ?",
+            "caught-ok": "[…]",
             "entry": "Rivet, intendant. Rien ne quitte ces étagères sans la parole de l'Ancien.",
             "entry-promised": "Alors c'est vous. L'Ancien m'a fait prévenir.",
-            "ask-armor": "Je viens chercher mon armure assistée.",
             "given": "La voici. Traitez-la mieux que vous ne vous traitez.\n<br><br>\n<i>[Vous recevez une armure assistée]</i>",
-            "leave": "[Partir]"
+            "leave": "[Partir]",
+            "more": "J'ai une autre question.",
+            "orders-how": "Les scribes déposent les réquisitions pour ce dont le labo a besoin. L'Ancien dépose celles qu'il attribue. Une fois la commande enregistrée, elle attend ici, et je la remets sur ce comptoir à celui pour qui elle est établie, en personne.\n<br><br>\nUn Initié porte ce qu'on lui remet. Rien de plus.",
+            "own-caught": "<i>Rivet lit l'écran, puis te dévisage un long moment.</i>\n<br><br>\nUne commande au nom d'un <b>Initié</b>, pour du matériel qui ne regarde pas les Initiés. Un scribe peut avoir besoin d'un spinelle. Un Initié porte ce qu'on lui remet, et rien d'autre.\n<br><br>\nJe ne sais pas comment tu as passé ça sur mon terminal, et je ne tiens pas à le savoir. Ce n'est pas légitime. Je ne remets rien sur la parole d'un Initié, sauf si quelqu'un d'un rang supérieur descend ici se porter garant de toi en personne.\n<br><br>\nJe fais un rapport. Tu en as fini ici.",
+            "pickup-armor": "Je viens chercher une Armure Assistée. L'Ancien me l'a attribuée.",
+            "pickup-own": "Je viens chercher ma commande.",
+            "pickup-spinel": "Je viens chercher le spinelle électromagique commandé pour le scribe en chef.",
+            "power-armor-how": "Une Armure Assistée est attribuée à un Chevalier le jour où il devient Paladin. Pas avant, et pas au choix : elle vient avec le grade.\n<br><br>\nIl y a des exceptions. Rares, et sur ordre de l'Ancien uniquement, avec son sceau sur la réquisition, et c'est moi qui l'enregistre. Tout le reste est une rumeur, ou un mensonge.",
+            "sleeping-bubble": "Zzz… les réserves ouvrent à six heures. Reviens à ce moment-là.",
+            "spinel-given": "La réquisition de Cicé Rond, oui. Je ne vois pas ce que les scribes font d'un spinelle, mais un ordre est un ordre. Tiens.\n<br><br>\n<i>[Vous recevez un spinelle électromagique]</i>",
+            "start-trade": "Faisons affaire.",
+            "trade": "Des capsules, uniquement. Les Rangers ne font pas crédit. Jette un œil aux étagères, et fais vite.",
+            "who": "Rivet. Intendant des Steel Rangers.\n<br><br>\nJe tiens les stocks et je consigne chaque caisse qui entre ou qui sort. Les scribes commandent ce dont le labo a besoin, je livre ce dont les paladins ont besoin. Aucune réquisition, de part ou d'autre, ne quitte une étagère sans mon aval, et quand les caravaniers viennent frapper à la porte, c'est moi qui marchande avec eux.\n<br><br>\nSi c'est dans ce bunker et que ce n'est pas cloué au sol, c'est dans mon registre.",
+            "who-are-you": "Qui êtes-vous ?"
         }
     }
 }

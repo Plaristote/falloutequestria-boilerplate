@@ -1,0 +1,11 @@
+{
+    "quests": {
+        "capital/broken-lens-testimony": {
+            "description": "Broken Lens never met the former agent who was going to give him the documents: the Megaspells fell first. He would like to know what became of him.",
+            "description-end": "You found the agent's unsent testimony in the Obsidian Star Industries tower and brought it to Broken Lens. The story finally has an end, though nobody is left to print it.",
+            "find-testimony": "Find out what happened to Broken Lens' witness",
+            "give-testimony": "Bring the testimony to Broken Lens",
+            "title": "The Unsent Testimony"
+        }
+    }
+}

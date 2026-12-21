@@ -1,4 +1,5 @@
 import {CharacterBehaviour} from "../character.mjs";
+import Cohesion from "../components/combat/cohesion.mjs";
 import {caravanMasterName, onCaravanLeaderDied} from "../../behaviour/cristal-den/caravanLeadership.mjs";
 
 function caravanForceNextDestination(value) {
@@ -20,6 +21,15 @@ function caravanForcedNextDestination() {
 export default class extends CharacterBehaviour {
   constructor(model) {
     super(model);
+    this.leaderCohesion = new Cohesion(this, { range: 5, teammates: 2 });
+  }
+
+  get cohesion() {
+    return this.leaderCohesion;
+  }
+
+  cohesionTeam() {
+    return level.find(object => object.type == "Character" && object.objectName.indexOf("caravan-escort") == 0);
   }
 
   get dialog() {

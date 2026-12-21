@@ -30,8 +30,8 @@ export default function getFederationSlides() {
   case "player":
     return [...getThornhoofSlides(), ...getRangersSlides()];
   case "sombra":
-    return knowsThornhoof() || knowsRangers()
-      ? [slide("Thornhoof's forges and the Steel Rangers' bunkers were taken as Sentinel took everything else. Those who bowed kept their lives. Those who did not, did not.", 10000)]
+    return knowsRangers()
+      ? [slide("The Steel Rangers' bunkers were taken as Sentinel took everything else. Those who bowed kept their lives. Those who did not, did not.", 10000)]
       : [];
   }
   return [];

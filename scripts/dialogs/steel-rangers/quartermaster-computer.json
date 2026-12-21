@@ -1,0 +1,69 @@
+{
+    "answers": {
+        "cancel": {
+            "state": "entry",
+            "text": "cancel"
+        },
+        "leave": {
+            "text": "leave"
+        },
+        "order-armor": {
+            "availableHook": "canOrderArmor",
+            "hook": "chooseArmor",
+            "state": "recipient",
+            "text": "order-armor"
+        },
+        "order-spinel": {
+            "availableHook": "canOrderSpinel",
+            "hook": "chooseSpinel",
+            "state": "recipient",
+            "text": "order-spinel"
+        },
+        "to-elder": {
+            "availableHook": "canOrderForElder",
+            "hook": "placeForElder",
+            "state": "placed",
+            "text": "to-elder"
+        },
+        "to-scribe": {
+            "availableHook": "canOrderForScribe",
+            "hook": "placeForScribe",
+            "state": "placed",
+            "text": "to-scribe"
+        },
+        "to-self": {
+            "hook": "placeForSelf",
+            "state": "placed",
+            "text": "to-self"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "answers": [
+                "order-spinel",
+                "order-armor",
+                "leave"
+            ],
+            "mood": "neutral",
+            "text": "entry"
+        },
+        "placed": {
+            "answers": [
+                "leave"
+            ],
+            "mood": "neutral",
+            "text": "placed"
+        },
+        "recipient": {
+            "answers": [
+                "to-self",
+                "to-scribe",
+                "to-elder",
+                "cancel"
+            ],
+            "mood": "neutral",
+            "text": "recipient"
+        }
+    }
+}

@@ -50,6 +50,7 @@ class Changeling extends CharacterBehaviour {
     actions.pushScript({
       onTrigger: function() {
         pimp.takeSanctionedDamage(pimp.statistics.hitPoints + 1, self);
+        pimp.script.onDied();
         self.script.takeOverPimp();
       },
       onCancel: function() {

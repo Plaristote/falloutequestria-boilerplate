@@ -21,6 +21,37 @@ export default class extends SiegeHub {
     return "entry";
   }
 
+  // The player's first conversation: he can only claim to be there to help once he has heard about the situation
+  onAskedAboutSituation() {
+    this.askedAboutSituation = true;
+  }
+
+  knowsSituation() {
+    return !!this.askedAboutSituation;
+  }
+
+  // Leaf's quest about the refugees of the tavern brawl: Silvertide is the first lead
+  get refugeesFightQuest() {
+    return game.quests.getQuest("thornhoof/refugeesFight");
+  }
+
+  canAskAboutRefugeeFight() {
+    return !this.isLieutenant && !!this.refugeesFightQuest?.inProgress;
+  }
+
+  onAskedAboutRefugeeFight() {
+    const quest = this.refugeesFightQuest;
+
+    if (quest && !quest.isObjectiveCompleted("ask-silvertide"))
+      quest.completeObjective("ask-silvertide");
+  }
+
+  // The player defied Silvertide twice: the whole town turns against him
+  turnsHostile() {
+    game.diplomacy.setAsEnemy(true, "thornhoof", "player");
+    this.startFight();
+  }
+
   isLaurieDead() {
     return isLaurieDead();
   }

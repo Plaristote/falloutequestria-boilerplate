@@ -18,6 +18,11 @@
             "state": "about-place",
             "text": "ask-about-place"
         },
+        "ask-battle-support": {
+            "availableHook": "canAskBibinBattleSupport",
+            "state": "battle-support/entry",
+            "text": "ask-battle-support"
+        },
         "ask-celestial-device": {
             "availableHook": "canAskAboutCelestialDevice",
             "state": "about-celestial-device",
@@ -38,6 +43,23 @@
             "availableHook": "hasNoMoreWorkToOffer",
             "state": "work-all-done",
             "text": "ask-for-work-all-done"
+        },
+        "battle-support/argue-herd-caravans": {
+            "availableHook": "canArgueHerdWithKnowledge",
+            "state": "battle-support/convinced-knowledge",
+            "text": "battle-support/argue-herd-caravans"
+        },
+        "battle-support/argue-herd-speech": {
+            "availableHook": "canArgueHerdWithSpeech",
+            "state": "battle-support/convinced-speech",
+            "text": "battle-support/argue-herd-speech"
+        },
+        "battle-support/argue-reward": {
+            "state": "battle-support/refused",
+            "text": "battle-support/argue-reward"
+        },
+        "battle-support/cancel": {
+            "text": "battle-support/cancel"
         },
         "convince-fargo-changelings": {
             "hook": "convinceFargoChangelingsTest",
@@ -211,6 +233,37 @@
             "mood": "angry",
             "text": "about-place"
         },
+        "battle-support/convinced-knowledge": {
+            "answers": [],
+            "hook": "onCaravaneersConvinced",
+            "mood": "angry",
+            "text": "battle-support/convinced-knowledge"
+        },
+        "battle-support/convinced-speech": {
+            "answers": [],
+            "hook": "onCaravaneersConvinced",
+            "mood": "dubious",
+            "text": "battle-support/convinced-speech"
+        },
+        "battle-support/entry": {
+            "answers": [
+                "battle-support/argue-herd-caravans",
+                "battle-support/argue-herd-speech",
+                "battle-support/argue-reward",
+                "battle-support/cancel"
+            ],
+            "mood": "dubious",
+            "text": "battle-support/entry"
+        },
+        "battle-support/refused": {
+            "answers": [
+                "battle-support/argue-herd-caravans",
+                "battle-support/argue-herd-speech",
+                "battle-support/cancel"
+            ],
+            "mood": "angry",
+            "text": "battle-support/refused"
+        },
         "entry": {
             "answers": [
                 "start-thornhoof-caravan",
@@ -220,7 +273,8 @@
                 "ask-for-more-work",
                 "ask-for-work-all-done",
                 "ask-celestial-device",
-                "exit-entry"
+                "exit-entry",
+                "ask-battle-support"
             ],
             "mood": "angry",
             "text": "entry"

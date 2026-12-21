@@ -2,6 +2,8 @@ import Helper from "../helpers.mjs";
 import {skillCheck} from "../../cmap/helpers/checks.mjs";
 import {requireQuest, QuestFlags} from "../../quests/helpers.mjs";
 import {isLaurieDead, getFargoGrudge, setFargoGrudge} from "../../behaviour/cristal-den/caravanLeadership.mjs";
+import {isHerdUndefeated} from "../../quests/thornhoof/herdState.mjs";
+import {isBibinBattleRecruiting} from "../../quests/cristal-den/bibins-final-battle.mjs";
 
 export default class extends Helper {
   getEntryPoint() {
@@ -12,6 +14,30 @@ export default class extends Helper {
       return "laurie/refused";
     }
   }
+
+  // BEGIN Battle support: the Matriarch wants the caravaneers' fighters against Bibin
+  get bibinBattleQuest() {
+    return game.quests.getQuest("cristal-den/bibins-final-battle");
+  }
+
+  canAskBibinBattleSupport() {
+    return isBibinBattleRecruiting() && !this.bibinBattleQuest.isObjectiveCompleted("recruitCaravaneers");
+  }
+
+  // The player has been asked to take the Thornhoof caravan (or did it): they know what the Herd is doing to the roads
+  canArgueHerdWithKnowledge() {
+    return !!game.quests.getQuest("thornhoof/caravan") && isHerdUndefeated();
+  }
+
+  // Without that knowledge, it takes some talent to make the same case
+  canArgueHerdWithSpeech() {
+    return !this.canArgueHerdWithKnowledge() && game.player.statistics.speech > 90;
+  }
+
+  onCaravaneersConvinced() {
+    this.bibinBattleQuest.script.onCaravaneersRecruited();
+  }
+  // END Battle support
 
   onLaurieConfrontation() {
     const quest = game.quests.getQuest("thornhoof/caravan");

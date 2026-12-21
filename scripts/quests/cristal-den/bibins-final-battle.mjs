@@ -7,6 +7,16 @@ import inventoryBibinBand from "../../equipments/bibins-band.mjs";
 
 const questName = "cristal-den/bibins-final-battle";
 
+// What became of the slavers' boss condition (an end to the Potioks' discount on slaves)
+export const SlaversCondition = { None: 0, Pending: 1, Rejected: 2, Accepted: 3, Waived: 4 };
+
+// The quest is up and the player is still gathering support
+export function isBibinBattleRecruiting() {
+  const quest = game.quests.getQuest(questName);
+
+  return !!quest && quest.inProgress === true && !quest.hasVariable("battleState");
+}
+
 export function bibinFinalBattleOngoing() {
   const quest = game.quests.getQuest(questName);
   return quest && quest.getVariable("battleState") >= 1;
@@ -85,12 +95,22 @@ export default class BibinsFinalBattle extends QuestHelper {
     return level.find(object => object.scriptName == "cristal-den/bibins/final-battle-defender.mjs");
   }
 
+  get slaversCondition() {
+    return this.model.hasVariable("slaversCondition") ? this.model.getVariable("slaversCondition") : SlaversCondition.None;
+  }
+
+  set slaversCondition(value) {
+    this.model.setVariable("slaversCondition", value);
+  }
+
   onSlaversRecruited() {
-    this.model.completeObjective("recruitSlavers");
+    if (!this.model.isObjectiveCompleted("recruitSlavers"))
+      this.model.completeObjective("recruitSlavers");
   }
 
   onCaravaneersRecruited() {
-    this.model.completeObjective("recruitCaravaneers");
+    if (!this.model.isObjectiveCompleted("recruitCaravaneers"))
+      this.model.completeObjective("recruitCaravaneers");
   }
 
   onCharacterKilled(character) {

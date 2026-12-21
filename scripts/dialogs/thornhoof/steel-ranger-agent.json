@@ -46,6 +46,14 @@
         "leave": {
             "text": "leave"
         },
+        "ranger-ack-interested": {
+            "state": "call-for-quest",
+            "text": "ranger-ack-interested"
+        },
+        "ranger-ack-later": {
+            "state": "prompt",
+            "text": "ranger-ack-later"
+        },
         "rangers-arrived-reply": {
             "state": "prompt",
             "text": "rangers-arrived-reply"
@@ -65,6 +73,8 @@
         },
         "call-for-quest": {
             "answers": [
+                "lab-quest-offer-help",
+                "lab-quest-leave"
             ],
             "text": "call-for-quest"
         },
@@ -164,6 +174,8 @@
         },
         "steel-ranger-aknowledged": {
             "answers": [
+                "ranger-ack-interested",
+                "ranger-ack-later"
             ],
             "mood": "smile",
             "text": "steel-ranger-aknowledged"

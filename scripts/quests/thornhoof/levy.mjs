@@ -3,6 +3,15 @@ import {volunteersNeeded, volunteerCount, checkManpower} from "../../behaviour/t
 
 const fugitives = ["stitch", "root", "cleft"];
 
+// The hidden refugees who were spared or put to work, and are still alive: they serve without being asked
+export function fugitivesWhoServe() {
+  const trial = game.quests.getQuest("thornhoof/refugeesFight");
+
+  if (!trial || !(trial.script.refugeesSaved || trial.script.refugeesWork))
+    return [];
+  return fugitives.filter(name => game.getCharacter(`thornhoof/refugees/${name}`)?.isAlive());
+}
+
 export default class extends QuestHelper {
   initialize() {
     this.model.location = "thornhoof";
@@ -11,11 +20,8 @@ export default class extends QuestHelper {
 
   // Fugitives who were spared, or put to work, serve without being asked
   countFugitives() {
-    const trial = game.quests.getQuest("thornhoof/refugeesFight");
+    const count = fugitivesWhoServe().length;
 
-    if (!trial || !(trial.script.refugeesSaved || trial.script.refugeesWork))
-      return ;
-    const count = fugitives.filter(name => game.getCharacter(`thornhoof/refugees/${name}`)?.isAlive()).length;
     if (count > 0)
       this.addVolunteers("fugitives", count);
   }

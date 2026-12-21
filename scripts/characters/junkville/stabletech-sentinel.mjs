@@ -18,4 +18,8 @@ export class StabletechSentinel extends CharacterBehaviour {
   initialize() {
     this.model.fallUnconscious();
   }
+
+  get xpBaseValue() {
+    return game.level?.script?.powerEnabled ? 30 : 5;
+  }
 }

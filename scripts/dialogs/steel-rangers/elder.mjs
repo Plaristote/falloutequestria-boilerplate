@@ -14,6 +14,11 @@ const honorReward  = 75;
 const council = "thornhoof-council/";
 
 export default class extends DialogHelper {
+  constructor(dialog) {
+    super(dialog);
+    game.setVariable("rangerElderMet", 1); // his name can be used on a requisition (see orders.mjs)
+  }
+
   getEntryPoint() {
     if (this.isAudiencePending())
       return council + "entry";

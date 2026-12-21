@@ -1,8 +1,10 @@
 // The one spell Beryl poured into the battery, released during the battle
+import {findAllies} from "./battle.mjs";
+
 const sentries = 6;
 
 function allies() {
-  const found = level.find(object => object.objectName.indexOf("battle-allies") == 0);
+  const found = findAllies();
 
   game.playerParty.list.concat([game.player]).forEach(member => {
     if (found.indexOf(member) < 0)

@@ -1,0 +1,16 @@
+{
+    "dialogs": {
+        "steel-rangers/quartermaster-computer": {
+            "cancel": "[Retour]",
+            "entry": "<i>Le terminal s'éveille dans un léger tintement.</i>\n<br><br>\nSTEEL RANGERS · BUREAU DE L'INTENDANT · RÉQUISITIONS\n<br><br>\nLes commandes sont servies au comptoir, par l'intendant en personne.",
+            "leave": "[Se déconnecter]",
+            "order-armor": "[Commander une Armure Assistée]",
+            "order-spinel": "[Commander un spinelle électromagique]",
+            "placed": "<i>COMMANDE ENREGISTRÉE.</i>\n<br><br>\nÀ retirer au comptoir de l'intendant.",
+            "recipient": "<i>Objet sélectionné.</i>\n<br><br>\nÉTABLIR LA COMMANDE AU NOM DE :",
+            "to-elder": "[L'établir au nom du bureau de l'Ancien Ironquill]",
+            "to-scribe": "[L'établir au nom de Cicé Rond, scribe en chef]",
+            "to-self": "[L'établir à mon nom]"
+        }
+    }
+}

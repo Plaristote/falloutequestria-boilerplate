@@ -8,6 +8,10 @@ export default class Dialog {
   }
 
   runAway() {
-    this.dialog.npc.script.flee();
+    this.dialog.npc.script.runAway();
+  }
+
+  canAskAboutRangers() {
+    return game.quests.hasQuest("steel-rangers/join");
   }
 }

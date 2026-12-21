@@ -1,16 +1,26 @@
 {
     "dialogs": {
         "steel-rangers/osi-scribe": {
+            "alarm": "Stop right there. Every needle in this room just jumped, and it started when you walked in. I need to search you.",
+            "allow-search": "Go ahead.",
+            "analysis": "The crystal is tuned to something we'd file under dark magic. Its pulse looks a lot like the signal that squad followed: the one that vanished a few weeks ago in the capital ruins. We never heard from them again.\n<br><br>\nThe mark isn't in any Equestrian registry I have. It seems built to send, not to receive. Send what, to whom… I couldn't say. Which brings me back to my question: where did you find it?",
+            "dont-remember": "I don't remember.",
             "entry": "Please don't touch anything. Half of this took years to calibrate.",
             "entry-after": "I've been going over my notes about that thing of yours. I have more questions than before. Be careful with it.",
-            "alarm": "Stop right there. Every needle in this room just jumped, and it started when you walked in. I need to search you.",
+            "entry-given": "The device is locked in the back. I've run three tests already and every result is worse than the last. Thank you again.",
+            "entry-refused": "Nothing to say to you. Not while you carry that thing around.",
             "found": "<i>The scribe turns the device over and over, careful not to touch the crystal.</i>\n<br><br>\nWhere did you get this? No, wait. Let me take my readings first.",
-            "analysis": "The crystal is tuned to something we'd file under dark magic. Its pulse looks a lot like the signal our squad went after. The mark isn't in any Equestrian registry I have.\n<br><br>\nIt seems built to send, not to receive. Send what, to whom… I couldn't say. Take it back. I don't want it running in here.",
-            "refused": "Then take whatever it is out of my laboratory. Now.",
-            "allow-search": "Go ahead.",
+            "ghoul": "A ghoul, in the capital ruins, carrying <i>this</i>? And you didn't think to mention it sooner? I won't ask for details: you'd only tell me he got away. What matters is the device. I won't let it walk out of here. Leave it with me. I want it on my bench, under glass, where I can study it properly.",
+            "give-device": "Take it. Study it, and be careful.",
+            "given": "<i>The scribe takes the device in both hands, as if it could go off.</i>\n<br><br>\nThank you. The Rangers will remember this. If I learn anything, you'll hear it from me.",
+            "kept": "You're keeping a thing that may have killed an entire squad, and you won't even let us look at it? I'll be reporting this. Get out.",
+            "leave": "I'll be going.",
+            "refuse-device": "No. It stays with me.",
             "refuse-search": "Nopony's searching me.",
-            "what-is-it": "So, what is it?",
-            "leave": "I'll be going."
+            "refused": "Then take whatever it is out of my laboratory. Now.",
+            "shady-ghoul": "Some shady ghoul, in the capital.",
+            "vague": "You don't remember? Hm. Fine. Keep your secrets. But this thing is the closest we've come to answers about that squad, and I won't let it walk out of here. Leave it with me. I want it on my bench, under glass, where I can study it properly.",
+            "what-is-it": "So, what is it?"
         }
     }
 }

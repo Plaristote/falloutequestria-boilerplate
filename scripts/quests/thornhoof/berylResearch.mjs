@@ -13,6 +13,5 @@ export default class extends QuestHelper {
     if (!Herd.isCampLocated())
       requireQuest("thornhoof/resonator", QuestFlags.NormalQuest);
     requireQuest("thornhoof/batteryCharge", QuestFlags.NormalQuest);
-    requireQuest("thornhoof/levy", QuestFlags.NormalQuest).script.countFugitives();
   }
 }

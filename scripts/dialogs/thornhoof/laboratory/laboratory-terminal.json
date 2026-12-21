@@ -2,7 +2,7 @@
     "answers": {
         "go-to-scroll-logs": {
             "availableHook": "canOpenScrollLogs",
-            "state": "scroll-logs/searched",
+            "state": "scroll-logs/index",
             "text": "go-to-scroll-logs"
         },
         "leave": {
@@ -12,6 +12,30 @@
             "availableHook": "canLookUpSentinel",
             "state": "sentinel-lookup/entry",
             "text": "lookup-sentinel-imprint"
+        },
+        "scroll-logs-back": {
+            "state": "scroll-logs/index",
+            "text": "scroll-logs-back"
+        },
+        "scroll-logs-entry-1": {
+            "state": "scroll-logs/entry-1",
+            "text": "scroll-logs-entry-1"
+        },
+        "scroll-logs-entry-2": {
+            "state": "scroll-logs/entry-2",
+            "text": "scroll-logs-entry-2"
+        },
+        "scroll-logs-entry-3": {
+            "state": "scroll-logs/entry-3",
+            "text": "scroll-logs-entry-3"
+        },
+        "scroll-logs-entry-4": {
+            "state": "scroll-logs/entry-4",
+            "text": "scroll-logs-entry-4"
+        },
+        "scroll-logs-open": {
+            "state": "scroll-logs/index",
+            "text": "scroll-logs-open"
         },
         "search-computer": {
             "hook": "searchComputer",
@@ -26,10 +50,10 @@
             "hook": "searchComputer",
             "text": "search-try-again"
         },
-        "use-scroll-holodisk": {
-            "availableHook": "canUseScrollHolodisk",
-            "state": "scroll-logs/holodisk-entry",
-            "text": "use-scroll-holodisk"
+        "sentinel-destroy-attempt": {
+            "hook": "attemptDestroySentinel",
+            "state": "sentinel-lookup/destroyed",
+            "text": "sentinel-destroy-attempt"
         },
         "sentinel-imprint-attempt-self": {
             "hook": "attemptSelfImprint",
@@ -41,13 +65,13 @@
             "state": "sentinel-lookup/imprint-failure",
             "text": "sentinel-imprint-retry"
         },
-        "sentinel-destroy-attempt": {
-            "hook": "attemptDestroySentinel",
-            "state": "sentinel-lookup/destroyed",
-            "text": "sentinel-destroy-attempt"
-        },
         "sentinel-lookup-leave": {
             "text": "sentinel-lookup-leave"
+        },
+        "use-scroll-holodisk": {
+            "availableHook": "canUseScrollHolodisk",
+            "state": "scroll-logs/holodisk-entry",
+            "text": "use-scroll-holodisk"
         }
     },
     "entryPoint": "entry",
@@ -62,6 +86,34 @@
             ],
             "text": "entry"
         },
+        "scroll-logs/entry-1": {
+            "answers": [
+                "scroll-logs-back"
+            ],
+            "hook": "readScrollLog1",
+            "text": "scroll-logs/entry-1"
+        },
+        "scroll-logs/entry-2": {
+            "answers": [
+                "scroll-logs-back"
+            ],
+            "hook": "readScrollLog2",
+            "text": "scroll-logs/entry-2"
+        },
+        "scroll-logs/entry-3": {
+            "answers": [
+                "scroll-logs-back"
+            ],
+            "hook": "readScrollLog3",
+            "text": "scroll-logs/entry-3"
+        },
+        "scroll-logs/entry-4": {
+            "answers": [
+                "scroll-logs-back"
+            ],
+            "hook": "readScrollLog4",
+            "text": "scroll-logs/entry-4"
+        },
         "scroll-logs/holodisk-entry": {
             "answers": [
                 "search-give-up",
@@ -70,8 +122,20 @@
             "hook": "useScrollHolodisk",
             "text": "scroll-logs/holodisk-entry"
         },
+        "scroll-logs/index": {
+            "answers": [
+                "scroll-logs-entry-1",
+                "scroll-logs-entry-2",
+                "scroll-logs-entry-3",
+                "scroll-logs-entry-4",
+                "search-give-up"
+            ],
+            "text": "scroll-logs/index"
+        },
         "scroll-logs/searched": {
             "answers": [
+                "scroll-logs-open",
+                "leave"
             ],
             "text": "scroll-logs/searched"
         },
@@ -90,6 +154,12 @@
             ],
             "text": "search-over"
         },
+        "sentinel-lookup/destroyed": {
+            "answers": [
+                "sentinel-lookup-leave"
+            ],
+            "text": "sentinel-lookup/destroyed"
+        },
         "sentinel-lookup/entry": {
             "answers": [
                 "sentinel-imprint-attempt-self",
@@ -97,18 +167,6 @@
                 "sentinel-lookup-leave"
             ],
             "text": "sentinel-lookup/entry"
-        },
-        "sentinel-lookup/searched": {
-            "answers": [
-            ],
-            "hook": "onSentinelFilesFound",
-            "text": "sentinel-lookup/searched"
-        },
-        "sentinel-lookup/imprint-success": {
-            "answers": [
-                "sentinel-lookup-leave"
-            ],
-            "text": "sentinel-lookup/imprint-success"
         },
         "sentinel-lookup/imprint-failure": {
             "answers": [
@@ -118,17 +176,23 @@
             ],
             "text": "sentinel-lookup/imprint-failure"
         },
-        "sentinel-lookup/destroyed": {
+        "sentinel-lookup/imprint-success": {
             "answers": [
                 "sentinel-lookup-leave"
             ],
-            "text": "sentinel-lookup/destroyed"
+            "text": "sentinel-lookup/imprint-success"
         },
         "sentinel-lookup/rathian-intervenes": {
             "answers": [
                 "sentinel-lookup-leave"
             ],
             "text": "sentinel-lookup/rathian-intervenes"
+        },
+        "sentinel-lookup/searched": {
+            "answers": [
+            ],
+            "hook": "onSentinelFilesFound",
+            "text": "sentinel-lookup/searched"
         }
     }
 }

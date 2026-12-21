@@ -8,7 +8,7 @@ function rathianDiedBeforeSentinelPlotline() {
   const ending = game.getVariable("gameEnding");
 
   return !Lore.isRathianQuestStarted()
-      && !["stable-hostile", "sentinel-rathian", "sentinel-destroyed"].includes(ending);
+      && !["stable-hostile", "sentinel-rathian", "sentinel-destroyed", "sentinel-player", "sentinel-overmare"].includes(ending);
 }
 
 function getStableEndingState() {
@@ -29,11 +29,15 @@ function getStableEndingState() {
   return {
     gameEnding,
     rathianQuestStarted: Lore.isRathianQuestStarted(),
-    celestialDevice: celestialDevice.completed,
+    celestialDevice: !!celestialDevice && celestialDevice.completed,
     sentinelOutcome,
     rathianFate,
     rathianClaimedSentinel,
     overmareAlive,
+    // Taking Sentinel makes the Overmare protest (see the Overmare terminal dialog): a good speech wins the dwellers over,
+    // otherwise she keeps her seat. Without a protest, she is dead, or the dark magic took the player.
+    wonOverStable: game.getVariable("overmareProtest", null) === "won",
+    cursed: game.player.getBuff("dark-magic-buff") != null,
     sentinelLeftUntouched,
     steelRangersWarned
   };
@@ -44,8 +48,12 @@ function getStableSentinelSlides(state) {
   const texts = {
     "sentinel-overmare": "Sentinel woke for the first time in centuries, and answered exactly as it was built to: to the Overmare, and through her, to Stable 103. The robots that had slept alongside it took their places at last, ready to make good on a hundred-year-old promise.",
     "sentinel-player": state.overmareAlive
-      ? "Sentinel woke, and chose to answer to you. The Overmare stepped aside, whatever she truly felt about it kept carefully to herself, and an army built for a purpose nopony alive still remembered finally had somepony to serve."
-      : "Sentinel woke to a master who'd taken it by force. Whatever it was originally built to become was yours to decide now, with nopony left who remembered it any other way.",
+      ? (state.cursed
+        ? "Sentinel woke, and chose to answer to you. The Overmare stepped aside, whatever she truly felt about it kept carefully to herself, and an army built for a purpose nopony alive still remembered finally had somepony to serve."
+        : state.wonOverStable
+          ? "Sentinel woke, and chose to answer to you. The Overmare protested, and demanded that it be put back to sleep. You stood before the dwellers of Stable 103 and spoke, and for the first time in a hundred years, they listened to somepony who was not their Overmare."
+          : "Sentinel woke, and answered to you. It answered to the Overmare too, whose own imprint it carried. She protested, but she could not undo what was done, and neither of you could command it without the other.")
+      : "Sentinel woke, and answered to you. The Overmare was dead, and the dwellers of Stable 103 had nopony else to look to.",
     "sentinel-rathian": "Sentinel woke for the first time in centuries. Under the command of Rathian, it conquered the Crystal Wasteland, and helped him build an authoritarian state.",
     "sentinel-destroyed": "Sentinel was gone, and with it, any hope - or threat - of the old world ever coming back to claim the Crystal Wasteland. For better or for worse, its long forgotten promises are never to be fulfilled."
   };
@@ -81,7 +89,12 @@ function getStableOvermareSlides(state) {
         subtitle = "The Overmare took up the burden her predecessors had always refused. Whatever came of Sentinel from here, it would be on her terms, and her conscience.";
         break ;
       case "sentinel-player":
-        subtitle = "The Overmare kept her seat in Stable 103, ruling over dwellers who never learned just how close their home had come to changing forever - or at whose hooves.";
+        if (state.cursed)
+          subtitle = "The Overmare kept her seat in Stable 103, ruling over dwellers who never learned just how close their home had come to changing forever - or at whose hooves.";
+        else if (state.wonOverStable)
+          subtitle = "The Overmare tried to stop you, but you convinced your fellow stable dwellers. They chose you as their new leader, and she stepped down. After preparating its people, the Stable opened up to the wasteland.";
+        else
+          subtitle = "The Overmare kept her seat in Stable 103, and her imprint kept her hoof on Sentinel. Yet had woken it up, and the Stable was now open to the outside world. You became Sentinel's operative, managing the army for the Overmare.";
         break ;
       case "stable-opened":
         subtitle = "The Overmare kept her office, and, for the first time in a hundred years, stopped pretending the world outside her door didn't exist.";
@@ -90,6 +103,8 @@ function getStableOvermareSlides(state) {
         subtitle = "The Overmare remained exactly where she'd always been - ruling Stable 103 her way, certain, as ever, that she'd been right to keep it sealed.";
     }
   } else {
+    if (state.gameEnding === "sentinel-player")
+      return [{ image, subtitle: "The dwellers of Stable 103 accepted you as their leader. They had no Overmare left, and Sentinel's army stood at the doors. But they never stopped being wary: of you, and of what the wasteland had done to you.", duration: 10000 }];
     return [];
     /*subtitle = state.gameEnding === "sentinel-destroyed"
       ? "The Overmare didn't survive the night Sentinel was destroyed in front of her. Whatever she'd have said about it, she never got the chance."
@@ -97,6 +112,19 @@ function getStableOvermareSlides(state) {
   }
 
   return [{ image, subtitle, duration: 7000 }];
+}
+
+function federationText(state) {
+  const founding = "You did not replace the Crystal Wasteland's towns. You bound them: with Sentinel as its shield, you founded the Crystal Federation, a council in which each member kept its own laws and its own ponies. Whoever joined, and whoever refused, was a matter of what you had done for them.";
+  const rumors = " Rumors travelled faster than facts about the rest: a protector, a warlord, a ghost story told to frighten foals, depending on who was telling it, and how far from Stable 103 they lived.";
+
+  if (state.overmareAlive && state.wonOverStable)
+    return founding + " Stable 103 opened its door to the world under Sentinel's protection, and you led it, and the Federation, from the Overmare's old office. The dwellers walked outside for the first time, and found a world that was waiting for them.";
+  if (state.overmareAlive)
+    return founding + " The Overmare kept Stable 103 closed, and kept her hoof on Sentinel. You managed the Federation's army from the shadows, and for years it was her seal beside yours on every order.";
+  if (!state.overmareAlive)
+    return founding + " From the Overmare's old office, you led Stable 103 and the Federation. The dwellers followed, and kept a careful eye on you." + rumors;
+  return founding + rumors;
 }
 
 function getStableFutureSlides(state) {
@@ -121,14 +149,14 @@ function getStableFutureSlides(state) {
       if (game.player.getBuff("dark-magic-buff") != null) {
         return [{
           image,
-          subtitle: "At first, it looked like victory. Sentinel's army secured the Crystal Wasteland town by town, and for a while, the ponies who'd feared it started to breathe easier. But something changed within you, slowly. You became known as a cruel King, ruling through tyranny, and while you resurrected the Crystal Empire, ponies sometimes remembered fondly of the old chaotic wasteland. Some crowns remember whoever wore them last, and are patient enough to wait for somepony new.",
-          duration: 20000
+          subtitle: "Under your command, Sentinel's army secured the Crystal Wasteland town by town, and after a while, the ponies who first resisted you accepted you as their ruler. But something was changing within you, slowly and surely. You became known as a cruel King, ruling through tyranny, and while you resurrected the Crystal Empire, ponies sometimes remembered fondly of the old chaotic wasteland. To those who remember history, it appears doomed to repeat itself.",
+          duration: 23000
         }];
       }
       return [{
         image,
-        subtitle: "You did not replace the Crystal Wasteland's towns. You bound them: with Sentinel as its shield, you founded the Crystal Federation, a council in which each member kept its own laws and its own ponies. Whoever joined, and whoever refused, was a matter of what you had done for them. Rumors travelled faster than facts about the rest: a protector, a warlord, a ghost story told to frighten foals, depending on who was telling it, and how far from Stable 103 they lived.",
-        duration: 14000
+        subtitle: federationText(state),
+        duration: 16000
       }];
 
     case "sentinel-destroyed":

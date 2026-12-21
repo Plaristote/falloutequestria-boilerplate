@@ -26,6 +26,8 @@
             "lab-quest/thornhoof-help": "<p>We've already offered our help to the people of Thornhoof, in exchange for the device.</p>\n<p>Regardless of how it happens, if we acquire the device, my offer still stand. Bring the device to our headquarters, and our Elder will send a tactical squad to help this town fight back. It might seem like it isn't much, but our Paladins are heavily equipped and very well trained: a few of them will be more than enough to kick the Golden Herd's flanks back to wherever they came from.</p>",
             "leave": "Bye !",
             "prompt": "You wanted to speak with me, {{playerUsedName}} ?",
+            "ranger-ack-interested": "I'm interested. What do you have in mind ?",
+            "ranger-ack-later": "Maybe later.",
             "rangers-arrived-reply": "The Rangers keep their word. I'm only glad it worked.",
             "rangers-arrived/battery-given": "<p>I've had a talk with the Paladins that arrived to support Thornhoof. You did the right thing, {{playerUsedName}}. I'm glad you convinced the Elder to help.</p>\n<p>The council is not pleased, mind you. They wanted that battery to stay here, and you gave it to us instead. But it is for the best.</p>\n<p>At last, the Crystal Wasteland will make a stand, and present a united front against the Golden Herd.</p>",
             "rangers-arrived/help": "<p>I've had a talk with the Paladins that arrived to support Thornhoof. You did the right thing, {{playerUsedName}}. I'm glad you convinced the Elder to help.</p>\n<p>At last, the Crystal Wasteland will make a stand, and present a united front against the Golden Herd.</p>",

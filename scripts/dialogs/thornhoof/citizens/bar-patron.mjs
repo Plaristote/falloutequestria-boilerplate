@@ -1,3 +1,5 @@
+import * as Bar from "../../../behaviour/thornhoof/bar.mjs";
+
 class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
@@ -53,6 +55,22 @@ class Dialog {
       case "refugees/fight/answer-fight-followup#2":
         return { textKey: "refugees/fight/about-following", mood: "sad" };
     }
+  }
+
+  // The regulars only talk about the refugees to somepony they like
+  onAskAboutRefugees() {
+    if (Bar.regularsLikePlayer())
+      return "refugees/prompt";
+    return Bar.barReputation() >= 1 ? "refugees/distrust-reputation" : "refugees/distrust";
+  }
+
+  // The sellswords have to be drunk, and to like the player enough. Each volunteer already recruited raises the bar.
+  onAskLevy() {
+    if (!Bar.isDrunkEnough(this.dialog.npc))
+      return "levy/sober";
+    if (!Bar.regularsAcceptLevy())
+      return "levy/not-liked";
+    return "levy/offer";
   }
 
   refugeesFightAboutWoundedRefugee() {

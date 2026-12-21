@@ -94,7 +94,14 @@ export class WaterCarrier extends CharacterBehaviour {
     this.model.setVariable("currentTaskStep", value);
   }
 
+  // TODO perhaps use a RoutineComponent instead of whatever I initially did here, so we don't need this workaround anymore? Scene actors are not supposed to run their routine during the scene anyway
+  get inInterrogation() {
+    return this.model.hasVariable("inInterrogation");
+  }
+
   routine() {
+    if (this.inInterrogation)
+      return ;
     if (this.model.actionQueue.isEmpty())
       this.runRoutineStep();
   }
@@ -128,6 +135,11 @@ export class WaterCarrier extends CharacterBehaviour {
 
   leaveTask(leavePosition, leaveMethod) {
     const character = this.model;
+
+    if (this.inInterrogation) {
+      this.model.tasks.addTask(leaveMethod, 5000, 1);
+      return ;
+    }
 
     this.model.actionQueue.reset();
     this.model.actionQueue.pushMovement(leavePosition.x, leavePosition.y, leavePosition.z);

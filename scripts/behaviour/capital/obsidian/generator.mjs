@@ -5,5 +5,6 @@ export default class extends DefaultGenerator {
   onRunningChanged() {
     super.onRunningChanged();
     level.setVariable("power", this.running ? 1 : 0);
+    level.script.updateTerminals?.();
   }
 }

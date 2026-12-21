@@ -1,37 +1,53 @@
 {
     "answers": {
+        "ask-rangers": {
+            "availableHook": "canAskAboutRangers",
+            "state": "rangers",
+            "text": "ask-rangers"
+        },
+        "ask-upstairs": {
+            "state": "upstairs",
+            "text": "ask-upstairs"
+        },
         "ask-who": {
             "state": "who",
             "text": "ask-who"
         },
-        "ask-upstairs": {
-            "state": "warning",
-            "text": "ask-upstairs"
-        },
-        "ask-rangers": {
-            "state": "rangers",
-            "text": "ask-rangers"
-        },
         "brush-off": {
-            "state": "warning",
+            "state": "brushed",
             "text": "brush-off"
         },
         "call-out": {
+            "availableHook": "canCallHimOut",
             "state": "caught",
-            "text": "call-out",
-            "availableHook": "canCallHimOut"
-        },
-        "leave-him": {
-            "text": "leave-him",
-            "hook": "runAway"
+            "text": "call-out"
         },
         "going-up": {
-            "text": "going-up",
-            "hook": "runAway"
+            "state": "shrug",
+            "text": "going-up"
+        },
+        "leave-him": {
+            "hook": "runAway",
+            "text": "leave-him"
         }
     },
     "entryPoint": "entry",
     "states": {
+        "brushed": {
+            "answers": [
+                "leave-him"
+            ],
+            "mood": "dubious",
+            "text": "brushed"
+        },
+        "caught": {
+            "answers": [
+                "leave-him",
+                "going-up"
+            ],
+            "mood": "dubious",
+            "text": "caught"
+        },
         "entry": {
             "answers": [
                 "ask-who",
@@ -42,39 +58,43 @@
             "mood": "dubious",
             "text": "entry"
         },
-        "who": {
-            "answers": [
-                "ask-upstairs",
-                "ask-rangers",
-                "call-out"
-            ],
-            "mood": "smile",
-            "text": "who"
-        },
         "rangers": {
             "answers": [
+                "ask-who",
                 "ask-upstairs",
                 "call-out",
-                "brush-off"
+                "leave-him"
             ],
             "mood": "dubious",
             "text": "rangers"
         },
-        "warning": {
+        "shrug": {
             "answers": [
-                "leave-him",
-                "going-up"
+                "leave-him"
             ],
-            "mood": "shocked",
-            "text": "warning"
+            "mood": "smile",
+            "text": "shrug"
         },
-        "caught": {
+        "upstairs": {
             "answers": [
-                "leave-him",
-                "going-up"
+                "ask-who",
+                "ask-rangers",
+                "call-out",
+                "going-up",
+                "leave-him"
             ],
-            "mood": "angry",
-            "text": "caught"
+            "mood": "smile",
+            "text": "upstairs"
+        },
+        "who": {
+            "answers": [
+                "ask-upstairs",
+                "ask-rangers",
+                "call-out",
+                "leave-him"
+            ],
+            "mood": "smile",
+            "text": "who"
         }
     }
 }

@@ -1,5 +1,10 @@
 {
     "answers": {
+        "ask-about-battle-support": {
+            "availableHook": "canAskAboutBattleSupport",
+            "state": "about-battle-support",
+            "text": "ask-about-battle-support"
+        },
         "ask-about-clients": {
             "state": "about/clients",
             "text": "ask-about-clients"
@@ -31,18 +36,23 @@
     },
     "entryPoint": "entry",
     "states": {
+        "about-battle-support": {
+            "answers": [
+            ],
+            "hook": "onSentToBossOffice",
+            "mood": "laugh",
+            "text": "about-battle-support"
+        },
         "about-slavers-errand": {
             "answers": [
             ],
             "hook": "onSentToBossOffice",
-            "mood": "",
             "text": "about-slavers-errand"
         },
         "about/clients": {
             "answers": [
             ],
             "hook": "about",
-            "mood": "",
             "text": "about/clients"
         },
         "about/entry": {
@@ -53,31 +63,27 @@
                 "back-to-entry"
             ],
             "hook": "about",
-            "mood": "",
             "text": "about/entry"
         },
         "about/evil": {
             "answers": [
             ],
             "hook": "about",
-            "mood": "",
             "text": "about/evil"
         },
         "about/getting-slaves": {
             "answers": [
             ],
             "hook": "about",
-            "mood": "",
             "text": "about/getting-slaves"
         },
         "entry": {
             "answers": [
                 "ask-about-slavers",
                 "ask-about-slavers-errand",
-                "exit-from-entry"
+                "exit-from-entry",
+                "ask-about-battle-support"
             ],
-            "hook": "",
-            "mood": "",
             "text": "entry"
         }
     }

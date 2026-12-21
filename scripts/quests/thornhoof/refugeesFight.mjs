@@ -98,6 +98,11 @@ export default class extends QuestHelper {
         level.script.hiddenRefugees.executeCharacters();
         break ;
     }
+    // They serve in the militia: counted now, whether the levy started before or after the trial
+    const levy = game.quests.getQuest("thornhoof/levy");
+
+    if (levy && (solution == "mercy" || solution == "labor"))
+      levy.script.countFugitives();
     this.model.completed = true;
   }
 

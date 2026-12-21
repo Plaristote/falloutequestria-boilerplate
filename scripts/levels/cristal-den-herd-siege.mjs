@@ -20,6 +20,28 @@ export default class extends LevelBase {
     return Array.from(level.findGroup("herd").objects);
   }
 
+  onLoaded() {
+    super.onLoaded();
+    level.tasks.addUniqueTask("watchEnforcersInHideout", 1200, 0);
+  }
+
+  watchEnforcersInHideout() {
+    if (!this.herdWarDeclared) {
+      const zone = level.getTileZone("building");
+
+      if (zone && this.herders.some(character => character.isAlive())) {
+        const intruder = this.scouts.some(scout => {
+          return scout.isAlive() && !scout.unconscious && zone.isInside(scout.position.x, scout.position.y, scout.floor);
+        });
+
+        if (intruder)
+          this.declareHerdWar(false);
+      }
+      return true;
+    }
+    return false;
+  }
+
   onExit() {
     if (this.playerFledFromWar)
       this.onPlayerFled();
@@ -60,23 +82,24 @@ export default class extends LevelBase {
   // The herd and the enforcers are now enemies, and the herd attacks on sight. The player's side is dragged into it:
   // the player is at war with the enforcers (a faction of their own, so not with the Crystal Den as a whole, which
   // only happens if the player runs away: see onPlayerFled).
-  declareHerdWar() {
-    if (this.herdWarDeclared)
-      return ;
-    const herd   = this.herders.filter(character => character.isAlive());
-    const scouts = this.scouts.filter(character => character.isAlive());
+  declareHerdWar(playerInvolved = true) {
+    if (!this.herdWarDeclared) {
+      const herd   = this.herders.filter(character => character.isAlive());
+      const scouts = this.scouts.filter(character => character.isAlive());
 
-    herd.forEach(herder => {
-      herder.attacksOnSight = true;
-      scouts.forEach(scout => {
-        herder.addGrudge(scout);
-        scout.addGrudge(herder);
+      herd.forEach(herder => {
+        herder.attacksOnSight = true;
+        scouts.forEach(scout => {
+          herder.addGrudge(scout);
+          scout.addGrudge(herder);
+        });
       });
-    });
-    game.diplomacy.setAsEnemy(true, "player", this.enforcerFaction);
-    game.playerParty.requireJoinCombat();
-    // Both sides converge on each other instead of waiting for the first duel to be settled
-    herd.concat(scouts).forEach(character => character.script.seekAndDestroy.enable());
+      if (playerInvolved)
+        game.diplomacy.setAsEnemy(true, "player", this.enforcerFaction);
+      game.playerParty.requireJoinCombat();
+      // Both sides converge on each other instead of waiting for the first duel to be settled
+      herd.concat(scouts).forEach(character => character.script.seekAndDestroy.enable());
+    }
   }
 
   // The herd leaves its hideout and goes after every enforcer

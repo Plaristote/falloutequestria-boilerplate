@@ -5,9 +5,15 @@ import * as incidents from "../behaviour/incidents/index.mjs";
 // The only characters spawned by code: the two Shadow Ponies of the ambush
 // Placed alive in the editor: the Shadow Ponies got them long before the player arrives
 const rangerBodies = [1, 2, 3].map(n => `floor#4.signal-hall.bos-corpses.bos-corpse#${n}`);
+// The OSI terminals, placed in the editor
+export const terminalPaths = ["floor#2.accounting.terminal", "floor#5.office.terminal", "floor#5.lab.terminal"];
 const ambushPositions = [[25, 19, 3], [19, 25, 3]];
 
 export default class extends LevelBase {
+  get interiorAmbiance() {
+    return "dirty-room";
+  }
+
   get exteriorAmbiance() {
     return "town-ruins";
   }
@@ -15,6 +21,11 @@ export default class extends LevelBase {
   onLoaded() {
     super.onLoaded();
     this.killRangers();
+    this.updateTerminals();
+  }
+
+  updateTerminals() {
+    terminalPaths.forEach(path => level.findObject(path)?.script?.updateSprite());
   }
 
   killRangers() {

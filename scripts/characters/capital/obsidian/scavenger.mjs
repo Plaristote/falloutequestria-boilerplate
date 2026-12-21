@@ -1,15 +1,72 @@
 import {CharacterBehaviour} from "../../character.mjs";
 
-// Where he disappears, on floor 1
-const exit = {x: 13, y: 13, z: 0};
+// His way out: the hatch to the tunnels (26,12). He walks to the tile beside it and disappears.
+const exit = {x: 27, y: 12, z: 0};
+const bubbleCount = 4;
 
 export default class extends CharacterBehaviour {
-  get fleeing() {
-    return this.model.hasVariable("fleeing");
+  get talkedTo() {
+    return this.model.hasVariable("talkedTo");
   }
 
+  // He talks once. After that, only evasive remarks.
   get dialog() {
-    return this.fleeing ? null : "capital/obsidian/scavenger";
+    return this.talkedTo ? null : "capital/obsidian/scavenger";
+  }
+
+  get textBubbles() {
+    return [...Array(bubbleCount).keys()].map(n => ({
+      content: i18n.t(`dialogs.capital/obsidian/scavenger.bubble-${n + 1}`), duration: 2800
+    }));
+  }
+
+  // Hidden until the player detects him (sneak ability comes from his character sheet). Sneaking is saved.
+  initialize() {
+    if (this.model.isAlive())
+      this.model.toggleSneaking(true);
+  }
+
+  // The player spotted him: he speaks first, once
+  onDetected() {
+    if (!this.model.isAlive() || this.talkedTo)
+      return ;
+    if (!this.canAutoTalk())
+      return this.model.tasks.addUniqueTask("onDetectedRetry", 1000, 1);
+    this.startDialog();
+  }
+
+  onDetectedRetry() {
+    this.onDetected();
+  }
+
+  // He spotted the player first: he slips away, unless a conversation holds him back
+  onCharacterDetected(character) {
+    if (character === game.player && this.model.isAlive())
+      this.flee();
+    super.onCharacterDetected(character);
+  }
+
+  startDialog(dialog = null) {
+    this.pauseForDialog();
+    super.startDialog(dialog);
+  }
+
+  onTalkTo(...args) {
+    if (!this.talkedTo)
+      this.pauseForDialog();
+    return super.onTalkTo(...args);
+  }
+
+  pauseForDialog() {
+    this.model.setVariable("talking", 1);
+    this.model.actionQueue.reset();
+  }
+
+  // Both ends of the conversation: back to hiding, and to the hatch
+  runAway() {
+    this.model.unsetVariable("talking");
+    this.model.hidden = true;
+    this.flee();
   }
 
   get hasReachedExit() {
@@ -21,8 +78,6 @@ export default class extends CharacterBehaviour {
   }
 
   flee() {
-    if (this.fleeing)
-      return ;
     this.model.setVariable("fleeing", 1);
     this.model.tasks.addUniqueTask("fleeTick", 500, 0);
   }
@@ -31,6 +86,8 @@ export default class extends CharacterBehaviour {
   fleeTick() {
     if (!this.model.isAlive())
       this.model.tasks.removeTask("fleeTick");
+    else if (this.model.hasVariable("talking"))
+      return ;
     else if (this.hasReachedExit)
       this.vanish();
     else if (!level.isInCombat(this.model) && this.model.actionQueue.isEmpty()) {

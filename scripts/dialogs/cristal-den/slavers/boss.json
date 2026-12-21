@@ -5,6 +5,26 @@
             "state": "slavers-errand/entry",
             "text": "ask-about-slavers-errand"
         },
+        "ask-battle-support": {
+            "availableHook": "canAskBattleSupport",
+            "hook": "onAskBattleSupport",
+            "text": "ask-battle-support"
+        },
+        "battle-support/not-yet": {
+            "text": "battle-support/not-yet"
+        },
+        "battle-support/pass-condition": {
+            "state": "battle-support/pass-condition-answer",
+            "text": "battle-support/pass-condition"
+        },
+        "battle-support/refuse-condition": {
+            "text": "battle-support/refuse-condition"
+        },
+        "battle-support/urgency": {
+            "availableHook": "canWaiveBattleCondition",
+            "state": "battle-support/urgency-answer",
+            "text": "battle-support/urgency"
+        },
         "meeting-oopsie": {
             "text": "meeting-oopsie"
         },
@@ -60,10 +80,48 @@
     },
     "entryPoint": "meeting",
     "states": {
+        "battle-support/closed": {
+            "answers": [
+                "battle-support/urgency",
+                "battle-support/refuse-condition"
+            ],
+            "mood": "angry",
+            "text": "battle-support/closed"
+        },
+        "battle-support/entry": {
+            "answers": [
+                "battle-support/pass-condition",
+                "battle-support/urgency",
+                "battle-support/refuse-condition"
+            ],
+            "mood": "cocky",
+            "text": "battle-support/entry"
+        },
+        "battle-support/pass-condition-answer": {
+            "answers": [
+            ],
+            "hook": "onBattleConditionPassed",
+            "mood": "cocky",
+            "text": "battle-support/pass-condition-answer"
+        },
+        "battle-support/reminder": {
+            "answers": [
+                "battle-support/not-yet",
+                "battle-support/urgency"
+            ],
+            "text": "battle-support/reminder"
+        },
+        "battle-support/urgency-answer": {
+            "answers": [
+            ],
+            "hook": "onBattleConditionWaived",
+            "text": "battle-support/urgency-answer"
+        },
         "meeting": {
             "answers": [
                 "ask-about-slavers-errand",
-                "meeting-oopsie"
+                "meeting-oopsie",
+                "ask-battle-support"
             ],
             "mood": "angry",
             "text": "meeting"
@@ -74,7 +132,6 @@
                 "slavers-errand/ask-escort-discount",
                 "slavers-errand/cannot-buy"
             ],
-            "mood": "",
             "text": "on-negociate-even-further-beyond"
         },
         "slavers-errand/about-potiok-deal": {
@@ -82,8 +139,6 @@
                 "slavers-errand/ask-for-slaves",
                 "slavers-errand/about-explosions"
             ],
-            "hook": "",
-            "mood": "",
             "text": "slavers-errand/about-potiok-deal"
         },
         "slavers-errand/entry": {
@@ -92,7 +147,6 @@
                 "slavers-errand/ask-for-slaves"
             ],
             "hook": "loadSlaversErrandQuest",
-            "mood": "",
             "text": "slavers-errand/entry"
         },
         "slavers-errand/escort-offer": {
@@ -101,7 +155,6 @@
                 "slavers-errand/decline-escort",
                 "slavers-errand/cannot-buy"
             ],
-            "hook": "",
             "mood": "cocky",
             "text": "slavers-errand/escort-offer"
         },
@@ -117,7 +170,8 @@
             "text": "slavers-errand/negociate"
         },
         "slavers-errand/on-escort-accepted": {
-            "answers": [],
+            "answers": [
+            ],
             "hook": "onEscortAccepted",
             "mood": "cocky",
             "text": "slavers-errand/on-escort-accepted"
@@ -126,8 +180,6 @@
             "answers": [
                 "slavers-errand/ask-for-slaves"
             ],
-            "hook": "",
-            "mood": "",
             "text": "slavers-errand/on-explosions"
         },
         "slavers-errand/on-negociate-even-further-beyond": {
@@ -136,8 +188,6 @@
                 "slavers-errand/ask-escort-discount",
                 "slavers-errand/cannot-buy"
             ],
-            "hook": "",
-            "mood": "",
             "text": "slavers-errand/on-negociate-even-further-beyond"
         },
         "slavers-errand/on-negociate-failure": {
@@ -157,11 +207,11 @@
                 "slavers-errand/cannot-buy"
             ],
             "hook": "onNegociateFurther",
-            "mood": "",
             "text": "slavers-errand/on-negociate-further"
         },
         "slavers-errand/on-slaves-bought": {
-            "answers": [],
+            "answers": [
+            ],
             "hook": "onSlavesBought",
             "mood": "cocky",
             "text": "slavers-errand/on-slaves-bought"
@@ -173,8 +223,6 @@
                 "slavers-errand/negociate-outraged",
                 "slavers-errand/cannot-buy"
             ],
-            "hook": "",
-            "mood": "",
             "text": "slavers-errand/slave-sale"
         }
     }

@@ -108,7 +108,8 @@ export default class Dialog {
   }
 
   givePlaques() {
-    this.joinQuest.script.turnIn();
+    if (this.joinQuest.script.turnIn())
+      level.script.unlockBunkerDoor?.();
   }
 
   toldAboutSteelRangers() {

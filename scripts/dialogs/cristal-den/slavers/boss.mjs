@@ -1,10 +1,45 @@
 import * as Checks from "../../../cmap/helpers/checks.mjs";
 import {escortDiscountRate} from "../../../quests/cristal-den/slavers-errand.mjs";
+import {isBibinBattleRecruiting, SlaversCondition} from "../../../quests/cristal-den/bibins-final-battle.mjs";
 
 class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
   }
+
+  // BEGIN Battle support: the Matriarch wants the slavers' fighters against Bibin
+  get battleQuest() {
+    return game.quests.getQuest("cristal-den/bibins-final-battle");
+  }
+
+  canAskBattleSupport() {
+    return isBibinBattleRecruiting() && !this.battleQuest.isObjectiveCompleted("recruitSlavers");
+  }
+
+  onAskBattleSupport() {
+    switch (this.battleQuest.script.slaversCondition) {
+      case SlaversCondition.Pending:
+        return "battle-support/reminder";
+      case SlaversCondition.Rejected:
+        return "battle-support/closed";
+    }
+    return "battle-support/entry";
+  }
+
+  // Past a speech of 100, the player can talk him out of the condition for the time being
+  canWaiveBattleCondition() {
+    return game.player.statistics.speech > 100;
+  }
+
+  onBattleConditionPassed() {
+    this.battleQuest.script.slaversCondition = SlaversCondition.Pending;
+  }
+
+  onBattleConditionWaived() {
+    this.battleQuest.script.slaversCondition = SlaversCondition.Waived;
+    this.battleQuest.script.onSlaversRecruited();
+  }
+  // END Battle support
 
   loadSlaversErrandQuest() {
     this.slaversErrand = game.quests.getQuest("cristal-den/slavers-errand");

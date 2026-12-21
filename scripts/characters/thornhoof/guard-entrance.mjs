@@ -17,7 +17,14 @@ export default class extends GuardBehaviour {
   get dialog() {
     if (!this.metPlayer)
       return "thornhoof/entry-guard";
+    if (game.getVariable("silvertideDead", 0) == 1 && isSiegeActive())
+      return "thornhoof/silvertide";
     return null;
+  }
+
+  // Tells Silvertide's dialog that her lieutenant is the one speaking
+  get isSiegeLieutenant() {
+    return true;
   }
 
   get speakOnDetection() {

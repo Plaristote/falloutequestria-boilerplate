@@ -1,7 +1,7 @@
 import {CharacterBehaviour} from "../character.mjs";
 import SeekAndDestroyComponent from "../components/seekAndDestroy.mjs";
 import {SquadFighterComponent} from "../components/squadFighter.mjs";
-import {isBattleRunning} from "../../behaviour/thornhoof/battle.mjs";
+import {isBattleRunning, findAllies} from "../../behaviour/thornhoof/battle.mjs";
 
 export default class extends CharacterBehaviour {
   constructor(model) {
@@ -19,7 +19,7 @@ export default class extends CharacterBehaviour {
   }
 
   get squad() {
-    return level.find(object => object.objectName.indexOf("battle-allies") == 0);
+    return findAllies();
   }
 
   // The closest warrior, so that the column doesn't walk past one camp to reach another

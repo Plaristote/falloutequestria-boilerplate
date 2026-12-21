@@ -1,3 +1,5 @@
+import {isBibinBattleRecruiting} from "../../../quests/cristal-den/bibins-final-battle.mjs";
+
 class Dialog {
   constructor(dialog) {
     this.dialog = dialog;
@@ -22,6 +24,11 @@ class Dialog {
     const quest =  game.quests.getQuest("cristal-den/slavers-errand");
 
     return quest && !quest.isObjectiveCompleted("fetchSlaves");
+  }
+
+  canAskAboutBattleSupport() {
+    const quest = game.quests.getQuest("cristal-den/bibins-final-battle");
+    return isBibinBattleRecruiting() && !quest.isObjectiveCompleted("recruitSlavers");
   }
 
   onSentToBossOffice() {

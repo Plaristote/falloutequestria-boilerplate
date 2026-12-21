@@ -22,3 +22,12 @@ export function give() {
   game.player.inventory.addItemOfType("power-armor");
   requireQuest("steel-rangers/powerArmor", QuestFlags.NormalQuest).script.collect();
 }
+
+export function giveByForgedOrder() {
+  const quest = game.quests.getQuest("steel-rangers/powerArmor");
+
+  game.setVariable("rangerPowerArmorGiven", 1);
+  game.player.inventory.addItemOfType("power-armor");
+  if (quest && quest.inProgress)
+    quest.script.collect();
+}

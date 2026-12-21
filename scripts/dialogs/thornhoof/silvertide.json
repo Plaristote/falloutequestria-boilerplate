@@ -8,6 +8,16 @@
             "state": "meeting/introduce-quest",
             "text": "ask-about-caravan"
         },
+        "ask-about-levy": {
+            "availableHook": "canAskAboutLevy",
+            "hook": "onAskedAboutLevy",
+            "text": "ask-about-levy"
+        },
+        "ask-about-refugee-fight": {
+            "availableHook": "canAskAboutRefugeeFight",
+            "state": "refugee-fight/entry",
+            "text": "ask-about-refugee-fight"
+        },
         "ask-whats-going-on": {
             "state": "meeting/about-situation",
             "text": "ask-whats-going-on"
@@ -16,13 +26,22 @@
             "state": "meeting/about-reward",
             "text": "ask-whats-in-it-for-player"
         },
+        "ask-whats-needed": {
+            "state": "meeting/wanted-to-help",
+            "text": "ask-whats-needed"
+        },
         "ask-youre-silvertide": {
             "state": "meeting/confirm-identity",
             "text": "ask-youre-silvertide"
         },
         "came-to-help": {
+            "availableHook": "knowsSituation",
             "state": "meeting/wanted-to-help",
             "text": "came-to-help"
+        },
+        "came-to-help-pressed": {
+            "state": "meeting/grudging-trust",
+            "text": "came-to-help-pressed"
         },
         "caravan-ask-about-compensation": {
             "availableHook": "canClaimAdvanceOnCaravan",
@@ -55,6 +74,15 @@
             "state": "caravan-arrival/outro",
             "text": "caravan-not-looking-forward-for-next-jobs"
         },
+        "defy-silvertide": {
+            "state": "meeting/hostile",
+            "text": "defy-silvertide"
+        },
+        "dont-see-problem": {
+            "availableHook": "knowsSituation",
+            "state": "meeting/challenged",
+            "text": "dont-see-problem"
+        },
         "justify-failure-forgot": {
             "state": "caravan-arrival/failure-justify-forgotten",
             "text": "justify-failure-forgot"
@@ -73,12 +101,48 @@
             "availableHook": "isLaurieDead",
             "text": "leave"
         },
+        "levy-accept": {
+            "availableHook": "canStartLevy",
+            "hook": "startLevy",
+            "state": "levy/accepted",
+            "text": "levy-accept"
+        },
+        "levy-ask-where": {
+            "state": "levy/where",
+            "text": "levy-ask-where"
+        },
+        "levy-back": {
+            "state": "entry",
+            "text": "levy-back"
+        },
+        "levy-decline": {
+            "state": "entry",
+            "text": "levy-decline"
+        },
         "not-a-hero-accept": {
             "state": "meeting/quest-accepted",
             "text": "not-a-hero-accept"
         },
         "not-a-hero-reject": {
             "text": "not-a-hero-reject"
+        },
+        "refugee-fight-ask-camp": {
+            "state": "refugee-fight/camp",
+            "text": "refugee-fight-ask-camp"
+        },
+        "refugee-fight-ask-culprits": {
+            "state": "refugee-fight/culprits",
+            "text": "refugee-fight-ask-culprits"
+        },
+        "refugee-fight-ask-start": {
+            "state": "refugee-fight/suggest-regulars",
+            "text": "refugee-fight-ask-start"
+        },
+        "refugee-fight-done": {
+            "text": "refugee-fight-done"
+        },
+        "refugee-fight-go-tavern": {
+            "text": "refugee-fight-go-tavern"
         },
         "reject-caravan-quest": {
             "state": "meeting/quest-rejected",
@@ -225,12 +289,60 @@
         },
         "entry": {
             "answers": [
+                "ask-about-refugee-fight",
+                "ask-about-levy",
                 "siege/ask-status",
                 "siege/report-camp",
                 "siege/leave"
             ],
             "hook": "entryText",
             "text": "entry"
+        },
+        "levy/accepted": {
+            "answers": [
+                "levy-back",
+                "siege/leave"
+            ],
+            "hook": "levyAcceptedText",
+            "mood": "neutral",
+            "text": "levy/accepted"
+        },
+        "levy/entry": {
+            "answers": [
+                "levy-ask-where",
+                "levy-accept",
+                "levy-decline"
+            ],
+            "hook": "levyEntryText",
+            "mood": "neutral",
+            "text": "levy/entry"
+        },
+        "levy/status": {
+            "answers": [
+                "levy-ask-where",
+                "levy-back"
+            ],
+            "hook": "levyStatusText",
+            "mood": "neutral",
+            "text": "levy/status"
+        },
+        "levy/status-done": {
+            "answers": [
+                "levy-back",
+                "siege/leave"
+            ],
+            "hook": "levyStatusDoneText",
+            "mood": "smile",
+            "text": "levy/status-done"
+        },
+        "levy/where": {
+            "answers": [
+                "levy-accept",
+                "levy-back"
+            ],
+            "hook": "levyWhereText",
+            "mood": "dubious",
+            "text": "levy/where"
         },
         "meeting/about-reward": {
             "answers": [
@@ -252,16 +364,41 @@
         "meeting/about-situation": {
             "answers": [
                 "came-to-help",
+                "dont-see-problem",
                 "ask-youre-silvertide"
             ],
+            "hook": "onAskedAboutSituation",
             "text": "meeting/about-situation"
+        },
+        "meeting/challenged": {
+            "answers": [
+                "came-to-help-pressed",
+                "defy-silvertide"
+            ],
+            "mood": "angry",
+            "text": "meeting/challenged"
         },
         "meeting/confirm-identity": {
             "answers": [
                 "came-to-help",
+                "dont-see-problem",
                 "ask-whats-going-on"
             ],
             "text": "meeting/confirm-identity"
+        },
+        "meeting/grudging-trust": {
+            "answers": [
+                "ask-whats-needed"
+            ],
+            "mood": "dubious",
+            "text": "meeting/grudging-trust"
+        },
+        "meeting/hostile": {
+            "answers": [
+            ],
+            "hook": "turnsHostile",
+            "mood": "angry",
+            "text": "meeting/hostile"
         },
         "meeting/introduce-quest": {
             "answers": [
@@ -315,6 +452,7 @@
         },
         "meeting/re-entry": {
             "answers": [
+                "ask-about-refugee-fight",
                 "accept-caravan-quest",
                 "ask-whats-in-it-for-player",
                 "reject-caravan-quest"
@@ -327,6 +465,44 @@
                 "ask-about-caravan"
             ],
             "text": "meeting/wanted-to-help"
+        },
+        "refugee-fight/camp": {
+            "answers": [
+                "refugee-fight-ask-culprits",
+                "refugee-fight-ask-start",
+                "refugee-fight-done"
+            ],
+            "mood": "neutral",
+            "text": "refugee-fight/camp"
+        },
+        "refugee-fight/culprits": {
+            "answers": [
+                "refugee-fight-ask-camp",
+                "refugee-fight-ask-start",
+                "refugee-fight-done"
+            ],
+            "mood": "neutral",
+            "text": "refugee-fight/culprits"
+        },
+        "refugee-fight/entry": {
+            "answers": [
+                "refugee-fight-ask-camp",
+                "refugee-fight-ask-culprits",
+                "refugee-fight-ask-start",
+                "refugee-fight-done"
+            ],
+            "hook": "onAskedAboutRefugeeFight",
+            "mood": "dubious",
+            "text": "refugee-fight/entry"
+        },
+        "refugee-fight/suggest-regulars": {
+            "answers": [
+                "refugee-fight-ask-camp",
+                "refugee-fight-ask-culprits",
+                "refugee-fight-go-tavern"
+            ],
+            "mood": "smile",
+            "text": "refugee-fight/suggest-regulars"
         },
         "siege/battle-started": {
             "answers": [

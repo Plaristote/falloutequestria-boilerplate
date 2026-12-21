@@ -59,7 +59,8 @@ export default class Pimp extends CharacterBehaviour {
 
   onDied() {
     const quest = requireQuest("cristal-den/pimp-changeling", QuestFlags.HiddenQuest);
-    quest.script.onPimpKilled();
+    if (!quest.isObjectiveCompleted("killPimp"))
+      quest.script.onPimpKilled();
   }
 
   runSleepRoutine() {

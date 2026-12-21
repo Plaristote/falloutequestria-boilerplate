@@ -17,21 +17,20 @@ export default class extends LevelBase {
     level.tasks.addUniqueTask("watchTrespassers", 1000, 0);
   }
 
+  // Rivet is placed in the editor (group storage-room). The one this level used to spawn on its own is dropped.
   setupQuartermaster() {
-    if (!level.hasVariable("quartermaster") && !level.findObject("quartermaster")) {
-      spawnCharacter({
-        name: "quartermaster", sheet: "steel-rangers/quartermaster", script: "steel-rangers/quartermaster.mjs",
-        position: [12, 33, 0]
-      });
-      level.setVariable("quartermaster", 1);
-    }
+    const placed = level.findObject("storage-room.quartermaster");
+    const spawned = level.findObject("quartermaster");
+
+    if (placed && spawned && spawned !== placed)
+      level.deleteObject(spawned);
   }
 
   setupCouncil() {
     if (Council.isElderAlive() && !level.findObject("elder")) {
       spawnCharacter({
         name: "elder", sheet: "steel-rangers/elder", script: "steel-rangers/elder.mjs",
-        position: [25, 34, councilFloor]
+        position: [Council.elderPost.x, Council.elderPost.y, Council.elderPost.z]
       });
     }
     if (!level.hasVariable("councilGuards")) {
@@ -47,6 +46,7 @@ export default class extends LevelBase {
   }
 
   receiveGuest() {
+    level.findObject("elder")?.script.unlockOffice?.();
     level.insertPartyIntoZone(game.playerParty, "council-room-guests");
     level.tasks.addUniqueTask("receiveGuestTask", 1000, 1);
   }

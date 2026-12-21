@@ -6,11 +6,21 @@ import * as Herd from "../../quests/thornhoof/herdState.mjs";
 const faction = "steel-rangers";
 const visitVar = "rangerCouncilVisit";
 const confiscatedVar = "rangerConfiscatedWeapons";
+const banishedVar = "rangerBanished";
+const banishmentReputation = -100;
+
+export const elderPost = { x: 34, y: 37, z: 3 };
 
 export function isRangerMember() {
+  if (isBanished())
+    return false;
   const join = game.quests.getQuest("steel-rangers/join");
 
   return game.player.statistics.perks.indexOf("steel-ranger") >= 0 || !!(join && join.completed && !join.failed);
+}
+
+export function isBanished() {
+  return game.getVariable(banishedVar, 0) == 1;
 }
 
 export function areRangersHostile() {
@@ -34,7 +44,7 @@ export function canSeeElder() {
   const battery = game.quests.getQuest("steel-rangers/hoarfrostQuest");
   const audience = game.quests.getQuest("steel-rangers/reinforcements");
 
-  if (!isElderAlive() || areRangersHostile())
+  if (!isElderAlive() || areRangersHostile() || isBanished())
     return false;
   if (audience)
     return audience.inProgress;
@@ -125,6 +135,22 @@ export function cancelReinforcements() {
     audience.script.refuse("attacked");
   else if (column && column.inProgress && !column.script.departed)
     column.script.cancel();
+}
+
+// The player was caught lying to the Rangers (a forged order, a false pretense): they lose their membership and are
+// sent back outside, and Cabbit does not let them in again. Not a war: the Rangers simply want nothing to do with them.
+export function banish() {
+  if (isBanished())
+    return ;
+  game.setVariable(banishedVar, 1);
+  game.unsetVariable(visitVar);
+  game.player.statistics.togglePerk("steel-ranger", false);
+  game.dataEngine.addReputation(faction, banishmentReputation);
+  cancelReinforcements();
+  game.switchToLevel("steel-ranger-entrance", "elevator-exit", () => {
+    level.script.lockBunkerDoor?.();
+    level.script.announceBanishment?.();
+  });
 }
 
 export function turnRangersHostile() {

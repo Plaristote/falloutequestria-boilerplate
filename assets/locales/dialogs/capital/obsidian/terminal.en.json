@@ -1,0 +1,35 @@
+{
+    "dialogs": {
+        "capital/obsidian/terminal": {
+            "acc-hidden": "Restore the deleted lines. (Science)",
+            "acc-payments": "Open the facilities and security ledger.",
+            "acc-personnel": "Open the personnel transfers.",
+            "accounting/entry": "<b>OBSIDIAN STAR INDUSTRIES · ACCOUNTING</b>\n<br>Facilities and security ledger.\n<br><br>\nSelect a record.",
+            "accounting/hidden": "<b>RECOVERED FRAGMENT OF A DELETED LINE</b>\n<br><br>\nQuarterly transfer to the <i>Umbridge Research Annex</i>: \"containment of the Fragment\" and \"specimen upkeep\". Approved by Dr. Midnight Shard.",
+            "accounting/payments": "<b>LEDGER · FACILITIES AND SECURITY</b>\n<br><br>\nMonthly transfer to the <i>Escort and Security Contractor</i>: \"protection of off-site laboratories\". Site: not specified. Inspection reports: none filed. Authorized by: the Board (initials illegible).\n<br><br>\n<i>Auditor's note: no site, no inspections, no invoices from the sites themselves. Cleared on instruction from above.</i>",
+            "accounting/personnel": "<b>PERSONNEL · TRANSFER</b>\n<br><br>\nColonel Iron Vein, from the Escort and Security Contractor. New post: Head of Security. Start date: eight days after the Cadence escort incident. Pay: 40% above the previous contract.\n<br><br>\nReason for leaving the previous employer: \"dismissed for the failure of the escort mission.\"\n<br><br>\n<i>Note: the dismissal is for the record only. Colonel Vein reports to the Board.</i>",
+            "back": "Back to the list.",
+            "exp-hidden": "Restore the deleted inventory. (Science)",
+            "exp-suspension": "Open the suspension order.",
+            "exp-tests": "Open the test log.",
+            "experiments/entry": "<b>UMBRIDGE · CONTROL RESONATOR PROJECT</b>\n<br>Copy of the project file.\n<br><br>\nSelect a record.",
+            "experiments/hidden": "<b>RECOVERED INVENTORY</b>\n<br><br>\nPrototype 2: removed from storage. Signed out by: [name erased]. Date: the week the Megaspells fell. Not returned.",
+            "experiments/suspension": "<b>ORDER · PROJECT SUSPENDED</b>\n<br><br>\nThree subjects broke containment during test 41. The Board orders the project frozen and the prototypes crated.\n<br><br>\n<i>The device cannot work as designed. We lack what the Fragment itself would give.</i>",
+            "experiments/tests": "<b>TEST LOG · PROTOTYPE 2</b>\n<br><br>\nShadow Pony response: 3 trials out of 40. The operator loses the link after about eleven minutes, and the subjects then ignore all orders.\n<br><br>\nRecommendation: more power and longer tests.",
+            "leave-terminal": "Log out.",
+            "off-cleanup": "Read the message from the Head of Security.",
+            "off-hidden": "Restore the deleted invoice. (Science)",
+            "off-patience": "Read the Board's answer.",
+            "off-timetable": "Read the memo from Dr. Midnight Shard.",
+            "off-unlock": "Unlock the safe.",
+            "off-vial": "Read the memo about Violet Vial.",
+            "offices/cleanup": "<b>TO: THE BOARD · FROM: THE HEAD OF SECURITY</b>\n<br><br>\nThe loose end is cut. The former agent will not be keeping his appointment with the journalist. His testimony was never sent. I have it, and it is locked in my safe until you decide what to do with it. No copies remain.\n<br><br>\nThe journalist does not know the agent existed. He can stay that way.\n<br><br>\n<i>The safe in this office answers only to an authorized session on this terminal.</i>",
+            "offices/entry": "<b>OBSIDIAN STAR INDUSTRIES · BOARD MEMOS</b>\n<br>Archived internal messages.\n<br><br>\nSelect a memo.",
+            "offices/hidden": "<b>RECOVERED INVOICE</b>\n<br><br>\nCrate 1, \"Fragment\": from OSI to the Umbridge Research Annex. Handling: two escorts, no night transport. Do not open. Do not leave alone.",
+            "offices/patience": "<b>TO: DR. MIDNIGHT SHARD · FROM: THE BOARD</b>\n<br><br>\nRequest denied. A premature awakening would cost us everything we have built. The war gives us cover, and the war gives us time. Nopony gains by forcing the pace. Patience is not weakness.",
+            "offices/timetable": "<b>TO: THE BOARD · FROM: DR. MIDNIGHT SHARD</b>\n<br><br>\nThe Fragment has been stable for a full season. There is no reason to wait for the war to end. I need the Umbridge budget doubled and the staff moved out of the old quarters. The timetable stands: the sooner, the better.",
+            "offices/unlocked": "<i>Behind the terminal, a lock gives way with a dull clack.</i>",
+            "offices/vial": "<b>TO: SECURITY · FROM: THE BOARD</b>\n<br><br>\nRe: Violet Vial. His Shadow Knight, sent after the Princess, was reckless and unauthorized. Nevertheless, he answers to Dr. Shard, and the Board will not hand him to the authorities. Keep him in the building. Remove all mention of him from the files."
+        }
+    }
+}

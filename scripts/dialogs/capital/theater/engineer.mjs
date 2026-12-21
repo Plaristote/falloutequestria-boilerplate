@@ -128,6 +128,10 @@ export default class extends DialogHelper {
     return reputation >= 100 ? "celestial-device/accept-craft-parts" : "celestial-device/negociate-craft-parts";
   }
 
+  knowsRangersLead() {
+    return game.hasVariable("journalistSawRangers");
+  }
+
   isRepairTrainingAvailable() {
     return !this.dialog.npc.hasVariable("trained-with")
         && this.dialog.npc.statistics.repair > game.player.statistics.repair;

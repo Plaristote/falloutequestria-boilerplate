@@ -1,0 +1,23 @@
+{
+    "dialogs": {
+        "thornhoof/bartender": {
+            "ask-about-drinks": "Qu'est-ce que vous avez en pression ?",
+            "ask-about-round": "J'aimerais offrir une tournée à toute la salle.",
+            "drink-applejack": "De l'applejack, s'il vous plaît.",
+            "entry": "Bienvenue. Installe-toi, et dis-moi ce que tu bois.",
+            "entry-regular": "Déjà de retour ? Tant mieux, les habitués sont de meilleure humeur quand tu es là. Qu'est-ce que ce sera ?",
+            "exit-without-drinks": "Rien pour moi, merci.",
+            "order-drink": "La bière, c'est {{beerPrice}} capsules. Le whisky, {{whiskeyPrice}}, et il tape fort. L'applejack, {{applejackPrice}}, c'est moi qui le fais. Le Sparkle Cola, {{sparkleColaPrice}}.<br>Je sais, c'est plus cher qu'ailleurs. Le siège a rendu tout rare.",
+            "order-drink-alt": "Autre chose ?",
+            "round-back": "Parlons d'autre chose.",
+            "round-beer": "Une tournée de bière pour tout le monde. Je trinque avec eux.",
+            "round-leave": "Santé !",
+            "round-whiskey": "Une tournée de whisky pour tout le monde. Je trinque avec eux.",
+            "round/nobody": "Il n'y a personne à qui offrir un verre. Reviens quand la salle aura soif.",
+            "round/offer": "Pour tout le monde ici ? Ça fait {{roundClientCount}} poneys, et tu boiras avec eux : une tournée de bière revient à {{roundBeerPrice}} capsules, une tournée de whisky à {{roundWhiskeyPrice}}.<br>Tout le monde boit ce que je sers. Personne ne laisse un toast inachevé dans mon bar.",
+            "round/served": "Toute la salle lève son verre à ta santé. Ils ne l'oublieront pas. Autre chose ?",
+            "round/served-passed-out": "Toute la salle boit à ta santé, bruyamment. Un peu trop : certains finissent le nez sur leur table. Je les ferai traîner dans un coin. Autre chose ?",
+            "round/too-expensive": "{{roundClientCount}} gosiers assoiffés, ça se paie, et tu boiras avec eux. Même une tournée de bière coûte {{roundBeerPrice}} capsules, et il t'en manque."
+        }
+    }
+}

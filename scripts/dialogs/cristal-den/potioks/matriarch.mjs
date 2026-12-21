@@ -15,6 +15,7 @@ import {enforcersKnowAboutHerdScouts} from "../../../quests/cristal-den/copper.m
 import {RanchAccess} from "../../../levels/cristal-den-ranch.mjs";
 import {skillContest} from "../../../cmap/helpers/checks.mjs";
 import {HEIRS, isHeirDead} from "../../../quests/cristal-den/potioks.mjs";
+import {SlaversCondition} from "../../../quests/cristal-den/bibins-final-battle.mjs";
 import {
   Rating,
   rateHeir,
@@ -241,6 +242,30 @@ export default class Dialog extends DialogHelper  {
     return this.bibinBattleQuest.isObjectiveCompleted("recruitSlavers")
         && !this.bibinBattleQuest.isObjectiveCompleted("recruitCaravaneers")
   }
+
+  // BEGIN Slavers' condition: the boss wants an end to the Potioks' discount on slaves
+  slaversConditionPending() {
+    return this.bibinBattleQuest.script.slaversCondition === SlaversCondition.Pending
+        && !this.bibinBattleQuest.isObjectiveCompleted("recruitSlavers");
+  }
+
+  hasBusinessAcumen() {
+    return game.player.statistics.barter > 65;
+  }
+
+  lacksBusinessAcumen() {
+    return !this.hasBusinessAcumen();
+  }
+
+  rejectSlaversCondition() {
+    this.bibinBattleQuest.script.slaversCondition = SlaversCondition.Rejected;
+  }
+
+  acceptSlaversCondition() {
+    this.bibinBattleQuest.script.slaversCondition = SlaversCondition.Accepted;
+    this.bibinBattleQuest.script.onSlaversRecruited();
+  }
+  // END Slavers' condition
 
   triggerBibinBattle() {
     this.bibinBattleQuest.script.startBattle();

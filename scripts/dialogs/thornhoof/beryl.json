@@ -10,11 +10,6 @@
             "state": "charge",
             "availableHook": "canTalkCharge"
         },
-        "about-levy": {
-            "text": "about-levy",
-            "state": "levy",
-            "availableHook": "canTalkLevy"
-        },
         "leave": {
             "text": "leave"
         },
@@ -88,7 +83,6 @@
             "answers": [
                 "about-search",
                 "about-charge",
-                "about-levy",
                 "leave"
             ],
             "mood": "neutral",
@@ -99,7 +93,6 @@
             "answers": [
                 "about-search",
                 "about-charge",
-                "about-levy",
                 "leave"
             ],
             "mood": "neutral"
@@ -194,14 +187,6 @@
                 "leave"
             ],
             "mood": "smile"
-        },
-        "levy": {
-            "text": "levy",
-            "answers": [
-                "back",
-                "leave"
-            ],
-            "mood": "neutral"
         }
     }
 }

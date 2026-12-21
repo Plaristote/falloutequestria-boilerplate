@@ -71,6 +71,7 @@ class PatrolProcess extends CaravanProcess {
 
   onDestinationReached() {
     this.quest.completeObjective("patrol");
+    game.setVariable("patrolEscortSurvivors", this.party ? this.party.list.length : 0);
     super.onDestinationReached();
   }
 }

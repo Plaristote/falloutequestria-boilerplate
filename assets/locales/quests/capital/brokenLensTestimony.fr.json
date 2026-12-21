@@ -1,0 +1,11 @@
+{
+    "quests": {
+        "capital/broken-lens-testimony": {
+            "description": "Broken Lens n'a jamais rencontré l'ancien agent qui devait lui remettre des documents : les mégasorts sont tombés avant. Il aimerait savoir ce qu'il est devenu.",
+            "description-end": "Tu as trouvé le témoignage jamais envoyé de l'agent dans la tour d'Obsidian Star Industries, et tu l'as apporté à Broken Lens. L'histoire a enfin une fin, même s'il ne reste plus personne pour l'imprimer.",
+            "find-testimony": "Découvrir ce qui est arrivé au témoin de Broken Lens",
+            "give-testimony": "Apporter le témoignage à Broken Lens",
+            "title": "Le témoignage jamais envoyé"
+        }
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "dialogs": {
+        "thornhoof/bartender": {
+            "ask-about-drinks": "What do you have on tap ?",
+            "ask-about-round": "I'd like to buy a round for the room.",
+            "drink-applejack": "Applejack, please.",
+            "entry": "Welcome. Pull up a stool, and tell me what you're drinking.",
+            "entry-regular": "Back again ? Good, the regulars are in a better mood when you are around. What'll it be ?",
+            "exit-without-drinks": "Nothing for me, thanks.",
+            "order-drink": "Beer is {{beerPrice}} caps. Whiskey is {{whiskeyPrice}}, and it hits hard. Applejack is {{applejackPrice}}, I make it myself. Sparkle Cola is {{sparkleColaPrice}}.<br>I know, it's more than you'd pay elsewhere. The siege made everything scarce.",
+            "order-drink-alt": "Something else ?",
+            "round-back": "Let's talk about something else.",
+            "round-beer": "A round of beer for everypony. I'll drink with them.",
+            "round-leave": "Cheers !",
+            "round-whiskey": "A round of whiskey for everypony. I'll drink with them.",
+            "round/nobody": "There's nopony in here to buy for. Come back when the room has some thirst.",
+            "round/offer": "For everypony in here ? That's {{roundClientCount}} of them, and you'll be drinking with them: a round of beer comes to {{roundBeerPrice}} caps, a round of whiskey to {{roundWhiskeyPrice}}.<br>Everypony drinks what I pour. Nopony leaves a toast unfinished in my bar.",
+            "round/served": "The whole room raises its glass to you. They won't forget it. Anything else ?",
+            "round/served-passed-out": "The whole room drinks to you, loudly. Maybe too loudly: some of them end up face down on their tables. I'll have them dragged to a corner. Anything else ?",
+            "round/too-expensive": "{{roundClientCount}} thirsty ponies add up, and you'll be drinking with them. Even a round of beer is {{roundBeerPrice}} caps, and you're short."
+        }
+    }
+}

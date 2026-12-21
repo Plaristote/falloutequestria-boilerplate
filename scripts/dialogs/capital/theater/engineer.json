@@ -19,6 +19,11 @@
             "state": "intro/about-generator",
             "text": "ask-about-generator"
         },
+        "ask-about-rangers": {
+            "availableHook": "knowsRangersLead",
+            "state": "rangers/intro",
+            "text": "ask-about-rangers"
+        },
         "ask-crystal-replacement": {
             "state": "intro/help-offered",
             "text": "ask-crystal-replacement"
@@ -35,6 +40,22 @@
             "availableHook": "canStartCelestialDeviceRightAway",
             "hook": "celestialDeviceAskToCraft",
             "text": "ask-make-celestial-device-parts"
+        },
+        "ask-rangers-after": {
+            "state": "rangers/after",
+            "text": "ask-rangers-after"
+        },
+        "ask-rangers-bunker": {
+            "state": "rangers/bunker",
+            "text": "ask-rangers-bunker"
+        },
+        "ask-rangers-job": {
+            "state": "rangers/job",
+            "text": "ask-rangers-job"
+        },
+        "ask-rangers-past": {
+            "state": "rangers/past",
+            "text": "ask-rangers-past"
         },
         "ask-suggestion-celestial-device-arm": {
             "state": "celestial-device/introduction",
@@ -132,6 +153,9 @@
         },
         "negociate-craft-parts-reject": {
             "text": "negociate-craft-parts-reject"
+        },
+        "rangers-enough": {
+            "text": "rangers-enough"
         },
         "repair-has-no-skills": {
             "state": "repair/reject-help",
@@ -241,6 +265,7 @@
             "answers": [
                 "crystal-prompt-success",
                 "crystal-prompt-not-yet",
+                "ask-about-rangers",
                 "crystal-prompt-leave"
             ],
             "mood": "dubious",
@@ -274,6 +299,7 @@
                 "ask-to-learn",
                 "ask-about-celestial-device",
                 "ask-about-celeestial-device-parts",
+                "ask-about-rangers",
                 "entry-leave"
             ],
             "hook": "cocky",
@@ -325,11 +351,56 @@
                 "introduction-engineer",
                 "ask-about-generator",
                 "generator-offer-help",
+                "ask-about-rangers",
                 "introduction-leave"
             ],
             "hook": "introduction",
             "mood": "angry",
             "text": "introduction"
+        },
+        "rangers/after": {
+            "answers": [
+                "ask-rangers-job",
+                "ask-rangers-bunker",
+                "rangers-enough"
+            ],
+            "mood": "dubious",
+            "text": "rangers/after"
+        },
+        "rangers/bunker": {
+            "answers": [
+                "ask-rangers-job",
+                "ask-rangers-after",
+                "rangers-enough"
+            ],
+            "mood": "neutral",
+            "text": "rangers/bunker"
+        },
+        "rangers/intro": {
+            "answers": [
+                "ask-rangers-past",
+                "rangers-enough"
+            ],
+            "mood": "dubious",
+            "text": "rangers/intro"
+        },
+        "rangers/job": {
+            "answers": [
+                "ask-rangers-bunker",
+                "ask-rangers-after",
+                "rangers-enough"
+            ],
+            "mood": "dubious",
+            "text": "rangers/job"
+        },
+        "rangers/past": {
+            "answers": [
+                "ask-rangers-job",
+                "ask-rangers-bunker",
+                "rangers-enough"
+            ],
+            "mood": "laugh",
+            "text": "rangers/past"
         },
         "repair/entry": {
             "answers": [

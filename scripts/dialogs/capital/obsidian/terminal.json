@@ -1,0 +1,199 @@
+{
+    "answers": {
+        "acc-back": {
+            "state": "accounting/entry",
+            "text": "back"
+        },
+        "acc-hidden": {
+            "availableHook": "canDecryptAccounting",
+            "state": "accounting/hidden",
+            "text": "acc-hidden"
+        },
+        "acc-payments": {
+            "state": "accounting/payments",
+            "text": "acc-payments"
+        },
+        "acc-personnel": {
+            "state": "accounting/personnel",
+            "text": "acc-personnel"
+        },
+        "exp-back": {
+            "state": "experiments/entry",
+            "text": "back"
+        },
+        "exp-hidden": {
+            "availableHook": "canDecryptExperiments",
+            "state": "experiments/hidden",
+            "text": "exp-hidden"
+        },
+        "exp-suspension": {
+            "state": "experiments/suspension",
+            "text": "exp-suspension"
+        },
+        "exp-tests": {
+            "state": "experiments/tests",
+            "text": "exp-tests"
+        },
+        "leave-terminal": {
+            "text": "leave-terminal"
+        },
+        "off-back": {
+            "state": "offices/entry",
+            "text": "back"
+        },
+        "off-cleanup": {
+            "state": "offices/cleanup",
+            "text": "off-cleanup"
+        },
+        "off-hidden": {
+            "availableHook": "canDecryptOffices",
+            "state": "offices/hidden",
+            "text": "off-hidden"
+        },
+        "off-patience": {
+            "state": "offices/patience",
+            "text": "off-patience"
+        },
+        "off-timetable": {
+            "state": "offices/timetable",
+            "text": "off-timetable"
+        },
+        "off-unlock": {
+            "availableHook": "canUnlockSafe",
+            "hook": "unlockSafe",
+            "state": "offices/unlocked",
+            "text": "off-unlock"
+        },
+        "off-vial": {
+            "state": "offices/vial",
+            "text": "off-vial"
+        }
+    },
+    "entryPoint": "accounting/entry",
+    "states": {
+        "accounting/entry": {
+            "answers": [
+                "acc-payments",
+                "acc-personnel",
+                "acc-hidden",
+                "leave-terminal"
+            ],
+            "text": "accounting/entry"
+        },
+        "accounting/hidden": {
+            "answers": [
+                "acc-back"
+            ],
+            "hook": "decryptedAccounting",
+            "text": "accounting/hidden"
+        },
+        "accounting/payments": {
+            "answers": [
+                "acc-personnel",
+                "acc-hidden",
+                "acc-back"
+            ],
+            "text": "accounting/payments"
+        },
+        "accounting/personnel": {
+            "answers": [
+                "acc-payments",
+                "acc-hidden",
+                "acc-back"
+            ],
+            "text": "accounting/personnel"
+        },
+        "experiments/entry": {
+            "answers": [
+                "exp-tests",
+                "exp-suspension",
+                "exp-hidden",
+                "leave-terminal"
+            ],
+            "text": "experiments/entry"
+        },
+        "experiments/hidden": {
+            "answers": [
+                "exp-back"
+            ],
+            "hook": "decryptedExperiments",
+            "text": "experiments/hidden"
+        },
+        "experiments/suspension": {
+            "answers": [
+                "exp-tests",
+                "exp-hidden",
+                "exp-back"
+            ],
+            "text": "experiments/suspension"
+        },
+        "experiments/tests": {
+            "answers": [
+                "exp-suspension",
+                "exp-hidden",
+                "exp-back"
+            ],
+            "text": "experiments/tests"
+        },
+        "offices/cleanup": {
+            "answers": [
+                "off-unlock",
+                "off-back"
+            ],
+            "text": "offices/cleanup"
+        },
+        "offices/entry": {
+            "answers": [
+                "off-timetable",
+                "off-patience",
+                "off-vial",
+                "off-cleanup",
+                "off-hidden",
+                "off-unlock",
+                "leave-terminal"
+            ],
+            "text": "offices/entry"
+        },
+        "offices/hidden": {
+            "answers": [
+                "off-back"
+            ],
+            "hook": "decryptedOffices",
+            "text": "offices/hidden"
+        },
+        "offices/patience": {
+            "answers": [
+                "off-timetable",
+                "off-vial",
+                "off-cleanup",
+                "off-back"
+            ],
+            "text": "offices/patience"
+        },
+        "offices/timetable": {
+            "answers": [
+                "off-patience",
+                "off-vial",
+                "off-cleanup",
+                "off-back"
+            ],
+            "text": "offices/timetable"
+        },
+        "offices/unlocked": {
+            "answers": [
+                "off-back"
+            ],
+            "text": "offices/unlocked"
+        },
+        "offices/vial": {
+            "answers": [
+                "off-timetable",
+                "off-patience",
+                "off-cleanup",
+                "off-hidden",
+                "off-back"
+            ],
+            "text": "offices/vial"
+        }
+    }
+}

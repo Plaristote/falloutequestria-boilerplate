@@ -147,6 +147,38 @@ class Dialog extends DialogHelper {
         && game.dataEngine.getReputation("junkville") > 50;
   }
 
+  get barterDiscount() {
+    const quest = game.quests.getQuest("junkville/getRathianParts");
+
+    if (!quest || quest.hidden || !quest.completed || !quest.isObjectiveCompleted("giveParts"))
+      return 0;
+    return quest.hasVariable("withDiscount") ? 0.1 : 0.05;
+  }
+
+  stashValue(stash, buyer, seller) {
+    if (typeof stash.evaluateValue === "function")
+      return stash.evaluateValue(buyer, seller);
+    let total = 0;
+
+    for (let i = 0 ; i < stash.items.length ; ++i) {
+      const item = stash.items[i];
+      const quantity = item.quantity ?? 1;
+      const unit = typeof item.script?.evaluateValue === "function" ? item.script.evaluateValue(buyer, seller) : item.value;
+
+      total += unit * quantity;
+    }
+    return total;
+  }
+
+  acceptBarter(playerStash, npcStash) {
+    const npc = this.dialog.npc;
+    const player = this.dialog.player;
+    const offered = this.stashValue(playerStash, npc, player);
+    const asked = this.stashValue(npcStash, player, npc);
+
+    return offered >= Math.floor(asked * (1 - this.barterDiscount));
+  }
+
   onExit() {
     if (this.shouldOfferRathianPartsQuest())
       return "rathian-parts-quest";

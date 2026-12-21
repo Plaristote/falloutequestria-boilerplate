@@ -1,0 +1,35 @@
+{
+    "dialogs": {
+        "capital/obsidian/terminal": {
+            "acc-hidden": "Restaurer les lignes supprimées. (Science)",
+            "acc-payments": "Ouvrir le registre des installations et de la sécurité.",
+            "acc-personnel": "Ouvrir les transferts de personnel.",
+            "accounting/entry": "<b>OBSIDIAN STAR INDUSTRIES · COMPTABILITÉ</b>\n<br>Registre des installations et de la sécurité.\n<br><br>\nChoisis un enregistrement.",
+            "accounting/hidden": "<b>FRAGMENT RÉCUPÉRÉ D'UNE LIGNE SUPPRIMÉE</b>\n<br><br>\nVirement trimestriel à l'<i>Annexe de recherche Umbridge</i> : « confinement du Fragment » et « entretien des spécimens ». Approuvé par le Dr Midnight Shard.",
+            "accounting/payments": "<b>REGISTRE · INSTALLATIONS ET SÉCURITÉ</b>\n<br><br>\nVirement mensuel au <i>Prestataire d'escorte et de sécurité</i> : « protection de laboratoires extérieurs ». Site : non précisé. Rapports d'inspection : aucun. Autorisé par : le Conseil (paraphes illisibles).\n<br><br>\n<i>Note de l'auditeur : aucun site, aucune inspection, aucune facture émanant des sites eux-mêmes. Validé sur instruction d'en haut.</i>",
+            "accounting/personnel": "<b>PERSONNEL · TRANSFERT</b>\n<br><br>\nColonel Iron Vein, en provenance du Prestataire d'escorte et de sécurité. Nouveau poste : Chef de la sécurité. Prise de fonction : huit jours après l'incident de l'escorte de Cadence. Salaire : 40 % au-dessus du contrat précédent.\n<br><br>\nMotif de départ de l'employeur précédent : « renvoyé pour l'échec de la mission d'escorte ».\n<br><br>\n<i>Note : le renvoi n'est là que pour la forme. Le colonel Vein répond devant le Conseil.</i>",
+            "back": "Retour à la liste.",
+            "exp-hidden": "Restaurer l'inventaire supprimé. (Science)",
+            "exp-suspension": "Ouvrir l'ordre de suspension.",
+            "exp-tests": "Ouvrir le journal des essais.",
+            "experiments/entry": "<b>UMBRIDGE · PROJET RÉSONATEUR DE CONTRÔLE</b>\n<br>Copie du dossier du projet.\n<br><br>\nChoisis un enregistrement.",
+            "experiments/hidden": "<b>INVENTAIRE RÉCUPÉRÉ</b>\n<br><br>\nPrototype 2 : sorti du stockage. Signé par : [nom effacé]. Date : la semaine de la chute des mégasorts. Non rendu.",
+            "experiments/suspension": "<b>ORDRE · PROJET SUSPENDU</b>\n<br><br>\nTrois sujets ont brisé le confinement pendant l'essai 41. Le Conseil ordonne de geler le projet et de mettre les prototypes en caisse.\n<br><br>\n<i>L'appareil ne peut pas fonctionner comme prévu. Il nous manque ce que le Fragment lui-même apporterait.</i>",
+            "experiments/tests": "<b>JOURNAL D'ESSAIS · PROTOTYPE 2</b>\n<br><br>\nRéponse des Poneys des Ombres : 3 essais sur 40. L'opérateur perd le lien au bout d'environ onze minutes, et les sujets ignorent alors tous les ordres.\n<br><br>\nRecommandation : plus de puissance et des essais plus longs.",
+            "leave-terminal": "Se déconnecter.",
+            "off-cleanup": "Lire le message du chef de la sécurité.",
+            "off-hidden": "Restaurer la facture supprimée. (Science)",
+            "off-patience": "Lire la réponse du Conseil.",
+            "off-timetable": "Lire la note du Dr Midnight Shard.",
+            "off-unlock": "Déverrouiller le coffre.",
+            "off-vial": "Lire la note sur Violet Vial.",
+            "offices/cleanup": "<b>À : LE CONSEIL · DE : LE CHEF DE LA SÉCURITÉ</b>\n<br><br>\nLe dernier maillon est coupé. L'ancien agent ne se rendra pas à son rendez-vous avec le journaliste. Son témoignage n'a jamais été envoyé. Je l'ai, et il est enfermé dans mon coffre jusqu'à ce que vous décidiez de ce qu'il devient. Il n'en reste aucune copie.\n<br><br>\nLe journaliste ignore que cet agent a existé. Il peut continuer.\n<br><br>\n<i>Le coffre de ce bureau ne répond qu'à une session autorisée sur ce terminal.</i>",
+            "offices/entry": "<b>OBSIDIAN STAR INDUSTRIES · NOTES DU CONSEIL</b>\n<br>Messages internes archivés.\n<br><br>\nChoisis une note.",
+            "offices/hidden": "<b>FACTURE RÉCUPÉRÉE</b>\n<br><br>\nCaisse 1, « Fragment » : d'OSI à l'Annexe de recherche Umbridge. Manutention : deux escortes, aucun transport de nuit. Ne pas ouvrir. Ne pas laisser seul.",
+            "offices/patience": "<b>À : DR MIDNIGHT SHARD · DE : LE CONSEIL</b>\n<br><br>\nDemande refusée. Un éveil prématuré nous coûterait tout ce que nous avons bâti. La guerre nous donne une couverture, et la guerre nous donne du temps. Personne n'a rien à gagner à forcer l'allure. La patience n'est pas une faiblesse.",
+            "offices/timetable": "<b>À : LE CONSEIL · DE : DR MIDNIGHT SHARD</b>\n<br><br>\nLe Fragment est stable depuis une saison entière. Il n'y a aucune raison d'attendre la fin de la guerre. Il me faut le budget d'Umbridge doublé et le personnel sorti des anciens locaux. Le calendrier tient : le plus tôt sera le mieux.",
+            "offices/unlocked": "<i>Derrière le terminal, un verrou cède dans un claquement sourd.</i>",
+            "offices/vial": "<b>À : SÉCURITÉ · DE : LE CONSEIL</b>\n<br><br>\nObjet : Violet Vial. Son Chevalier d'Ombre, envoyé contre la Princesse, était imprudent et non autorisé. Néanmoins, il répond devant le Dr Shard, et le Conseil ne le livrera pas aux autorités. Gardez-le dans le bâtiment. Retirez toute mention de lui des dossiers."
+        }
+    }
+}

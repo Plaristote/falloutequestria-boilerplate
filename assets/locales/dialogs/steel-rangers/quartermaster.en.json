@@ -1,11 +1,41 @@
 {
     "dialogs": {
         "steel-rangers/quartermaster": {
+            "armor-1-barter": "Does it matter? A Power Armor leaves your shelves, and a grateful Initiate remembers who made it easy.",
+            "armor-1-speech": "I brought back the plaques of the lost squad. The Elder says that is worth more than years of service.",
+            "armor-2-science": "The terminal drops seals when the registry syncs. A known fault. Check the logs.",
+            "armor-2-speech": "The seal comes with the delivery. That's the procedure the Elder set for this one.",
+            "armor-3-barter": "Log it delivered and let it rest. I'm sure your trouble can be made worth it.",
+            "armor-3-speech": "Wake the Elder over a requisition? Go ahead. He said no interruptions about this one.",
+            "armor-abandon": "On second thought, I'll come back later.",
+            "armor-retry": "[Try again]",
+            "armor/caught": "That's enough. I've heard three lies and I believed none of them. An Initiate does not get a Power Armor on a requisition like this, and there is no order from the Elder. There never was.\n<br><br>\nYou're not a Ranger. Not any more.",
+            "armor/convinced": "<i>Rivet rubs his eyes.</i>\n<br><br>\nFine. Sign here. Take her, and if the Elder asks, I never saw you.\n<br><br>\n<i>[You receive a Power Armor]</i>",
+            "armor/round-1": "A Power Armor, assigned to an <b>Initiate</b>? Paladins earn those after years of service, and you've been one of us for a few days. The Elder told me nothing of it. Why would he do that?",
+            "armor/round-2": "Hm. The requisition has no seal from the council room, and I don't see the serial in my registry. Explain that.",
+            "armor/round-3": "One last thing. I could climb up and ask him myself. He'd confirm all this, wouldn't he?",
+            "armor/strike": "That doesn't add up. Think carefully before you answer again.",
+            "ask-armor": "I'm here for my Power Armor.",
+            "ask-orders": "How do requisitions work?",
+            "ask-power-armor": "How does one get their hooves on a Power Armor?",
+            "caught-ok": "[…]",
             "entry": "Rivet, quartermaster. Nothing leaves these shelves without the Elder's word.",
             "entry-promised": "So you're the one. The Elder sent word.",
-            "ask-armor": "I'm here for my Power Armor.",
             "given": "Here she is. Treat her better than you treat yourself.\n<br><br>\n<i>[You receive a Power Armor]</i>",
-            "leave": "[Leave]"
+            "leave": "[Leave]",
+            "more": "I have another question.",
+            "orders-how": "Scribes file requisitions for what the lab needs. The Elder files the ones he assigns. Once an order is logged, it waits here, and I hand it over this counter to whoever it is made out to, in person.\n<br><br>\nAn Initiate carries what he is issued. Nothing more.",
+            "own-caught": "<i>Rivet reads the screen, then looks up at you for a long moment.</i>\n<br><br>\nAn order in an <b>Initiate's</b> name, for gear no Initiate has any business with. A scribe might need a spinel. An Initiate carries what he is issued, and nothing else.\n<br><br>\nI don't know how you got this past my terminal, and I don't care to learn. It is not legitimate. I release nothing on an Initiate's word, not unless somepony of rank comes down here and vouches for you in person.\n<br><br>\nI'm reporting this. You're done here.",
+            "pickup-armor": "I'm here to collect a Power Armor. The Elder assigned it to me.",
+            "pickup-own": "I'm here to collect my order.",
+            "pickup-spinel": "I'm here to collect the electromagic spinel ordered for the head scribe.",
+            "power-armor-how": "A Power Armor is assigned to a Knight the day he is promoted to Paladin. Not before, and not by choice: the rank comes with it.\n<br><br>\nThere are exceptions. Rare ones, and only on the Elder's order, with his seal on the requisition, and I log it myself. Anything else is a rumor, or a lie.",
+            "sleeping-bubble": "Zzz… the stores open at six. Come back then.",
+            "spinel-given": "Cice Road's requisition, yes. I can't see what the scribes want with a spinel, but an order is an order. Here.\n<br><br>\n<i>[You receive an electromagic spinel]</i>",
+            "start-trade": "Let's trade.",
+            "trade": "Caps only. The Rangers don't run tabs. Take a look at what's on the shelves, and be quick about it.",
+            "who": "Rivet. Quartermaster of the Steel Rangers.\n<br><br>\nI keep the stock and list every crate that comes in or goes out. The scribes order what the lab needs, I deliver what the paladins need. No requisition from either side leaves a shelf without my approval, and when the caravaneers come knocking, I'm the one who haggles with them.\n<br><br>\nIf it's in this bunker and it isn't nailed down, it's in my ledger.",
+            "who-are-you": "Who are you?"
         }
     }
 }

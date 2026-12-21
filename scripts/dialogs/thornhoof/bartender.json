@@ -1,0 +1,88 @@
+{
+    "answers": {
+        "ask-about-drinks": {
+            "hook": "openDrink",
+            "state": "order-drink",
+            "text": "ask-about-drinks"
+        },
+        "ask-about-round": {
+            "hook": "onAskAboutRound",
+            "text": "ask-about-round"
+        },
+        "exit-without-drinks": {
+            "text": "exit-without-drinks"
+        },
+        "round-back": {
+            "state": "entry",
+            "text": "round-back"
+        },
+        "round-beer": {
+            "availableHook": "canPayBeerRound",
+            "hook": "payBeerRound",
+            "text": "round-beer"
+        },
+        "round-leave": {
+            "text": "round-leave"
+        },
+        "round-whiskey": {
+            "availableHook": "canPayWhiskeyRound",
+            "hook": "payWhiskeyRound",
+            "text": "round-whiskey"
+        }
+    },
+    "entryPoint": "entry",
+    "states": {
+        "entry": {
+            "answers": [
+                "ask-about-drinks",
+                "ask-about-round",
+                "exit-without-drinks"
+            ],
+            "hook": "entryText",
+            "text": "entry"
+        },
+        "order-drink": {
+            "answers": [],
+            "hook": "barDialog",
+            "mood": "smile",
+            "text": "order-drink"
+        },
+        "round/nobody": {
+            "answers": [
+                "round-back"
+            ],
+            "text": "round/nobody"
+        },
+        "round/offer": {
+            "answers": [
+                "round-beer",
+                "round-whiskey",
+                "round-back"
+            ],
+            "text": "round/offer"
+        },
+        "round/served": {
+            "answers": [
+                "round-back",
+                "round-leave"
+            ],
+            "mood": "smile",
+            "text": "round/served"
+        },
+        "round/served-passed-out": {
+            "answers": [
+                "round-back",
+                "round-leave"
+            ],
+            "mood": "smile",
+            "text": "round/served-passed-out"
+        },
+        "round/too-expensive": {
+            "answers": [
+                "round-back"
+            ],
+            "mood": "dubious",
+            "text": "round/too-expensive"
+        }
+    }
+}

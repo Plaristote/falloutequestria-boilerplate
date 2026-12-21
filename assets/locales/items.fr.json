@@ -22,6 +22,9 @@
         "use": "Utiliser"
     },
     "item-descriptions": {
+        "ranger-plaque": "Une plaque d'identification Steel Ranger, cabossée et roussie. Le nom est à peine lisible.",
+        "osi-strange-device": "Un assemblage artisanal autour d'un cristal sombre, frappé d'une marque qui ne te dit rien. Il bourdonne faiblement. Impossible de savoir à quoi il sert.",
+        "osi-testimony-holodisk": "Un holodisque. Il semble contenir un témoignage à propos d'une opération sous faux drapeau ciblant des ambassadeurs du Royaume de Cristal, par quelqu'un nommé Striker Wind.",
         "5.56-ammo": "Munition standard des fusils d'assaut.",
         "226-ammo": "Gros calibre pour les fusils de précision.",
         "assault-rifle": "Fusil automatique, montable sur selle. Précis et efficace en tir simple, il peut aussi dégorger les hordes d'ennemis grâce à son mode rafale.",
@@ -59,6 +62,9 @@
         "use-2": "Utiliser"
     },
     "items": {
+        "ranger-plaque": "Plaque de Ranger",
+        "osi-strange-device": "Appareil étrange",
+        "osi-testimony-holodisk": "Témoignage de Striker Wind",
         "5.56-ammo": "Munition de 5.56",
         "226-ammo": "Munition de .226",
         "9mm-ammo": "Munition de 9mm",

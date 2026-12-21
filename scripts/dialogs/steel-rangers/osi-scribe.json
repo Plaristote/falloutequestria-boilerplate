@@ -4,28 +4,38 @@
             "state": "found",
             "text": "allow-search"
         },
+        "dont-remember": {
+            "state": "vague",
+            "text": "dont-remember"
+        },
+        "give-device": {
+            "hook": "giveDevice",
+            "state": "given",
+            "text": "give-device"
+        },
+        "leave": {
+            "text": "leave"
+        },
+        "refuse-device": {
+            "hook": "refuseDevice",
+            "state": "kept",
+            "text": "refuse-device"
+        },
         "refuse-search": {
             "state": "refused",
             "text": "refuse-search"
         },
+        "shady-ghoul": {
+            "state": "ghoul",
+            "text": "shady-ghoul"
+        },
         "what-is-it": {
             "state": "analysis",
             "text": "what-is-it"
-        },
-        "leave": {
-            "text": "leave"
         }
     },
     "entryPoint": "entry",
     "states": {
-        "entry": {
-            "answers": [
-                "leave"
-            ],
-            "mood": "neutral",
-            "text": "entry",
-            "hook": "entryText"
-        },
         "alarm": {
             "answers": [
                 "allow-search",
@@ -34,20 +44,51 @@
             "mood": "shocked",
             "text": "alarm"
         },
+        "analysis": {
+            "answers": [
+                "dont-remember",
+                "shady-ghoul"
+            ],
+            "mood": "neutral",
+            "text": "analysis"
+        },
+        "entry": {
+            "answers": [
+                "leave"
+            ],
+            "hook": "entryText",
+            "mood": "neutral",
+            "text": "entry"
+        },
         "found": {
             "answers": [
                 "what-is-it"
             ],
+            "hook": "onSearched",
             "mood": "dubious",
-            "text": "found",
-            "hook": "onSearched"
+            "text": "found"
         },
-        "analysis": {
+        "ghoul": {
+            "answers": [
+                "give-device",
+                "refuse-device"
+            ],
+            "mood": "shocked",
+            "text": "ghoul"
+        },
+        "given": {
             "answers": [
                 "leave"
             ],
-            "mood": "neutral",
-            "text": "analysis"
+            "mood": "smile",
+            "text": "given"
+        },
+        "kept": {
+            "answers": [
+                "leave"
+            ],
+            "mood": "angry",
+            "text": "kept"
         },
         "refused": {
             "answers": [
@@ -55,6 +96,14 @@
             ],
             "mood": "angry",
             "text": "refused"
+        },
+        "vague": {
+            "answers": [
+                "give-device",
+                "refuse-device"
+            ],
+            "mood": "dubious",
+            "text": "vague"
         }
     }
 }

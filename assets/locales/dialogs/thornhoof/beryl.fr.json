@@ -1,11 +1,11 @@
 {
     "dialogs": {
         "thornhoof/beryl": {
-            "intro": "Alors c'est toi qui as remonté ce truc. La batterie, c'est une bouteille. Tu verses un sort dedans, et tu fais sauter le bouchon quand tu veux.\n<br><br>\nSauf que j'sais pas où le faire sauter, parce que personne trouve ces salauds. Pour ça j'ai en tête un vieux résonateur de prospection. Et des poneys pour porter le machin au combat, on en manque aussi.",
+            "intro": "Alors c'est toi qui as remonté ce truc. La batterie, c'est une bouteille. Tu verses un sort dedans, et tu fais sauter le bouchon quand tu veux.\n<br><br>\nSauf que j'sais pas où le faire sauter, parce que personne trouve ces salauds. Pour ça j'ai en tête un vieux résonateur de prospection. Quant aux poneys pour porter le machin au combat, c'est le rayon de Silvertide.",
             "entry": "T'as besoin d'quoi ?",
             "about-search": "À propos du camp du Troupeau.",
             "about-charge": "À propos du sort pour la batterie.",
-            "about-levy": "À propos des volontaires.",
+            "intro-camp-known": "Alors c'est toi qui as remonté ce truc. La batterie, c'est une bouteille. Tu verses un sort dedans, et tu fais sauter le bouchon quand tu veux.\n<br><br>\nEt il paraît que quelqu'un a déjà trouvé où ces salauds se terrent, alors voilà un souci en moins. Je n'aurai pas besoin de mon vieux résonateur de prospection, finalement. Quant aux poneys pour porter le machin au combat, c'est le rayon de Silvertide.",
             "search": "Le résonateur fait sonner deux cristaux l'un contre l'autre et pointe vers ce qui bouge. Il me faut trois choses.\n<br><br>\nLe récepteur : y en a un rouillé dans le bureau, à l'arrière de l'entrepôt. Faudra le réparer, ou trouver des pièces à l'armurerie. Une pierre d'accord : un des cristaux que garde la chamane des réfugiés. Ensuite tu l'emmènes à deux endroits et tu relèves un azimut : dans les lignes de siège du Troupeau, et sur la crête à l'est de la ville, route de Basalburg.",
             "repair": "[Réparation] Passe-moi les outils, je répare le récepteur moi-même.",
             "give-parts": "J'ai acheté les pièces pour le récepteur.",
@@ -26,7 +26,6 @@
             "confirm": "Fais-le.",
             "not-yet": "Laisse-moi réfléchir.",
             "charged": "Bouchée et bourdonnante. La secoue pas.",
-            "levy": "Il nous faut au moins trois poneys volontaires. On en a {{volunteerCount}}.\n<br><br>\nLes jeunes réfugiés, si Leaf les a épargnés. La chamane pourrait parler à son camp. Et y a toujours un mercenaire qui boit au bar.",
             "back": "Autre chose.",
             "leave": "[Partir]"
         }

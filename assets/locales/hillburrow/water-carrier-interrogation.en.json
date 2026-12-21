@@ -1,0 +1,21 @@
+{
+  "scenes": {
+    "water-carrier-interrogation": {
+      "introduction/1": "Well, well. Mighty Hobo.",
+      "introduction/2": "Come in, make yourself at home.",
+      "introduction/3": "Do you know why you're here?",
+      "interrogation/1": "Don't play dumb with me.",
+      "interrogation/2": "Somepony has been blowing up my mine.",
+      "interrogation/3": "My ponies found dynamite in your shack. Who gave it to you?",
+      "confession/1": "Stop! Stop hitting me!",
+      "confession/2": "It wasn't my idea, I swear!",
+      "confession/3": "It was Bibin, from Cristal Den! He pays me, and sends the dynamite.",
+      "confession/4": "He said it was for the slaves! I never wanted anypony hurt!",
+      "murder-A/1": "Bibin… That filthy rat from the slums.",
+      "murder-A/2": "Thank you, Hobo. You've been most helpful.",
+      "murder-B/1": "Now, you've outlived your usefulness.",
+      "orderBodyDisposal/1": "Get rid of this. Throw it down the mine,",
+      "orderBodyDisposal/2": "and make sure nopony finds it."
+    }
+  }
+}

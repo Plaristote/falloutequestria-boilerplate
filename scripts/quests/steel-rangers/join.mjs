@@ -1,14 +1,26 @@
 import {QuestHelper} from "../helpers.mjs";
 
-export const plaques = ["ranger-plaque-1", "ranger-plaque-2", "ranger-plaque-3"];
+export const plaqueType = "ranger-plaque";
+export const plaqueTotal = 3;
 const reputationReward = 50;
 
 function partyMembers() {
   return Array.from(game.playerParty.list);
 }
 
-function holderOf(itemType) {
-  return partyMembers().find(member => member.inventory.count(itemType) > 0);
+function countInParty(itemType) {
+  return partyMembers().reduce((total, member) => total + member.inventory.count(itemType), 0);
+}
+
+function removeFromParty(itemType, quantity) {
+  partyMembers().forEach(member => {
+    const removed = Math.min(quantity, member.inventory.count(itemType));
+
+    if (removed > 0) {
+      member.inventory.removeItemOfType(itemType, removed);
+      quantity -= removed;
+    }
+  });
 }
 
 export default class extends QuestHelper {
@@ -16,6 +28,10 @@ export default class extends QuestHelper {
     this.model.location = "capital";
     this.model.addObjective("find-ranger-plaques", this.tr("find-ranger-plaques"));
     this.checkPlaques();
+  }
+
+  get xpReward() {
+    return 2000;
   }
 
   getDescription() {
@@ -28,12 +44,12 @@ export default class extends QuestHelper {
 
   get plaqueCount() {
     if (this.turnedIn)
-      return plaques.length;
-    return plaques.filter(itemType => holderOf(itemType)).length;
+      return plaqueTotal;
+    return Math.min(plaqueTotal, countInParty(plaqueType));
   }
 
   get hasAllPlaques() {
-    return this.plaqueCount >= plaques.length;
+    return this.plaqueCount >= plaqueTotal;
   }
 
   checkPlaques() {
@@ -42,7 +58,7 @@ export default class extends QuestHelper {
   }
 
   onItemPicked(item) {
-    if (plaques.indexOf(item.itemType) >= 0)
+    if (item.itemType === plaqueType)
       this.checkPlaques();
   }
 
@@ -54,7 +70,7 @@ export default class extends QuestHelper {
   turnIn() {
     if (this.model.inProgress && this.hasAllPlaques) {
       this.checkPlaques();
-      plaques.forEach(itemType => holderOf(itemType).inventory.removeItemOfType(itemType));
+      removeFromParty(plaqueType, plaqueTotal);
       this.model.setVariable("turnedIn", 1);
 
       const armorQuest = game.quests.getQuest("steel-rangers/powerArmor");
@@ -72,7 +88,7 @@ export default class extends QuestHelper {
   getObjectives() {
     return [
       {
-        label: this.tr("find-plaques", { count: plaques.length, currentCount: this.plaqueCount }),
+        label: this.tr("find-plaques", { count: plaqueTotal, currentCount: this.plaqueCount }),
         success: this.hasAllPlaques
       },
       {

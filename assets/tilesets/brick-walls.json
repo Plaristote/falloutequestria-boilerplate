@@ -6,7 +6,7 @@
  "name":"Brick Walls",
  "spacing":1,
  "tilecount":32,
- "tiledversion":"1.8.0",
+ "tiledversion":"1.12.2",
  "tileheight":108,
  "tiles":[
         {

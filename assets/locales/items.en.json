@@ -21,6 +21,9 @@
         "use": "Use"
     },
     "item-descriptions": {
+        "ranger-plaque": "A Steel Ranger identification plaque, dented and scorched. The name is barely legible.",
+        "osi-strange-device": "A hand-built contraption around a dark crystal, stamped with a mark you don't recognize. It hums faintly. You can't tell what it is for.",
+        "osi-testimony-holodisk": "A holodisk. It seems to contain a testimony about a false flag operation on ambassador of the Crystal Empire, by someone named Striker Wind.",
         "5.56-ammo": "Standard rifle ammunition, chambered for assault rifles.",
         "226-ammo": "High-caliber, high-precision rifle ammunition.",
         "apple-cider": "An alcoholic beverage made out of apples. Drink moderately.",
@@ -76,6 +79,9 @@
         "use-2": "Use"
     },
     "items": {
+        "ranger-plaque": "Ranger plaque",
+        "osi-strange-device": "Strange device",
+        "osi-testimony-holodisk": "Striker Wind's testimony",
         "5.56-ammo": "5.56 ammo",
         "226-ammo": ".226 ammo",
         "apple-cider": "Apple cider",

@@ -1,20 +1,151 @@
 {
     "answers": {
-        "leave": {
-            "text": "leave"
+        "armor-1-barter": {
+            "hook": "armor1Barter",
+            "text": "armor-1-barter"
+        },
+        "armor-1-speech": {
+            "hook": "armor1Speech",
+            "text": "armor-1-speech"
+        },
+        "armor-2-science": {
+            "hook": "armor2Science",
+            "text": "armor-2-science"
+        },
+        "armor-2-speech": {
+            "hook": "armor2Speech",
+            "text": "armor-2-speech"
+        },
+        "armor-3-barter": {
+            "hook": "armor3Barter",
+            "text": "armor-3-barter"
+        },
+        "armor-3-speech": {
+            "hook": "armor3Speech",
+            "text": "armor-3-speech"
+        },
+        "armor-abandon": {
+            "text": "armor-abandon"
+        },
+        "armor-retry": {
+            "hook": "retryArmor",
+            "state": "armor/round-1",
+            "text": "armor-retry"
         },
         "ask-armor": {
             "availableHook": "canCollect",
             "hook": "collect",
             "state": "given",
             "text": "ask-armor"
+        },
+        "ask-orders": {
+            "availableHook": "isIntroduced",
+            "state": "orders-how",
+            "text": "ask-orders"
+        },
+        "ask-power-armor": {
+            "availableHook": "isIntroduced",
+            "state": "power-armor-how",
+            "text": "ask-power-armor"
+        },
+        "caught-ok": {
+            "hook": "banishFromBunker",
+            "text": "caught-ok"
+        },
+        "leave": {
+            "text": "leave"
+        },
+        "more": {
+            "state": "entry",
+            "text": "more"
+        },
+        "pickup-armor": {
+            "availableHook": "canPickUpArmor",
+            "hook": "startArmorClaim",
+            "state": "armor/round-1",
+            "text": "pickup-armor"
+        },
+        "pickup-own": {
+            "availableHook": "canPickUpOwn",
+            "state": "own-caught",
+            "text": "pickup-own"
+        },
+        "pickup-spinel": {
+            "availableHook": "canPickUpSpinel",
+            "hook": "collectSpinel",
+            "state": "spinel-given",
+            "text": "pickup-spinel"
+        },
+        "start-trade": {
+            "availableHook": "isIntroduced",
+            "state": "trade",
+            "text": "start-trade"
+        },
+        "who-are-you": {
+            "hook": "markIntroduced",
+            "state": "who",
+            "text": "who-are-you"
         }
     },
     "entryPoint": "entry",
     "states": {
+        "armor/caught": {
+            "answers": [
+                "caught-ok"
+            ],
+            "mood": "angry",
+            "text": "armor/caught"
+        },
+        "armor/convinced": {
+            "answers": [
+                "leave"
+            ],
+            "hook": "releaseArmor",
+            "mood": "neutral",
+            "text": "armor/convinced"
+        },
+        "armor/round-1": {
+            "answers": [
+                "armor-1-speech",
+                "armor-1-barter"
+            ],
+            "mood": "dubious",
+            "text": "armor/round-1"
+        },
+        "armor/round-2": {
+            "answers": [
+                "armor-2-speech",
+                "armor-2-science"
+            ],
+            "mood": "dubious",
+            "text": "armor/round-2"
+        },
+        "armor/round-3": {
+            "answers": [
+                "armor-3-speech",
+                "armor-3-barter"
+            ],
+            "mood": "dubious",
+            "text": "armor/round-3"
+        },
+        "armor/strike": {
+            "answers": [
+                "armor-retry",
+                "armor-abandon"
+            ],
+            "mood": "dubious",
+            "text": "armor/strike"
+        },
         "entry": {
             "answers": [
+                "who-are-you",
+                "start-trade",
+                "ask-power-armor",
+                "ask-orders",
                 "ask-armor",
+                "pickup-spinel",
+                "pickup-armor",
+                "pickup-own",
                 "leave"
             ],
             "hook": "entryText",
@@ -27,6 +158,51 @@
             ],
             "mood": "smile",
             "text": "given"
+        },
+        "orders-how": {
+            "answers": [
+                "more",
+                "leave"
+            ],
+            "mood": "neutral",
+            "text": "orders-how"
+        },
+        "own-caught": {
+            "answers": [
+                "caught-ok"
+            ],
+            "mood": "angry",
+            "text": "own-caught"
+        },
+        "power-armor-how": {
+            "answers": [
+                "more",
+                "leave"
+            ],
+            "mood": "neutral",
+            "text": "power-armor-how"
+        },
+        "spinel-given": {
+            "answers": [
+                "leave"
+            ],
+            "mood": "neutral",
+            "text": "spinel-given"
+        },
+        "trade": {
+            "answers": [
+            ],
+            "hook": "barter",
+            "mood": "neutral",
+            "text": "trade"
+        },
+        "who": {
+            "answers": [
+                "more",
+                "leave"
+            ],
+            "mood": "neutral",
+            "text": "who"
         }
     }
 }

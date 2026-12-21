@@ -6,6 +6,6 @@ export class Journalist extends TheaterGhoul {
   get defaultWorkPosition() { return { x: 7, y: 46, z: 0 }; }
 
   get speakOnDetection() {
-    return super.speakOnDetection && !this.model.hasVariable("met");
+    return !this.isRefusingToTalk && !this.model.hasVariable("met");
   }
 }

@@ -16,6 +16,28 @@
             "state": "sabotage/report-follow-up",
             "text": "back-to-sabotage-report"
         },
+        "bibin-condition-accept-strong": {
+            "availableHook": "hasBusinessAcumen",
+            "state": "bibin-investigation/battle/condition-accepted",
+            "text": "bibin-condition-accept-strong"
+        },
+        "bibin-condition-accept-weak": {
+            "availableHook": "lacksBusinessAcumen",
+            "state": "bibin-investigation/battle/condition-accept-failed",
+            "text": "bibin-condition-accept-weak"
+        },
+        "bibin-condition-back": {
+            "state": "bibin-investigation/trigger-battle",
+            "text": "bibin-condition-back"
+        },
+        "bibin-condition-later": {
+            "state": "prompt",
+            "text": "bibin-condition-later"
+        },
+        "bibin-condition-reject": {
+            "state": "bibin-investigation/battle/condition-rejected",
+            "text": "bibin-condition-reject"
+        },
         "bibin-investigation-accept": {
             "state": "bibin-investigation/offer/accepted",
             "text": "bibin-investigation-accept"
@@ -66,6 +88,11 @@
         "bibin-trigger-battle-no-support": {
             "state": "bibin-investigation/battle/start-no-support",
             "text": "bibin-trigger-battle-no-support"
+        },
+        "bibin-trigger-battle-slaver-condition": {
+            "availableHook": "slaversConditionPending",
+            "state": "bibin-investigation/battle/slaver-condition",
+            "text": "bibin-trigger-battle-slaver-condition"
         },
         "bibin-trigger-battle-slaver-support": {
             "availableHook": "canTriggerBibinBattleWithSlaverSupport",
@@ -528,11 +555,45 @@
     },
     "entryPoint": "intrusion",
     "states": {
+        "bibin-investigation/battle/condition-accept-failed": {
+            "answers": [
+                "bibin-condition-back"
+            ],
+            "hook": "rejectSlaversCondition",
+            "mood": "angry",
+            "text": "bibin-investigation/battle/condition-accept-failed"
+        },
+        "bibin-investigation/battle/condition-accepted": {
+            "answers": [
+                "bibin-condition-back"
+            ],
+            "hook": "acceptSlaversCondition",
+            "mood": "cocky",
+            "text": "bibin-investigation/battle/condition-accepted"
+        },
+        "bibin-investigation/battle/condition-rejected": {
+            "answers": [
+                "bibin-condition-back"
+            ],
+            "hook": "rejectSlaversCondition",
+            "mood": "neutral",
+            "text": "bibin-investigation/battle/condition-rejected"
+        },
         "bibin-investigation/battle/lost": {
             "answers": [],
             "hook": "matriarchTurnsHostile",
             "mood": "angry",
             "text": "bibin-investigation/battle/lost"
+        },
+        "bibin-investigation/battle/slaver-condition": {
+            "answers": [
+                "bibin-condition-reject",
+                "bibin-condition-accept-weak",
+                "bibin-condition-accept-strong",
+                "bibin-condition-later"
+            ],
+            "mood": "dubious",
+            "text": "bibin-investigation/battle/slaver-condition"
         },
         "bibin-investigation/battle/start-full-support": {
             "answers": [
@@ -665,7 +726,8 @@
                 "bibin-trigger-battle-caravaneers-support",
                 "bibin-trigger-battle-slaver-support",
                 "bibin-trigger-battle-no-support",
-                "bibin-trigger-battle-cancel"
+                "bibin-trigger-battle-cancel",
+                "bibin-trigger-battle-slaver-condition"
             ],
             "mood": "dubious",
             "text": "bibin-investigation/trigger-battle"

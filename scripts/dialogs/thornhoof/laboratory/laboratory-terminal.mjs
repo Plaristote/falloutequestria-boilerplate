@@ -144,6 +144,18 @@ class Dialog {
     return "search-failure";
   }
 
+  // Reading the four entries is recorded: readScrollLogs is set once all of them have been read
+  onScrollLogRead(entry) {
+    this.labQuest.setVariable(`readScrollLog${entry}`, 1);
+    if ([1, 2, 3, 4].every(i => this.labQuest.hasVariable(`readScrollLog${i}`)))
+      this.labQuest.setVariable("readScrollLogs", 1);
+  }
+
+  readScrollLog1() { this.onScrollLogRead(1); }
+  readScrollLog2() { this.onScrollLogRead(2); }
+  readScrollLog3() { this.onScrollLogRead(3); }
+  readScrollLog4() { this.onScrollLogRead(4); }
+
   get scrollHolodisk() {
     return game.player.inventory.getItemOfType("thornhoof-lab-quest-holodisk");
   }

@@ -1,11 +1,11 @@
 {
     "dialogs": {
         "thornhoof/beryl": {
-            "intro": "So you're the one who hauled this up. Battery's a bottle. Pour one spell in, pull the cork whenever you like.\n<br><br>\nOnly I got no idea where to pull it, 'cause nopony can find the bastards. I got an old prospecting resonator in mind for that. And ponies to carry the thing into a fight, we're short on those too.",
+            "intro": "So you're the one who hauled this up. Battery's a bottle. Pour one spell in, pull the cork whenever you like.\n<br><br>\nOnly I got no idea where to pull it, 'cause nopony can find the bastards. I got an old prospecting resonator in mind for that. As for ponies to carry the thing into a fight, that's Silvertide's department.",
             "entry": "What d'you need ?",
             "about-search": "About finding the Herd.",
             "about-charge": "About the spell for the battery.",
-            "about-levy": "About the volunteers.",
+            "intro-camp-known": "So you're the one who hauled this up. Battery's a bottle. Pour one spell in, pull the cork whenever you like.\n<br><br>\nAnd I hear somepony already found where the bastards are holed up, so that's one problem off my plate. I won't need my old prospecting resonator after all. As for ponies to carry the thing into a fight, that's Silvertide's department.",
             "search": "Resonator rings two crystals against each other and points at what's moving. I need three things.\n<br><br>\nThe receiver : there's a rusted one in the desk, back room of the warehouse. It'll need fixing, or parts from the weapon shop. A tuning stone : one of them crystals the refugees' shaman keeps. Then you walk it to two spots and take a bearing from each : inside the Herd's siege lines, and the ridge east of town on the Basalburg road.",
             "repair": "[Repair] Hand me the tools, I'll fix the receiver myself.",
             "give-parts": "I bought the parts for the receiver.",
@@ -26,7 +26,6 @@
             "confirm": "Do it.",
             "not-yet": "Let me think about it.",
             "charged": "Corked and humming. Don't shake it.",
-            "levy": "We want three willing ponies at the very least. We've got {{volunteerCount}}.\n<br><br>\nThose refugee colts, if Leaf spared 'em. The shaman could talk to her camp. And there's always some sellsword drinking at the bar.",
             "back": "Something else.",
             "leave": "[Leave]"
         }

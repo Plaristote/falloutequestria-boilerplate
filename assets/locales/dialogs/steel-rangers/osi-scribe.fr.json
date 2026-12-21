@@ -1,16 +1,26 @@
 {
     "dialogs": {
         "steel-rangers/osi-scribe": {
+            "alarm": "Pas un geste. Toutes les aiguilles de la pièce viennent de bondir, pile quand tu es entré. Il faut que je te fouille.",
+            "allow-search": "Vas-y.",
+            "analysis": "Le cristal est accordé sur quelque chose qu'on classerait dans la magie noire. Sa pulsation ressemble beaucoup au signal que suivait l'escouade disparue il y a quelques semaines dans les ruines de la capitale. On n'a plus jamais eu de nouvelles.\n<br><br>\nLa marque ne figure dans aucun registre équestrien que je possède. Il a l'air conçu pour émettre, pas pour recevoir. Émettre quoi, et vers qui… impossible à dire. Ce qui me ramène à ma question : où l'as-tu trouvé ?",
+            "dont-remember": "Je ne m'en souviens pas.",
             "entry": "Merci de ne toucher à rien. La moitié de tout ça a demandé des années de réglages.",
             "entry-after": "J'ai relu mes notes sur ton engin. J'ai plus de questions qu'avant. Fais attention avec ça.",
-            "alarm": "Pas un geste. Toutes les aiguilles de la pièce viennent de bondir, pile quand tu es entré. Il faut que je te fouille.",
+            "entry-given": "L'appareil est sous clé, au fond. J'ai déjà fait trois essais et chaque résultat est pire que le précédent. Merci encore.",
+            "entry-refused": "Rien à te dire. Pas tant que tu trimballes ce truc.",
             "found": "<i>Le scribe retourne l'appareil dans tous les sens, en évitant de toucher le cristal.</i>\n<br><br>\nOù as-tu trouvé ça ? Non, attends. Laisse-moi d'abord prendre mes mesures.",
-            "analysis": "Le cristal est accordé sur quelque chose qu'on classerait dans la magie noire. Sa pulsation ressemble beaucoup au signal que notre escouade est partie chercher. La marque ne figure dans aucun registre équestrien que je possède.\n<br><br>\nIl a l'air conçu pour émettre, pas pour recevoir. Émettre quoi, et vers qui… impossible à dire. Reprends-le. Je ne veux pas qu'il tourne ici.",
-            "refused": "Alors sors ce truc de mon laboratoire. Tout de suite.",
-            "allow-search": "Vas-y.",
+            "ghoul": "Une goule, dans les ruines de la capitale, avec <i>ça</i> ? Et tu n'as pas pensé à le dire plus tôt ? Je ne demanderai pas de détails : tu me répondrais qu'elle s'est enfuie. Ce qui compte, c'est l'appareil. Je ne le laisserai pas sortir d'ici. Laisse-le-moi. Je le veux sur ma paillasse, sous verre, pour l'étudier correctement.",
+            "give-device": "Prends-le. Étudie-le, et fais attention.",
+            "given": "<i>Le scribe prend l'appareil à deux mains, comme s'il pouvait se déclencher.</i>\n<br><br>\nMerci. Les Rangers s'en souviendront. Si j'apprends quoi que ce soit, tu l'entendras de ma bouche.",
+            "kept": "Tu gardes un objet qui a peut-être tué toute une escouade, et tu ne nous laisses même pas l'examiner ? Je ferai un rapport. Dehors.",
+            "leave": "J'y vais.",
+            "refuse-device": "Non. Il reste avec moi.",
             "refuse-search": "Personne ne me fouille.",
-            "what-is-it": "Alors, c'est quoi ?",
-            "leave": "J'y vais."
+            "refused": "Alors sors ce truc de mon laboratoire. Tout de suite.",
+            "shady-ghoul": "Une goule louche, dans la capitale.",
+            "vague": "Tu ne t'en souviens pas ? Hm. Garde tes secrets. Mais cet objet est ce qu'on a de plus proche d'une réponse sur cette escouade, et je ne le laisserai pas sortir d'ici. Laisse-le-moi. Je le veux sur ma paillasse, sous verre, pour l'étudier correctement.",
+            "what-is-it": "Alors, c'est quoi ?"
         }
     }
 }

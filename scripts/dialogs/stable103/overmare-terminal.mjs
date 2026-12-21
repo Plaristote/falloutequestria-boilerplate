@@ -30,6 +30,32 @@ export default class Dialog {
     return this.sentinelOutcome === SentinelOutcome.AppliedToPlayer;
   }
 
+  // Taking Sentinel makes the Overmare protest, unless she is dead. Under the dark magic, there is no debate.
+  overmareOutOfTheWay() {
+    return game.hasVariable("overmareDead");
+  }
+
+  isCursed() {
+    return game.player.getBuff("dark-magic-buff") != null;
+  }
+
+  overmareWillProtest() {
+    return !this.overmareOutOfTheWay() && !this.isCursed();
+  }
+
+  overmareWillProtestCursed() {
+    return !this.overmareOutOfTheWay() && this.isCursed();
+  }
+
+  // The dwellers side with a player who can speak
+  canWinOverStable() {
+    return game.player.statistics.speech > 80;
+  }
+
+  cannotWinOverStable() {
+    return !this.canWinOverStable();
+  }
+
   getEntryPoint() {
     if (this.dialog.npc.hasVariable("justHacked")) {
       this.dialog.npc.unsetVariable("justHacked");
@@ -57,6 +83,24 @@ export default class Dialog {
   }
 
   activateSentinelAsPlayer() {
+    this.resolve("sentinel-player");
+  }
+
+  // "won": the dwellers chose the player. "kept": the Overmare kept her seat, and shares the imprint
+  activateAndWinOverStable() {
+    game.setVariable("overmareProtest", "won");
+    this.resolve("sentinel-player");
+  }
+
+  // The curse does not argue: the Overmare dies, and the Stable ends up as if she had been dead before
+  activateAndKillOvermare() {
+    game.setVariable("overmareDead", 1);
+    game.setVariable("overmareProtest", "killed");
+    this.resolve("sentinel-player");
+  }
+
+  activateOvermareKeepsSeat() {
+    game.setVariable("overmareProtest", "kept");
     this.resolve("sentinel-player");
   }
 

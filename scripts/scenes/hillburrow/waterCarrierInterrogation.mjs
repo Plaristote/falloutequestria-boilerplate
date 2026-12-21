@@ -1,8 +1,24 @@
 import {SceneManager} from "../../behaviour/sceneManager.mjs";
 
+// Seconds a bubble stays up, depending on its length
+function readingTime(text) {
+  return Math.max(3, Math.ceil(text.length / 14));
+}
+
 export class WaterCarrierInterrogationScene extends SceneManager {
   constructor(parent) {
     super(parent, "water-carrier-interrogation");
+  }
+
+  // Queues a line split in several short bubbles ("<name>/1", "<name>/2"...), each one up long enough to be read
+  pushSpeech(actions, name, parts, color) {
+    for (let part = 1 ; part <= parts ; ++part) {
+      const line = this.line(`${name}/${part}`);
+      const duration = readingTime(line);
+
+      actions.pushSpeak(line, (duration - 0.25) * 1000, color);
+      actions.pushWait(duration);
+    }
   }
 
   get waterCarrier() {
@@ -49,6 +65,8 @@ export class WaterCarrierInterrogationScene extends SceneManager {
 
     game.asyncAdvanceTime(5, function() {
       game.uniqueCharacterStorage.loadCharacterToZone("hillburrow/water-carrier", zone);
+      // He was popped by the level's own schedule and set off on his rounds before this step: forget about them
+      self.waterCarrier.actionQueue.reset();
       [game.player, self.guardA, self.guardB].forEach(character => {
         level.moveCharacterToZone(character, zone);
       });
@@ -64,8 +82,7 @@ export class WaterCarrierInterrogationScene extends SceneManager {
     this.waterCarrier.lookAt(this.potiokBoss);
     actions.pushWait(1);
     actions.pushLookAt(this.waterCarrier);
-    actions.pushSpeak(this.line("introduction"), 8000, "yellow");
-    actions.pushWait(5);
+    this.pushSpeech(actions, "introduction", 3, "yellow");
     this.playActions(this.potiokBoss);
   }
 
@@ -98,8 +115,7 @@ export class WaterCarrierInterrogationScene extends SceneManager {
     this.waterCarrier.lookAt(this.potiokBoss);
     this.potiokBoss.lookAt(this.waterCarrier);
     actions.pushWait(1);
-    actions.pushSpeak(this.line("interrogation"), 8000, "red");
-    actions.pushWait(5);
+    this.pushSpeech(actions, "interrogation", 3, "red");
     this.playActions(this.potiokBoss);
   }
 
@@ -107,8 +123,7 @@ export class WaterCarrierInterrogationScene extends SceneManager {
     const actions = this.waterCarrier.actionQueue;
 
     this.waterCarrier.lookAt(this.potiokBoss);
-    actions.pushSpeak(this.line("confession"), 8000, "lightgreen");
-    actions.pushWait(5);
+    this.pushSpeech(actions, "confession", 4, "lightgreen");
     this.playActions(this.waterCarrier);
   }
 
@@ -117,12 +132,11 @@ export class WaterCarrierInterrogationScene extends SceneManager {
 
     if (!this.murderLineSaid) {
       this.murderLineSaid = true;
-      actions.pushSpeak(this.line("murder-A"), 4000, "white");
-      actions.pushWait(2);
+      this.pushSpeech(actions, "murder-A", 2, "white");
     }
     actions.pushReach(this.waterCarrier);
     actions.pushWait(1);
-    actions.pushSpeak(this.line("murder-B"), 4000, "red");
+    this.pushSpeech(actions, "murder-B", 1, "red");
     this.playActions(this.potiokBoss, () => {
       this.waterCarrier.takeDamage(this.waterCarrier.statistics.hitPoints + 1, null);
       this.triggerNextStep();
@@ -134,7 +148,7 @@ export class WaterCarrierInterrogationScene extends SceneManager {
 
     actions.pushMovement(24, 32);
     actions.pushLookAt(this.guardA);
-    actions.pushSpeak(this.line("orderBodyDisposal"), 8000, "yellow");
+    this.pushSpeech(actions, "orderBodyDisposal", 2, "yellow");
     this.playActions(this.potiokBoss);
   }
 
@@ -159,7 +173,15 @@ export class WaterCarrierInterrogationScene extends SceneManager {
     }
   }
 
+  // As soon as the scene takes hold of him (and again when it resumes from a save), and not when the step that
+  // brings him into the room runs: by then his routine has had time to send him on his rounds.
+  attachActors() {
+    this.waterCarrier?.setVariable("inInterrogation", 1);
+    super.attachActors();
+  }
+
   finalize() {
+    this.waterCarrier?.unsetVariable("inInterrogation");
     this.guardA.script.guardComponent.enable();
     this.guardB.script.guardComponent.enable();
     super.finalize();

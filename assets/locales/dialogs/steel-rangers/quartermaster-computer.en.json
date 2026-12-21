@@ -1,0 +1,16 @@
+{
+    "dialogs": {
+        "steel-rangers/quartermaster-computer": {
+            "cancel": "[Back]",
+            "entry": "<i>The terminal wakes with a soft chime.</i>\n<br><br>\nSTEEL RANGERS · QUARTERMASTER'S OFFICE · REQUISITIONS\n<br><br>\nOrders are filled at the counter, by the quartermaster in person.",
+            "leave": "[Log out]",
+            "order-armor": "[Order a Power Armor]",
+            "order-spinel": "[Order an electromagic spinel]",
+            "placed": "<i>ORDER REGISTERED.</i>\n<br><br>\nTo be collected at the quartermaster's counter.",
+            "recipient": "<i>Item selected.</i>\n<br><br>\nMAKE THE ORDER OUT TO:",
+            "to-elder": "[Make it out to Elder Ironquill's office]",
+            "to-scribe": "[Make it out to Cice Road, head scribe]",
+            "to-self": "[Make it out to myself]"
+        }
+    }
+}

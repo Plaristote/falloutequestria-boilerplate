@@ -2,7 +2,7 @@
     "answers": {
         "ask-about-refugees": {
             "availableHook": "canAskAboutRefugees",
-            "state": "refugees/prompt",
+            "hook": "onAskAboutRefugees",
             "text": "ask-about-refugees"
         },
         "ask-refugee-fight": {
@@ -13,6 +13,10 @@
         "ask-refugee-opinion": {
             "state": "refugees/opinion/neutral",
             "text": "ask-refugee-opinion"
+        },
+        "back-to-entry": {
+            "state": "entry",
+            "text": "back-to-entry"
         },
         "leave": {
             "text": "leave"
@@ -57,7 +61,7 @@
         },
         "levy/ask": {
             "text": "levy/ask",
-            "state": "levy/offer",
+            "hook": "onAskLevy",
             "availableHook": "canHire"
         },
         "levy/pay": {
@@ -79,6 +83,38 @@
                 "leave"
             ],
             "text": "entry"
+        },
+        "levy/not-liked": {
+            "answers": [
+                "back-to-entry",
+                "leave"
+            ],
+            "mood": "dubious",
+            "text": "levy/not-liked"
+        },
+        "levy/sober": {
+            "answers": [
+                "back-to-entry",
+                "leave"
+            ],
+            "mood": "cocky",
+            "text": "levy/sober"
+        },
+        "refugees/distrust": {
+            "answers": [
+                "back-to-entry",
+                "leave"
+            ],
+            "mood": "dubious",
+            "text": "refugees/distrust"
+        },
+        "refugees/distrust-reputation": {
+            "answers": [
+                "back-to-entry",
+                "leave"
+            ],
+            "mood": "dubious",
+            "text": "refugees/distrust-reputation"
         },
         "refugees/fight/about-culprits": {
             "answers": [
